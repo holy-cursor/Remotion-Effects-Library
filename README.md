@@ -2,7 +2,7 @@
 
 117 progress-driven effects for [Remotion](https://www.remotion.dev/) video. It is also an agent skill and comes with a live gallery.
 
-The remaining source inventory has been implemented: **80 additions cover 85 source entries**. md](COMPLETION.md) for the new modular APIs, variants and optional dependencies. Previously rejected effects remain excluded.
+The remaining source inventory has been implemented: **80 additions cover 85 source entries**. See [COMPLETION.md](COMPLETION.md) for the new modular APIs, variants and optional dependencies. Previously rejected effects remain excluded.
 
 - **For people:** the gallery gives every effect a live player with a scrubber, a customize panel (theme, palette, accent, font, timing, grain), style presets, copyable usage code and a typed props table.
 - **For agents:** [`SKILL.md`](SKILL.md) teaches a video agent how to pick, install, time and theme effects. [`llms-components.txt`](llms-components.txt) and [`components.json`](components.json) describe every effect and its props. The deployed gallery also serves both files at `/llms-components.txt` and `/components.json`.
@@ -41,7 +41,7 @@ The gallery uses `#` routes, so it needs no rewrites. The build compiles the eff
 
 ## License
 
-No license file yet: all rights reserved until one is added. Third-party dependencies keep their own licenses.
+[MIT](LICENSE) for the effect code, `core/`, `meta/` and the gallery. Example artwork, logos and brand marks supplied by a user keep their own rights. Third-party dependencies keep their own licenses.
 
 ---
 ## Use in an existing Remotion project

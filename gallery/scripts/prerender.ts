@@ -73,6 +73,7 @@ const library = {
   url: `${SITE}/`,
   codeRepository: REPO,
   programmingLanguage: ["TypeScript", "React"],
+  license: "https://opensource.org/licenses/MIT",
   runtimePlatform: "Remotion 4",
   author: { "@type": "Person", name: "David", alternateName: "Saint", url: "https://www.davidade.xyz/" },
 };
@@ -235,7 +236,7 @@ fs.writeFileSync(
   [
     `# ${NAME}`,
     "",
-    `> ${EFFECTS.length} progress-driven motion effects for Remotion video, written as React components. Every effect is a pure function of one \`progress\` value from 0 to 1. Source: ${REPO}`,
+    `> ${EFFECTS.length} progress-driven motion effects for Remotion video, written as React components. Every effect is a pure function of one \`progress\` value from 0 to 1. Source: ${REPO}. License: MIT.`,
     "",
     "## Agent files",
     `- [Component manifest](${SITE}/llms-components.txt): every effect with its props, defaults, notes and presets, plus shared props, palettes and usage rules.`,

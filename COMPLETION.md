@@ -9,7 +9,7 @@ The additions are organized into typography, atmosphere, depth, transitions, int
 Common inputs include `text`, `items`, `values`, `paths`, `points`, `edges`, `from`, `to`, `children`, `start` and `end`. Geometry uses a 640 × 360 coordinate system. `start` and `end` specify a subrange of normalized progress, after shared speed and delay. Defaults are demonstration artwork. Numerical examples and waveforms are synthetic; cue captions use explicit times, not inferred audio alignment.
 
 ```tsx
-import {CardExpand, CaptionCues} from './shared-effects';
+import {CardExpand, CaptionCues} from './effects';
 
 <CardExpand progress={progress}
   from={{x:200,y:100,width:240,height:160,radius:14}}
@@ -36,10 +36,10 @@ OrbitBurst combines the shared elliptical orbit and burst-exit behavior. Its ite
 CandleGeometry uses actual Three.js meshes, and CameraMotionBlur uses Remotion's temporal sampler. They live in a separate entry point so ordinary effect imports do not require these packages:
 
 ```tsx
-import {CandleGeometry, CameraMotionBlur} from './shared-effects/optional';
+import {CandleGeometry, CameraMotionBlur} from './effects/optional';
 ```
 
-Install `three` and `@types/three` for CandleGeometry. Install `@remotion/motion-blur` at the same version as your project's `remotion` for CameraMotionBlur. The gallery includes matching dependencies. Pass a frame-driven scene as `children` to sample your own motion; with no children it shows a moving-object demo. Normalized progress maps to a 96-frame sampling timeline. The maintained sampler can also be imported directly to use your composition's frame range unchanged.
+Install `three` and `@types/three` for CandleGeometry. Install `@remotion/motion-blur` at the same version as your project's `remotion` for CameraMotionBlur. The install steps in the README and SKILL.md already include these; install them even if you skip these effects, because TypeScript checks every copied file. The gallery includes matching dependencies. Pass a frame-driven scene as `children` to sample your own motion; with no children it shows a moving-object demo. Normalized progress maps to a 96-frame sampling timeline. The maintained sampler can also be imported directly to use your composition's frame range unchanged.
 
 ## Validation
 

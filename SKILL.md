@@ -32,11 +32,36 @@ Input: a Remotion 4 project (React 19) and a scene or beat that needs motion. Ou
 
 ### 2. Install
 
-Copy the library files into the project, for example into `src/effects/`:
+Copy the library files into the project as a local folder, `src/effects/`, and import from `./effects`. It is not an npm package; don't `npm install` the folder name.
 
-- Copy the root `*.tsx` and `*.ts` files, `core/` and `meta/`.
-- Don't copy `gallery/`. It has its own `node_modules`, and copying it would add a second copy of React.
-- Use the project's own `react` and `remotion`. Install `ogl` only if you use `MoltenMetal`.
+```bash
+# 1. Copy the library into src/effects/ (a local folder, not an npm package)
+git clone --depth 1 https://github.com/holy-cursor/Remotion-Effects-Library
+mkdir -p src/effects
+cp Remotion-Effects-Library/*.ts Remotion-Effects-Library/*.tsx src/effects/
+cp -r Remotion-Effects-Library/core Remotion-Effects-Library/meta Remotion-Effects-Library/dither src/effects/
+
+# 2. Packages some effects import. Install all of them: TypeScript checks every copied file,
+#    including effects you never use. Match @remotion/motion-blur to your remotion version.
+npm i ogl three @remotion/motion-blur@4.0.534
+npm i -D @types/three
+
+# 3. The fonts the themes use
+npm i @fontsource-variable/inter-tight @fontsource-variable/space-grotesk @fontsource-variable/fraunces @fontsource-variable/jetbrains-mono @fontsource/instrument-serif
+```
+
+Then load the fonts once, at the top of `src/Root.tsx` (or your entry file). Without these imports nothing errors, but text silently falls back to a system font:
+
+```tsx
+import "@fontsource-variable/inter-tight";
+import "@fontsource-variable/space-grotesk";
+import "@fontsource-variable/fraunces";
+import "@fontsource-variable/jetbrains-mono";
+import "@fontsource/instrument-serif/400.css";
+import "@fontsource/instrument-serif/400-italic.css";
+```
+
+Use your project's own `react` and `remotion`. Don't copy `gallery/`: it has its own `node_modules`, and copying it would add a second copy of React.
 
 ### 3. Drive it with progress
 

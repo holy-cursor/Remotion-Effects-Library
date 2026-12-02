@@ -1,7 +1,13 @@
 # Remotion Effects Library: progress-driven effects for Remotion video
 
-> Source: https://github.com/holy-cursor/Remotion-Effects-Library. Copy the library files (not gallery/) into a Remotion 4 project and import from them. Agents: see SKILL.md.
+> Source: https://github.com/holy-cursor/Remotion-Effects-Library. Copy the library files (not gallery/) into a Remotion 4 project as a local folder, src/effects/, and import from "./effects". It is not an npm package. Agents: see SKILL.md.
 > License: MIT (see LICENSE). Example artwork and brand marks keep their own rights.
+
+## Install
+- Copy the root `*.ts` and `*.tsx` files plus the `core/`, `meta/` and `dither/` folders into `src/effects/`. Don't copy `gallery/`.
+- Install `ogl`, `three` and `@remotion/motion-blur` (same version as your `remotion`), and `@types/three` as a dev dependency. Install all of them even if you don't use those effects: TypeScript checks every copied file.
+- Install the theme fonts: `@fontsource-variable/inter-tight`, `@fontsource-variable/space-grotesk`, `@fontsource-variable/fraunces`, `@fontsource-variable/jetbrains-mono`, `@fontsource/instrument-serif`.
+- Import them once at the top of `src/Root.tsx`: `import "@fontsource-variable/inter-tight";`, `import "@fontsource-variable/space-grotesk";`, `import "@fontsource-variable/fraunces";`, `import "@fontsource-variable/jetbrains-mono";`, `import "@fontsource/instrument-serif/400.css";`, `import "@fontsource/instrument-serif/400-italic.css";`. Without them nothing errors, but text falls back to a system font.
 
 ## How to use
 - Every effect is a pure function of `progress` (0..1). Compute it from `useCurrentFrame()` with `interpolate(..., {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})`.
@@ -50,8 +56,8 @@
 
 Give any SVG silhouette (text, paths) solid depth. Pass `contours` for lit, rotating walls instead.
 
-- Category: Primitives. Kind: primitive. Source: `shared-effects/Extrude.tsx`.
-- Import: `import {Extrude} from "./shared-effects";`
+- Category: Primitives. Kind: primitive. Source: `Extrude.tsx`.
+- Import: `import {Extrude} from "./effects";`
 
 - Primitive: does not take the shared props.
 - Not progress-driven: animate dx/dy yourself.
@@ -69,8 +75,8 @@ Give any SVG silhouette (text, paths) solid depth. Pass `contours` for lit, rota
 
 A centered shape smoothly morphs between circle and rounded rectangle. Translation is opt-in.
 
-- Category: Primitives. Kind: primitive. Source: `shared-effects/ShapeTransform.tsx`.
-- Import: `import {ShapeTransform} from "./shared-effects";`
+- Category: Primitives. Kind: primitive. Source: `ShapeTransform.tsx`.
+- Import: `import {ShapeTransform} from "./effects";`
 
 - Primitive: does not take the shared props.
 
@@ -89,8 +95,8 @@ A centered shape smoothly morphs between circle and rounded rectangle. Translati
 
 WebGL liquid-metal field. Driven by the Remotion frame; colours and flow are props.
 
-- Category: Light & Texture. Kind: primitive. Source: `shared-effects/MoltenMetal.tsx`.
-- Import: `import {MoltenMetal} from "./shared-effects";`
+- Category: Light & Texture. Kind: primitive. Source: `MoltenMetal.tsx`.
+- Import: `import {MoltenMetal} from "./effects";`
 - Requires: ogl
 - Primitive: does not take the shared props.
 - Uses useCurrentFrame; render with --gl=angle or swiftshader in headless renders.
@@ -114,8 +120,8 @@ WebGL liquid-metal field. Driven by the Remotion frame; colours and flow are pro
 
 Content breaks into fractal noise and disappears.
 
-- Category: Reveals & Masks. Kind: wrapper. Source: `shared-effects/ReviewEffects.tsx`.
-- Import: `import {NoiseDissolve} from "./shared-effects";`
+- Category: Reveals & Masks. Kind: wrapper. Source: `ReviewEffects.tsx`.
+- Import: `import {NoiseDissolve} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 - Exit effect: progress 1 means fully hidden.
@@ -131,8 +137,8 @@ Content breaks into fractal noise and disappears.
 
 An organic blob grows from a point, led by an accent wave.
 
-- Category: Reveals & Masks. Kind: wrapper. Source: `shared-effects/ReviewEffects.tsx`.
-- Import: `import {LiquidWipe} from "./shared-effects";`
+- Category: Reveals & Masks. Kind: wrapper. Source: `ReviewEffects.tsx`.
+- Import: `import {LiquidWipe} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 
@@ -148,8 +154,8 @@ An organic blob grows from a point, led by an accent wave.
 
 Content appears through an ordered dither that sweeps across it.
 
-- Category: Reveals & Masks. Kind: wrapper. Source: `shared-effects/ReviewEffects.tsx`.
-- Import: `import {DitherReveal} from "./shared-effects";`
+- Category: Reveals & Masks. Kind: wrapper. Source: `ReviewEffects.tsx`.
+- Import: `import {DitherReveal} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 
@@ -166,8 +172,8 @@ Content appears through an ordered dither that sweeps across it.
 
 Tiles flip down from their top edge in sequence, with paper shading.
 
-- Category: Transitions. Kind: wrapper. Source: `shared-effects/ReviewEffects.tsx`.
-- Import: `import {PaperFlip} from "./shared-effects";`
+- Category: Transitions. Kind: wrapper. Source: `ReviewEffects.tsx`.
+- Import: `import {PaperFlip} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 - Each child is one tile.
@@ -183,8 +189,8 @@ Tiles flip down from their top edge in sequence, with paper shading.
 
 Chromatic split, scanlines, vignette and a rolling refresh bar.
 
-- Category: Light & Texture. Kind: wrapper. Source: `shared-effects/ReviewEffects.tsx`.
-- Import: `import {CRT} from "./shared-effects";`
+- Category: Light & Texture. Kind: wrapper. Source: `ReviewEffects.tsx`.
+- Import: `import {CRT} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 - `progress` is optional; without it the effect is static.
@@ -200,8 +206,8 @@ Chromatic split, scanlines, vignette and a rolling refresh bar.
 
 A drum picker: items curve away from a focus slot with depth, blur and fade.
 
-- Category: UI Animation. Kind: scene. Source: `shared-effects/ReviewEffects.tsx`.
-- Import: `import {FisheyePicker} from "./shared-effects";`
+- Category: UI Animation. Kind: scene. Source: `ReviewEffects.tsx`.
+- Import: `import {FisheyePicker} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 
@@ -216,8 +222,8 @@ A drum picker: items curve away from a focus slot with depth, blur and fade.
 
 Halftone columns rise as a staircase from the bottom edge.
 
-- Category: Light & Texture. Kind: scene. Source: `shared-effects/ReviewEffects.tsx`.
-- Import: `import {HalftoneStairs} from "./shared-effects";`
+- Category: Light & Texture. Kind: scene. Source: `ReviewEffects.tsx`.
+- Import: `import {HalftoneStairs} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 
@@ -232,8 +238,8 @@ Halftone columns rise as a staircase from the bottom edge.
 
 Circular aperture reveal with a travelling accent ring.
 
-- Category: Reveals & Masks. Kind: wrapper. Source: `shared-effects/MoreEffects.tsx`.
-- Import: `import {Iris} from "./shared-effects";`
+- Category: Reveals & Masks. Kind: wrapper. Source: `MoreEffects.tsx`.
+- Import: `import {Iris} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 
@@ -253,8 +259,8 @@ Presets:
 
 Bands wipe in one after another, each led by an accent sliver.
 
-- Category: Transitions. Kind: wrapper. Source: `shared-effects/MoreEffects.tsx`.
-- Import: `import {StripWipe} from "./shared-effects";`
+- Category: Transitions. Kind: wrapper. Source: `MoreEffects.tsx`.
+- Import: `import {StripWipe} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 
@@ -269,8 +275,8 @@ Bands wipe in one after another, each led by an accent sliver.
 
 Rack focus: content resolves from a soft, slightly oversized blur.
 
-- Category: Reveals & Masks. Kind: wrapper. Source: `shared-effects/MoreEffects.tsx`.
-- Import: `import {FocusPull} from "./shared-effects";`
+- Category: Reveals & Masks. Kind: wrapper. Source: `MoreEffects.tsx`.
+- Import: `import {FocusPull} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 
@@ -283,8 +289,8 @@ Rack focus: content resolves from a soft, slightly oversized blur.
 
 A light sweep across content: wide soft bloom with a bright core.
 
-- Category: Light & Texture. Kind: wrapper. Source: `shared-effects/MoreEffects.tsx`.
-- Import: `import {Sheen} from "./shared-effects";`
+- Category: Light & Texture. Kind: wrapper. Source: `MoreEffects.tsx`.
+- Import: `import {Sheen} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 
@@ -298,8 +304,8 @@ A light sweep across content: wide soft bloom with a bright core.
 
 Items circle on a tilted ellipse with depth: far items shrink, blur and dim.
 
-- Category: Paths & Particles. Kind: wrapper. Source: `shared-effects/MoreEffects.tsx`.
-- Import: `import {Orbit} from "./shared-effects";`
+- Category: Paths & Particles. Kind: wrapper. Source: `MoreEffects.tsx`.
+- Import: `import {Orbit} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 - Each child is one orbiting item. progress 0→1 is one full turn.
@@ -315,8 +321,8 @@ Items circle on a tilted ellipse with depth: far items shrink, blur and dim.
 
 Draws an SVG path with a bloom, a hot head and a faint guide track.
 
-- Category: Paths & Particles. Kind: scene. Source: `shared-effects/MoreEffects.tsx`.
-- Import: `import {GlowingTrace} from "./shared-effects";`
+- Category: Paths & Particles. Kind: scene. Source: `MoreEffects.tsx`.
+- Import: `import {GlowingTrace} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 
@@ -332,8 +338,8 @@ Draws an SVG path with a bloom, a hot head and a faint guide track.
 
 A crest of accent colour travels through the text, lifting each letter it passes.
 
-- Category: Typography. Kind: text. Source: `shared-effects/MoreEffects.tsx`.
-- Import: `import {ColorWave} from "./shared-effects";`
+- Category: Typography. Kind: text. Source: `MoreEffects.tsx`.
+- Import: `import {ColorWave} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 
@@ -354,8 +360,8 @@ Presets:
 
 Letters swing down from a top-left hinge and settle on a spring.
 
-- Category: Typography. Kind: text. Source: `shared-effects/MoreEffects.tsx`.
-- Import: `import {LetterSwing} from "./shared-effects";`
+- Category: Typography. Kind: text. Source: `MoreEffects.tsx`.
+- Import: `import {LetterSwing} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 
@@ -373,8 +379,8 @@ Presets:
 
 Decoder text: characters churn through a glyph pool and lock in left to right.
 
-- Category: Typography. Kind: text. Source: `shared-effects/MoreEffects.tsx`.
-- Import: `import {Scramble} from "./shared-effects";`
+- Category: Typography. Kind: text. Source: `MoreEffects.tsx`.
+- Import: `import {Scramble} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 
@@ -394,8 +400,8 @@ Presets:
 
 Wide-tracked, blurred letters pull together into the final word shape.
 
-- Category: Typography. Kind: wrapper. Source: `shared-effects/MoreEffects.tsx`.
-- Import: `import {TrackingReveal} from "./shared-effects";`
+- Category: Typography. Kind: wrapper. Source: `MoreEffects.tsx`.
+- Import: `import {TrackingReveal} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 
@@ -409,8 +415,8 @@ Wide-tracked, blurred letters pull together into the final word shape.
 
 Odometer counter: each digit column rolls, with blur proportional to its speed.
 
-- Category: Numbers & Progress. Kind: text. Source: `shared-effects/MoreEffects.tsx`.
-- Import: `import {RollCounter} from "./shared-effects";`
+- Category: Numbers & Progress. Kind: text. Source: `MoreEffects.tsx`.
+- Import: `import {RollCounter} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 
@@ -431,8 +437,8 @@ Presets:
 
 A full ring compresses to a sliver while a lagging trail arc follows it in.
 
-- Category: Numbers & Progress. Kind: scene. Source: `shared-effects/MoreEffects.tsx`.
-- Import: `import {CompressionRing} from "./shared-effects";`
+- Category: Numbers & Progress. Kind: scene. Source: `MoreEffects.tsx`.
+- Import: `import {CompressionRing} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 
@@ -453,8 +459,8 @@ Presets:
 
 Skewed segments light up in sequence, each with a small spring pop.
 
-- Category: Numbers & Progress. Kind: scene. Source: `shared-effects/MoreEffects.tsx`.
-- Import: `import {SegmentFill} from "./shared-effects";`
+- Category: Numbers & Progress. Kind: scene. Source: `MoreEffects.tsx`.
+- Import: `import {SegmentFill} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 
@@ -471,8 +477,8 @@ Skewed segments light up in sequence, each with a small spring pop.
 
 Content flies in from depth with a 3D turn and atmospheric blur.
 
-- Category: Depth & Camera. Kind: wrapper. Source: `shared-effects/MoreEffects.tsx`.
-- Import: `import {DepthFlyIn} from "./shared-effects";`
+- Category: Depth & Camera. Kind: wrapper. Source: `MoreEffects.tsx`.
+- Import: `import {DepthFlyIn} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 
@@ -484,8 +490,8 @@ Content flies in from depth with a 3D turn and atmospheric blur.
 
 Content folds back on its top hinge, darkening as it turns away.
 
-- Category: Transitions. Kind: wrapper. Source: `shared-effects/MoreEffects.tsx`.
-- Import: `import {FoldAway} from "./shared-effects";`
+- Category: Transitions. Kind: wrapper. Source: `MoreEffects.tsx`.
+- Import: `import {FoldAway} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 - Exit effect: progress 1 means folded away.
@@ -498,8 +504,8 @@ Content folds back on its top hinge, darkening as it turns away.
 
 Content travels on an arc to a docked corner and shrinks.
 
-- Category: Paths & Particles. Kind: wrapper. Source: `shared-effects/MoreEffects.tsx`.
-- Import: `import {Dock} from "./shared-effects";`
+- Category: Paths & Particles. Kind: wrapper. Source: `MoreEffects.tsx`.
+- Import: `import {Dock} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 - Legacy: without targetScale, a numeric `scale` is read as the target scale.
@@ -516,8 +522,8 @@ Content travels on an arc to a docked corner and shrinks.
 
 Soft colour fields drift on Lissajous paths. Fills its parent.
 
-- Category: Light & Texture. Kind: scene. Source: `shared-effects/MoreEffects.tsx`.
-- Import: `import {MovingBlobs} from "./shared-effects";`
+- Category: Light & Texture. Kind: scene. Source: `MoreEffects.tsx`.
+- Import: `import {MovingBlobs} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 
@@ -531,8 +537,8 @@ Soft colour fields drift on Lissajous paths. Fills its parent.
 
 A dotted field drifts diagonally behind the content.
 
-- Category: Light & Texture. Kind: wrapper. Source: `shared-effects/MoreEffects.tsx`.
-- Import: `import {DotDrift} from "./shared-effects";`
+- Category: Light & Texture. Kind: wrapper. Source: `MoreEffects.tsx`.
+- Import: `import {DotDrift} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 
@@ -546,8 +552,8 @@ A dotted field drifts diagonally behind the content.
 
 A glowing scan line sweeps down; scanned content is tinted.
 
-- Category: Light & Texture. Kind: wrapper. Source: `shared-effects/MoreEffects.tsx`.
-- Import: `import {Scan} from "./shared-effects";`
+- Category: Light & Texture. Kind: wrapper. Source: `MoreEffects.tsx`.
+- Import: `import {Scan} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 
@@ -561,8 +567,8 @@ A glowing scan line sweeps down; scanned content is tinted.
 
 Letters rise from behind a baseline mask with a slight skew.
 
-- Category: Typography. Kind: text. Source: `shared-effects/AdditionalEffects.tsx`.
-- Import: `import {MaskedRise} from "./shared-effects";`
+- Category: Typography. Kind: text. Source: `AdditionalEffects.tsx`.
+- Import: `import {MaskedRise} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 
@@ -580,8 +586,8 @@ Presets:
 
 Letters pop up from small to full size on a bouncy spring.
 
-- Category: Typography. Kind: text. Source: `shared-effects/AdditionalEffects.tsx`.
-- Import: `import {SpringPop} from "./shared-effects";`
+- Category: Typography. Kind: text. Source: `AdditionalEffects.tsx`.
+- Import: `import {SpringPop} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 
@@ -599,8 +605,8 @@ Presets:
 
 Characters type on with a blinking accent caret.
 
-- Category: Typography. Kind: text. Source: `shared-effects/AdditionalEffects.tsx`.
-- Import: `import {Typewriter} from "./shared-effects";`
+- Category: Typography. Kind: text. Source: `AdditionalEffects.tsx`.
+- Import: `import {Typewriter} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 
@@ -618,8 +624,8 @@ Presets:
 
 Letters flip up on their baseline with a soft spring and a colour fade.
 
-- Category: Typography. Kind: text. Source: `shared-effects/AdditionalEffects.tsx`.
-- Import: `import {CharacterFlip} from "./shared-effects";`
+- Category: Typography. Kind: text. Source: `AdditionalEffects.tsx`.
+- Import: `import {CharacterFlip} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 
@@ -637,8 +643,8 @@ Presets:
 
 The baseline ripples like a plucked string and settles flat.
 
-- Category: Typography. Kind: text. Source: `shared-effects/AdditionalEffects.tsx`.
-- Import: `import {ElasticBaseline} from "./shared-effects";`
+- Category: Typography. Kind: text. Source: `AdditionalEffects.tsx`.
+- Import: `import {ElasticBaseline} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 
@@ -656,8 +662,8 @@ Presets:
 
 Words slide in from behind their own masks, one after another.
 
-- Category: Typography. Kind: text. Source: `shared-effects/AdditionalEffects.tsx`.
-- Import: `import {WordSlide} from "./shared-effects";`
+- Category: Typography. Kind: text. Source: `AdditionalEffects.tsx`.
+- Import: `import {WordSlide} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 
@@ -675,8 +681,8 @@ Presets:
 
 Letters unfold upward from the baseline with a small overshoot.
 
-- Category: Typography. Kind: text. Source: `shared-effects/AdditionalEffects.tsx`.
-- Import: `import {TextUnfold} from "./shared-effects";`
+- Category: Typography. Kind: text. Source: `AdditionalEffects.tsx`.
+- Import: `import {TextUnfold} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 
@@ -694,8 +700,8 @@ Presets:
 
 A highlighter selection sweeps across the text with a caret.
 
-- Category: Typography. Kind: text. Source: `shared-effects/AdditionalEffects.tsx`.
-- Import: `import {SelectionHighlight} from "./shared-effects";`
+- Category: Typography. Kind: text. Source: `AdditionalEffects.tsx`.
+- Import: `import {SelectionHighlight} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 
@@ -713,8 +719,8 @@ Presets:
 
 An outline draws in, then fills left to right.
 
-- Category: Typography. Kind: text. Source: `shared-effects/AdditionalEffects.tsx`.
-- Import: `import {OutlineFill} from "./shared-effects";`
+- Category: Typography. Kind: text. Source: `AdditionalEffects.tsx`.
+- Import: `import {OutlineFill} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 
@@ -732,8 +738,8 @@ Presets:
 
 Scattered, spinning letters gather into the word.
 
-- Category: Typography. Kind: text. Source: `shared-effects/AdditionalEffects.tsx`.
-- Import: `import {CharacterScatter} from "./shared-effects";`
+- Category: Typography. Kind: text. Source: `AdditionalEffects.tsx`.
+- Import: `import {CharacterScatter} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 
@@ -751,8 +757,8 @@ Presets:
 
 Tiles of the content drop into place in a diagonal cascade.
 
-- Category: Reveals & Masks. Kind: wrapper. Source: `shared-effects/AdditionalEffects.tsx`.
-- Import: `import {PixelCascade} from "./shared-effects";`
+- Category: Reveals & Masks. Kind: wrapper. Source: `AdditionalEffects.tsx`.
+- Import: `import {PixelCascade} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 
@@ -764,8 +770,8 @@ Tiles of the content drop into place in a diagonal cascade.
 
 Copies ride a shallow 3D ellipse with depth blur.
 
-- Category: Depth & Camera. Kind: wrapper. Source: `shared-effects/AdditionalEffects.tsx`.
-- Import: `import {CardCarousel} from "./shared-effects";`
+- Category: Depth & Camera. Kind: wrapper. Source: `AdditionalEffects.tsx`.
+- Import: `import {CardCarousel} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 
@@ -777,8 +783,8 @@ Copies ride a shallow 3D ellipse with depth blur.
 
 A comet of light runs around a card border.
 
-- Category: Light & Texture. Kind: wrapper. Source: `shared-effects/AdditionalEffects.tsx`.
-- Import: `import {BorderRunner} from "./shared-effects";`
+- Category: Light & Texture. Kind: wrapper. Source: `AdditionalEffects.tsx`.
+- Import: `import {BorderRunner} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 
@@ -790,8 +796,8 @@ A comet of light runs around a card border.
 
 Exponential camera pull-back with lateral drift.
 
-- Category: Depth & Camera. Kind: wrapper. Source: `shared-effects/AdditionalEffects.tsx`.
-- Import: `import {CameraPush} from "./shared-effects";`
+- Category: Depth & Camera. Kind: wrapper. Source: `AdditionalEffects.tsx`.
+- Import: `import {CameraPush} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 
@@ -803,8 +809,8 @@ Exponential camera pull-back with lateral drift.
 
 Layered copies separate at different rates.
 
-- Category: Depth & Camera. Kind: wrapper. Source: `shared-effects/AdditionalEffects.tsx`.
-- Import: `import {ParallaxStack} from "./shared-effects";`
+- Category: Depth & Camera. Kind: wrapper. Source: `AdditionalEffects.tsx`.
+- Import: `import {ParallaxStack} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 
@@ -816,8 +822,8 @@ Layered copies separate at different rates.
 
 Copies fan out from a shared pivot on a spring.
 
-- Category: Paths & Particles. Kind: wrapper. Source: `shared-effects/AdditionalEffects.tsx`.
-- Import: `import {FanSpread} from "./shared-effects";`
+- Category: Paths & Particles. Kind: wrapper. Source: `AdditionalEffects.tsx`.
+- Import: `import {FanSpread} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 
@@ -829,8 +835,8 @@ Copies fan out from a shared pivot on a spring.
 
 Vertical panels unfold edge to edge in 3D.
 
-- Category: Transitions. Kind: wrapper. Source: `shared-effects/AdditionalEffects.tsx`.
-- Import: `import {Accordion} from "./shared-effects";`
+- Category: Transitions. Kind: wrapper. Source: `AdditionalEffects.tsx`.
+- Import: `import {Accordion} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 
@@ -842,8 +848,8 @@ Vertical panels unfold edge to edge in 3D.
 
 Tiles fold up in a diagonal wave.
 
-- Category: Transitions. Kind: wrapper. Source: `shared-effects/AdditionalEffects.tsx`.
-- Import: `import {CheckerFold} from "./shared-effects";`
+- Category: Transitions. Kind: wrapper. Source: `AdditionalEffects.tsx`.
+- Import: `import {CheckerFold} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 
@@ -855,8 +861,8 @@ Tiles fold up in a diagonal wave.
 
 Content travels a figure-eight and banks into its turns.
 
-- Category: Paths & Particles. Kind: wrapper. Source: `shared-effects/AdditionalEffects.tsx`.
-- Import: `import {PathFollow} from "./shared-effects";`
+- Category: Paths & Particles. Kind: wrapper. Source: `AdditionalEffects.tsx`.
+- Import: `import {PathFollow} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 
@@ -868,8 +874,8 @@ Content travels a figure-eight and banks into its turns.
 
 A ring of scale passes through a grid of copies.
 
-- Category: Paths & Particles. Kind: wrapper. Source: `shared-effects/AdditionalEffects.tsx`.
-- Import: `import {GridRipple} from "./shared-effects";`
+- Category: Paths & Particles. Kind: wrapper. Source: `AdditionalEffects.tsx`.
+- Import: `import {GridRipple} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 
@@ -881,8 +887,8 @@ A ring of scale passes through a grid of copies.
 
 Fading, blurred echoes follow the lead copy.
 
-- Category: Paths & Particles. Kind: wrapper. Source: `shared-effects/AdditionalEffects.tsx`.
-- Import: `import {TrailEcho} from "./shared-effects";`
+- Category: Paths & Particles. Kind: wrapper. Source: `AdditionalEffects.tsx`.
+- Import: `import {TrailEcho} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 
@@ -894,8 +900,8 @@ Fading, blurred echoes follow the lead copy.
 
 The bottom-right corner folds diagonally across the entire page, revealing the scene underneath.
 
-- Category: Transitions. Kind: wrapper. Source: `shared-effects/CornerPeel.tsx`.
-- Import: `import {CornerPeel} from "./shared-effects";`
+- Category: Transitions. Kind: wrapper. Source: `CornerPeel.tsx`.
+- Import: `import {CornerPeel} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 - Exit effect: progress 1 means gone. Match width and height to the source scene.
@@ -911,8 +917,8 @@ The bottom-right corner folds diagonally across the entire page, revealing the s
 
 Top and bottom halves slide in from opposite sides.
 
-- Category: Transitions. Kind: wrapper. Source: `shared-effects/AdditionalEffects.tsx`.
-- Import: `import {SplitSlide} from "./shared-effects";`
+- Category: Transitions. Kind: wrapper. Source: `AdditionalEffects.tsx`.
+- Import: `import {SplitSlide} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 
@@ -924,8 +930,8 @@ Top and bottom halves slide in from opposite sides.
 
 A gap opens between two words and an object springs into it.
 
-- Category: Typography. Kind: scene. Source: `shared-effects/InventoryEffects.tsx`.
-- Import: `import {WordGapInsert} from "./shared-effects";`
+- Category: Typography. Kind: scene. Source: `InventoryEffects.tsx`.
+- Import: `import {WordGapInsert} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 - Draws in a 600 × 260 viewBox and fills its parent box.
@@ -941,8 +947,8 @@ A gap opens between two words and an object springs into it.
 
 A vector selection box turns filled glyphs into outlines.
 
-- Category: UI Animation. Kind: scene. Source: `shared-effects/InventoryEffects.tsx`.
-- Import: `import {GlyphSelection} from "./shared-effects";`
+- Category: UI Animation. Kind: scene. Source: `InventoryEffects.tsx`.
+- Import: `import {GlyphSelection} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 - Draws in a 600 × 260 viewBox and fills its parent box.
@@ -956,8 +962,8 @@ A vector selection box turns filled glyphs into outlines.
 
 Proof cards tumble off a stack one by one; the last one stays.
 
-- Category: Numbers & Progress. Kind: scene. Source: `shared-effects/InventoryEffects.tsx`.
-- Import: `import {ProofStackTumble} from "./shared-effects";`
+- Category: Numbers & Progress. Kind: scene. Source: `InventoryEffects.tsx`.
+- Import: `import {ProofStackTumble} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 - Draws in a 600 × 260 viewBox and fills its parent box.
@@ -970,8 +976,8 @@ Proof cards tumble off a stack one by one; the last one stays.
 
 Drag a selection, cycle candidates, lock one and expand it.
 
-- Category: UI Animation. Kind: scene. Source: `shared-effects/InventoryEffects.tsx`.
-- Import: `import {SelectionRoulette} from "./shared-effects";`
+- Category: UI Animation. Kind: scene. Source: `InventoryEffects.tsx`.
+- Import: `import {SelectionRoulette} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 - Draws in a 600 × 260 viewBox and fills its parent box.
@@ -985,8 +991,8 @@ Drag a selection, cycle candidates, lock one and expand it.
 
 A highlighted row lifts, overtakes the others and settles at the top.
 
-- Category: UI Animation. Kind: scene. Source: `shared-effects/InventoryEffects.tsx`.
-- Import: `import {LeaderboardPromotion} from "./shared-effects";`
+- Category: UI Animation. Kind: scene. Source: `InventoryEffects.tsx`.
+- Import: `import {LeaderboardPromotion} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 - Draws in a 600 × 260 viewBox and fills its parent box.
@@ -1001,8 +1007,8 @@ A highlighted row lifts, overtakes the others and settles at the top.
 
 The send button presses, the form contracts into an envelope, its flap closes, and the envelope flies away.
 
-- Category: UI Animation. Kind: scene. Source: `shared-effects/InventoryEffects.tsx`.
-- Import: `import {FormSendFlight} from "./shared-effects";`
+- Category: UI Animation. Kind: scene. Source: `InventoryEffects.tsx`.
+- Import: `import {FormSendFlight} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 - Draws in a 600 × 260 viewBox and fills its parent box.
@@ -1018,8 +1024,8 @@ The send button presses, the form contracts into an envelope, its flap closes, a
 
 Cards drop behind a folder rim, each landing with a pulse.
 
-- Category: UI Animation. Kind: scene. Source: `shared-effects/InventoryEffects.tsx`.
-- Import: `import {FolderCatch} from "./shared-effects";`
+- Category: UI Animation. Kind: scene. Source: `InventoryEffects.tsx`.
+- Import: `import {FolderCatch} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 - Draws in a 600 × 260 viewBox and fills its parent box.
@@ -1033,8 +1039,8 @@ Cards drop behind a folder rim, each landing with a pulse.
 
 Sent, delivered and seen checks, then the message body expands.
 
-- Category: UI Animation. Kind: scene. Source: `shared-effects/InventoryEffects.tsx`.
-- Import: `import {DeliveryStatus} from "./shared-effects";`
+- Category: UI Animation. Kind: scene. Source: `InventoryEffects.tsx`.
+- Import: `import {DeliveryStatus} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 - Draws in a 600 × 260 viewBox and fills its parent box.
@@ -1049,8 +1055,8 @@ Sent, delivered and seen checks, then the message body expands.
 
 OHLC candles draw one by one with a live price and volume readout.
 
-- Category: Data & Charts. Kind: scene. Source: `shared-effects/InventoryEffects.tsx`.
-- Import: `import {CandlestickHUD} from "./shared-effects";`
+- Category: Data & Charts. Kind: scene. Source: `InventoryEffects.tsx`.
+- Import: `import {CandlestickHUD} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 - Draws in a 600 × 260 viewBox and fills its parent box.
@@ -1063,8 +1069,8 @@ OHLC candles draw one by one with a live price and volume readout.
 
 A live series draws with a tracking camera, a pulsing tip and a delta readout.
 
-- Category: Data & Charts. Kind: scene. Source: `shared-effects/InventoryEffects.tsx`.
-- Import: `import {TrackingLineChart} from "./shared-effects";`
+- Category: Data & Charts. Kind: scene. Source: `InventoryEffects.tsx`.
+- Import: `import {TrackingLineChart} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 - Draws in a 600 × 260 viewBox and fills its parent box.
@@ -1078,8 +1084,8 @@ A live series draws with a tracking camera, a pulsing tip and a delta readout.
 
 Each arriving token bumps the counter and the pot fill together.
 
-- Category: Data & Charts. Kind: scene. Source: `shared-effects/InventoryEffects.tsx`.
-- Import: `import {TokenPotFill} from "./shared-effects";`
+- Category: Data & Charts. Kind: scene. Source: `InventoryEffects.tsx`.
+- Import: `import {TokenPotFill} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 - Draws in a 600 × 260 viewBox and fills its parent box.
@@ -1093,8 +1099,8 @@ Each arriving token bumps the counter and the pot fill together.
 
 A mark falls, squashes on contact, rebounds and settles on its shadow.
 
-- Category: Paths & Particles. Kind: scene. Source: `shared-effects/InventoryEffects.tsx`.
-- Import: `import {LogoLanding} from "./shared-effects";`
+- Category: Paths & Particles. Kind: scene. Source: `InventoryEffects.tsx`.
+- Import: `import {LogoLanding} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 - Draws in a 600 × 260 viewBox and fills its parent box.
@@ -1107,8 +1113,8 @@ A mark falls, squashes on contact, rebounds and settles on its shadow.
 
 Orbit, entry blur, depth order, radius burst, scale and fade; expose card layout.
 
-- Category: Depth & Camera. Kind: scene. Source: `shared-effects/CompleteDepth.tsx`.
-- Import: `import {OrbitBurst} from "./shared-effects";`
+- Category: Depth & Camera. Kind: scene. Source: `CompleteDepth.tsx`.
+- Import: `import {OrbitBurst} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 - Source audit: E003, E034.
@@ -1127,8 +1133,8 @@ Orbit, entry blur, depth order, radius burst, scale and fade; expose card layout
 
 Replace fixed branded paths with supplied paths and viewBox; retain draw/fill timing.
 
-- Category: Reveals & Masks. Kind: scene. Source: `shared-effects/CompleteTypography.tsx`.
-- Import: `import {StrokeFill} from "./shared-effects";`
+- Category: Reveals & Masks. Kind: scene. Source: `CompleteTypography.tsx`.
+- Import: `import {StrokeFill} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 - Source audit: E004.
@@ -1147,8 +1153,8 @@ Replace fixed branded paths with supplied paths and viewBox; retain draw/fill ti
 
 Slow moving grid plus radial light sweep and center shade; no actual pointer needed.
 
-- Category: Light & Texture. Kind: scene. Source: `shared-effects/CompleteAtmosphere.tsx`.
-- Import: `import {SweepGrid} from "./shared-effects";`
+- Category: Light & Texture. Kind: scene. Source: `CompleteAtmosphere.tsx`.
+- Import: `import {SweepGrid} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 - Source audit: E008.
@@ -1166,8 +1172,8 @@ Slow moving grid plus radial light sweep and center shade; no actual pointer nee
 
 Pulsing radial field and deterministic wrapped dots; expose density, seed and dimensions.
 
-- Category: Light & Texture. Kind: scene. Source: `shared-effects/CompleteAtmosphere.tsx`.
-- Import: `import {AmbientParticles} from "./shared-effects";`
+- Category: Light & Texture. Kind: scene. Source: `CompleteAtmosphere.tsx`.
+- Import: `import {AmbientParticles} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 - Source audit: E010.
@@ -1186,8 +1192,8 @@ Pulsing radial field and deterministic wrapped dots; expose density, seed and di
 
 Letters swing before whole composition whips; expose pivot, anticipation and travel.
 
-- Category: Typography. Kind: scene. Source: `shared-effects/CompleteTypography.tsx`.
-- Import: `import {WhipLetters} from "./shared-effects";`
+- Category: Typography. Kind: scene. Source: `CompleteTypography.tsx`.
+- Import: `import {WhipLetters} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 - Source audit: E014.
@@ -1204,8 +1210,8 @@ Letters swing before whole composition whips; expose pivot, anticipation and tra
 
 Letter collapse, moneybag replacement, neighboring pushes/wobble, fall and spread, then logo compression; template needs supplied icons.
 
-- Category: Typography. Kind: scene. Source: `shared-effects/CompleteTypography.tsx`.
-- Import: `import {WordIconSwap} from "./shared-effects";`
+- Category: Typography. Kind: scene. Source: `CompleteTypography.tsx`.
+- Import: `import {WordIconSwap} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 - Source audit: E017.
@@ -1223,8 +1229,8 @@ Letter collapse, moneybag replacement, neighboring pushes/wobble, fall and sprea
 
 Words enter with delays distributed around the center; expose origin and propagation delay.
 
-- Category: Typography. Kind: scene. Source: `shared-effects/CompleteTypography.tsx`.
-- Import: `import {CenterRipple} from "./shared-effects";`
+- Category: Typography. Kind: scene. Source: `CompleteTypography.tsx`.
+- Import: `import {CenterRipple} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 - Source audit: E020.
@@ -1242,8 +1248,8 @@ Words enter with delays distributed around the center; expose origin and propaga
 
 Seeded strip offsets and channel shadows around impact; older scene source, not necessarily in current composition.
 
-- Category: Typography. Kind: scene. Source: `shared-effects/CompleteTypography.tsx`.
-- Import: `import {SliceGlitch} from "./shared-effects";`
+- Category: Typography. Kind: scene. Source: `CompleteTypography.tsx`.
+- Import: `import {SliceGlitch} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 - Source audit: E022.
@@ -1262,8 +1268,8 @@ Seeded strip offsets and channel shadows around impact; older scene source, not 
 
 Connected pixel strokes keep heading legible; separate raster/glyph construction from layout.
 
-- Category: Typography. Kind: scene. Source: `shared-effects/CompleteTypography.tsx`.
-- Import: `import {PixelStroke} from "./shared-effects";`
+- Category: Typography. Kind: scene. Source: `CompleteTypography.tsx`.
+- Import: `import {PixelStroke} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 - Source audit: E027.
@@ -1281,8 +1287,8 @@ Connected pixel strokes keep heading legible; separate raster/glyph construction
 
 Alternating-direction text rows, masked center text, bars and panel wipes; source is retained even where not mounted in latest film.
 
-- Category: Typography. Kind: scene. Source: `shared-effects/CompleteTypography.tsx`.
-- Import: `import {ScrollingType} from "./shared-effects";`
+- Category: Typography. Kind: scene. Source: `CompleteTypography.tsx`.
+- Import: `import {ScrollingType} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 - Source audit: E030.
@@ -1300,8 +1306,8 @@ Alternating-direction text rows, masked center text, bars and panel wipes; sourc
 
 Gradient-edge reveal plus small lift; independent from metric content.
 
-- Category: Typography. Kind: scene. Source: `shared-effects/CompleteTypography.tsx`.
-- Import: `import {SoftText} from "./shared-effects";`
+- Category: Typography. Kind: scene. Source: `CompleteTypography.tsx`.
+- Import: `import {SoftText} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 - Source audit: E031.
@@ -1318,8 +1324,8 @@ Gradient-edge reveal plus small lift; independent from metric content.
 
 Timed text chunks and cue captions; use explicit cue timings rather than claim word-level audio alignment.
 
-- Category: Typography. Kind: scene. Source: `shared-effects/CompleteTypography.tsx`.
-- Import: `import {CaptionCues} from "./shared-effects";`
+- Category: Typography. Kind: scene. Source: `CompleteTypography.tsx`.
+- Import: `import {CaptionCues} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 - Source audit: E032.
@@ -1337,8 +1343,8 @@ Timed text chunks and cue captions; use explicit cue timings rather than claim w
 
 Sinusoidal drift, entry and glow; expose amplitude, phase and asset.
 
-- Category: Paths & Particles. Kind: scene. Source: `shared-effects/CompleteDepth.tsx`.
-- Import: `import {FloatingToken} from "./shared-effects";`
+- Category: Paths & Particles. Kind: scene. Source: `CompleteDepth.tsx`.
+- Import: `import {FloatingToken} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 - Source audit: E033.
@@ -1357,8 +1363,8 @@ Sinusoidal drift, entry and glow; expose amplitude, phase and asset.
 
 Large card rises from below, settles tilted and sequentially highlights choices; sheen variant in Scene5.
 
-- Category: Depth & Camera. Kind: scene. Source: `shared-effects/CompleteDepth.tsx`.
-- Import: `import {CardRise} from "./shared-effects";`
+- Category: Depth & Camera. Kind: scene. Source: `CompleteDepth.tsx`.
+- Import: `import {CardRise} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 - Source audit: E038.
@@ -1377,8 +1383,8 @@ Large card rises from below, settles tilted and sequentially highlights choices;
 
 Selected panel advances in Z with dimmed surroundings and a glare sweep.
 
-- Category: Depth & Camera. Kind: scene. Source: `shared-effects/CompleteDepth.tsx`.
-- Import: `import {CardFocus} from "./shared-effects";`
+- Category: Depth & Camera. Kind: scene. Source: `CompleteDepth.tsx`.
+- Import: `import {CardFocus} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 - Source audit: E040.
@@ -1397,8 +1403,8 @@ Selected panel advances in Z with dimmed surroundings and a glare sweep.
 
 Rows approach in depth and highlight in sequence; separate content from timing.
 
-- Category: Depth & Camera. Kind: scene. Source: `shared-effects/CompleteDepth.tsx`.
-- Import: `import {DepthCallouts} from "./shared-effects";`
+- Category: Depth & Camera. Kind: scene. Source: `CompleteDepth.tsx`.
+- Import: `import {DepthCallouts} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 - Source audit: E041.
@@ -1416,8 +1422,8 @@ Rows approach in depth and highlight in sequence; separate content from timing.
 
 Wrapped scrolling cards, speed-related blur and focused foreground card; feed supplied cards.
 
-- Category: Depth & Camera. Kind: scene. Source: `shared-effects/CompleteDepth.tsx`.
-- Import: `import {DepthStream} from "./shared-effects";`
+- Category: Depth & Camera. Kind: scene. Source: `CompleteDepth.tsx`.
+- Import: `import {DepthStream} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 - Source audit: E042, E044, E051, E085.
@@ -1441,8 +1447,8 @@ Presets:
 
 Detailed phone mockup with metal frame, lenses, screen bezel and side buttons; perspective back-to-front turn.
 
-- Category: Depth & Camera. Kind: scene. Source: `shared-effects/CompleteDepth.tsx`.
-- Import: `import {PhoneTurn} from "./shared-effects";`
+- Category: Depth & Camera. Kind: scene. Source: `CompleteDepth.tsx`.
+- Import: `import {PhoneTurn} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 - Source audit: E045.
@@ -1460,8 +1466,8 @@ Detailed phone mockup with metal frame, lenses, screen bezel and side buttons; p
 
 Whole-scene camera move with surrounding landmarks that share its pan, rotation and zoom.
 
-- Category: Transitions. Kind: scene. Source: `shared-effects/CompleteTransitions.tsx`.
-- Import: `import {CameraMove} from "./shared-effects";`
+- Category: Transitions. Kind: scene. Source: `CompleteTransitions.tsx`.
+- Import: `import {CameraMove} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 - Source audit: E052.
@@ -1482,8 +1488,8 @@ Whole-scene camera move with surrounding landmarks that share its pan, rotation 
 
 Basic reusable opacity envelope; consolidate duplicate inline fades.
 
-- Category: Transitions. Kind: scene. Source: `shared-effects/CompleteTransitions.tsx`.
-- Import: `import {FadeEnvelope} from "./shared-effects";`
+- Category: Transitions. Kind: scene. Source: `CompleteTransitions.tsx`.
+- Import: `import {FadeEnvelope} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 - Source audit: E053.
@@ -1501,8 +1507,8 @@ Basic reusable opacity envelope; consolidate duplicate inline fades.
 
 Scene travel with velocity-linked vertical smear; preserve both scene coordinates.
 
-- Category: Transitions. Kind: scene. Source: `shared-effects/CompleteTransitions.tsx`.
-- Import: `import {WorldSlide} from "./shared-effects";`
+- Category: Transitions. Kind: scene. Source: `CompleteTransitions.tsx`.
+- Import: `import {WorldSlide} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 - Source audit: E054.
@@ -1522,8 +1528,8 @@ Scene travel with velocity-linked vertical smear; preserve both scene coordinate
 
 Extreme text zoom becomes full-screen background; expose target glyph and anchor.
 
-- Category: Transitions. Kind: scene. Source: `shared-effects/CompleteTransitions.tsx`.
-- Import: `import {GlyphZoom} from "./shared-effects";`
+- Category: Transitions. Kind: scene. Source: `CompleteTransitions.tsx`.
+- Import: `import {GlyphZoom} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 - Source audit: E056.
@@ -1541,8 +1547,8 @@ Extreme text zoom becomes full-screen background; expose target glyph and anchor
 
 Scale/rotate a foreground card until it replaces the scene; preserve transform anchor.
 
-- Category: Transitions. Kind: scene. Source: `shared-effects/CompleteTransitions.tsx`.
-- Import: `import {CardExpand} from "./shared-effects";`
+- Category: Transitions. Kind: scene. Source: `CompleteTransitions.tsx`.
+- Import: `import {CardExpand} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 - Source audit: E057.
@@ -1563,8 +1569,8 @@ Scale/rotate a foreground card until it replaces the scene; preserve transform a
 
 UI tilts in, focuses fields, flips 180 degrees and replaces contents with sheen/wipe.
 
-- Category: Transitions. Kind: scene. Source: `shared-effects/CompleteTransitions.tsx`.
-- Import: `import {FormFlip} from "./shared-effects";`
+- Category: Transitions. Kind: scene. Source: `CompleteTransitions.tsx`.
+- Import: `import {FormFlip} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 - Source audit: E059.
@@ -1581,8 +1587,8 @@ UI tilts in, focuses fields, flips 180 degrees and replaces contents with sheen/
 
 Candle collapses into slit; feathered light cone grows, reveals type, flickers to replacement, then iris/dissolve.
 
-- Category: Reveals & Masks. Kind: scene. Source: `shared-effects/CompleteTransitions.tsx`.
-- Import: `import {ProjectorReveal} from "./shared-effects";`
+- Category: Reveals & Masks. Kind: scene. Source: `CompleteTransitions.tsx`.
+- Import: `import {ProjectorReveal} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 - Source audit: E060.
@@ -1599,8 +1605,8 @@ Candle collapses into slit; feathered light cone grows, reveals type, flickers t
 
 Camera follows chart, pulls back to giant candle and zooms toward its tip; includes motion streaks.
 
-- Category: Transitions. Kind: scene. Source: `shared-effects/CompleteTransitions.tsx`.
-- Import: `import {ChartTipZoom} from "./shared-effects";`
+- Category: Transitions. Kind: scene. Source: `CompleteTransitions.tsx`.
+- Import: `import {ChartTipZoom} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 - Source audit: E061.
@@ -1618,8 +1624,8 @@ Camera follows chart, pulls back to giant candle and zooms toward its tip; inclu
 
 Raster-sampled glyph/object silhouette becomes cells, then fills outward using distance and deterministic noise.
 
-- Category: Transitions. Kind: scene. Source: `shared-effects/CompleteAtmosphere.tsx`.
-- Import: `import {PixelField} from "./shared-effects";`
+- Category: Transitions. Kind: scene. Source: `CompleteAtmosphere.tsx`.
+- Import: `import {PixelField} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 - Source audit: E063.
@@ -1638,8 +1644,8 @@ Raster-sampled glyph/object silhouette becomes cells, then fills outward using d
 
 Camera pulls back from a thin-bezel television, revealing its feet, floor and surrounding room landmarks.
 
-- Category: Transitions. Kind: scene. Source: `shared-effects/CompleteTransitions.tsx`.
-- Import: `import {TelevisionReveal} from "./shared-effects";`
+- Category: Transitions. Kind: scene. Source: `CompleteTransitions.tsx`.
+- Import: `import {TelevisionReveal} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 - Source audit: E066.
@@ -1662,8 +1668,8 @@ Presets:
 
 Zigzag line reaches the bottom edge, cuts to a new scene and enters from the top at the same horizontal position and uninterrupted speed.
 
-- Category: Transitions. Kind: scene. Source: `shared-effects/CompleteTransitions.tsx`.
-- Import: `import {LineMatchCut} from "./shared-effects";`
+- Category: Transitions. Kind: scene. Source: `CompleteTransitions.tsx`.
+- Import: `import {LineMatchCut} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 - Source audit: E067.
@@ -1680,8 +1686,8 @@ Zigzag line reaches the bottom edge, cuts to a new scene and enters from the top
 
 Original vertical guides press inward while horizontal guides stay fixed; text shrinks and holds before the card reveal.
 
-- Category: Transitions. Kind: scene. Source: `shared-effects/CompleteTransitions.tsx`.
-- Import: `import {GridPress} from "./shared-effects";`
+- Category: Transitions. Kind: scene. Source: `CompleteTransitions.tsx`.
+- Import: `import {GridPress} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 - Source audit: E071.
@@ -1699,8 +1705,8 @@ Original vertical guides press inward while horizontal guides stay fixed; text s
 
 Logo becomes verification badge and docks into profile; artwork crossfade with geometry changes.
 
-- Category: Transitions. Kind: scene. Source: `shared-effects/CompleteTransitions.tsx`.
-- Import: `import {BadgeHandoff} from "./shared-effects";`
+- Category: Transitions. Kind: scene. Source: `CompleteTransitions.tsx`.
+- Import: `import {BadgeHandoff} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 - Source audit: E072.
@@ -1717,8 +1723,8 @@ Logo becomes verification badge and docks into profile; artwork crossfade with g
 
 Generic cursor path/timing and press; variants elsewhere should share this foundation.
 
-- Category: UI Animation. Kind: scene. Source: `shared-effects/CompleteInterface.tsx`.
-- Import: `import {CursorClick} from "./shared-effects";`
+- Category: UI Animation. Kind: scene. Source: `CompleteInterface.tsx`.
+- Import: `import {CursorClick} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 - Source audit: E073.
@@ -1737,8 +1743,8 @@ Generic cursor path/timing and press; variants elsewhere should share this found
 
 Raised pill, moving shine, press into Z, fill response and cursor-led whip camera.
 
-- Category: UI Animation. Kind: scene. Source: `shared-effects/CompleteInterface.tsx`.
-- Import: `import {ButtonPress} from "./shared-effects";`
+- Category: UI Animation. Kind: scene. Source: `CompleteInterface.tsx`.
+- Import: `import {ButtonPress} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 - Source audit: E075.
@@ -1760,8 +1766,8 @@ Presets:
 
 Backdrop blur, translucent border, fade and vertical lift; separate from founder name/artwork.
 
-- Category: UI Animation. Kind: scene. Source: `shared-effects/CompleteInterface.tsx`.
-- Import: `import {LowerThird} from "./shared-effects";`
+- Category: UI Animation. Kind: scene. Source: `CompleteInterface.tsx`.
+- Import: `import {LowerThird} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 - Source audit: E081.
@@ -1778,8 +1784,8 @@ Backdrop blur, translucent border, fade and vertical lift; separate from founder
 
 Phone conversation bubble enlarges into an isolated composition; shared-object bounds matter.
 
-- Category: Transitions. Kind: scene. Source: `shared-effects/CompleteTransitions.tsx`.
-- Import: `import {BubbleExpand} from "./shared-effects";`
+- Category: Transitions. Kind: scene. Source: `CompleteTransitions.tsx`.
+- Import: `import {BubbleExpand} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 - Source audit: E083.
@@ -1799,8 +1805,8 @@ Phone conversation bubble enlarges into an isolated composition; shared-object b
 
 Ink texture, stamp landing and unfolding label; isolate typography/art from texture and timing.
 
-- Category: UI Animation. Kind: scene. Source: `shared-effects/CompleteInterface.tsx`.
-- Import: `import {InkStamp} from "./shared-effects";`
+- Category: UI Animation. Kind: scene. Source: `CompleteInterface.tsx`.
+- Import: `import {InkStamp} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 - Source audit: E087.
@@ -1818,8 +1824,8 @@ Ink texture, stamp landing and unfolding label; isolate typography/art from text
 
 Browser search page with typed query, result titles, site icons, snippets, pointer selection and page-load progress.
 
-- Category: UI Animation. Kind: scene. Source: `shared-effects/CompleteInterface.tsx`.
-- Import: `import {SearchJourney} from "./shared-effects";`
+- Category: UI Animation. Kind: scene. Source: `CompleteInterface.tsx`.
+- Import: `import {SearchJourney} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 - Source audit: E093.
@@ -1837,8 +1843,8 @@ Browser search page with typed query, result titles, site icons, snippets, point
 
 Outline draws, halves separate and symbol settles before supplied logo crossfade; parameterize SVG data.
 
-- Category: Reveals & Masks. Kind: scene. Source: `shared-effects/CompleteInterface.tsx`.
-- Import: `import {SplitLogo} from "./shared-effects";`
+- Category: Reveals & Masks. Kind: scene. Source: `CompleteInterface.tsx`.
+- Import: `import {SplitLogo} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 - Source audit: E135.
@@ -1857,14 +1863,14 @@ Outline draws, halves separate and symbol settles before supplied logo crossfade
 
 Three-dimensional candlestick bodies and wicks with an oblique camera, ground grid, directional lighting and data-aware framing.
 
-- Category: Data & Charts. Kind: scene. Source: `shared-effects/CompleteOptional.tsx`.
-- Import: `import {CandleGeometry} from "./shared-effects/optional";`
+- Category: Data & Charts. Kind: scene. Source: `CompleteOptional.tsx`.
+- Import: `import {CandleGeometry} from "./effects/optional";`
 - Requires: three
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 - Source audit: E096.
 - New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.
 - Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.
-- Import from shared-effects/optional. True Three.js geometry; optional WebGL dependency.
+- Import from ./effects/optional (the copied library folder). True Three.js geometry; optional WebGL dependency.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -1877,8 +1883,8 @@ Three-dimensional candlestick bodies and wicks with an oblique camera, ground gr
 
 Number progression, side entries and vertical text reveal inside pills; expose values and units.
 
-- Category: Numbers & Progress. Kind: scene. Source: `shared-effects/CompleteData.tsx`.
-- Import: `import {MetricPills} from "./shared-effects";`
+- Category: Numbers & Progress. Kind: scene. Source: `CompleteData.tsx`.
+- Import: `import {MetricPills} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 - Source audit: E102.
@@ -1898,8 +1904,8 @@ Number progression, side entries and vertical text reveal inside pills; expose v
 
 Percent becomes coin, front/back flip, quadratic fall, tumble, damped landing and following camera.
 
-- Category: Paths & Particles. Kind: scene. Source: `shared-effects/CompleteDepth.tsx`.
-- Import: `import {CoinDrop} from "./shared-effects";`
+- Category: Paths & Particles. Kind: scene. Source: `CompleteDepth.tsx`.
+- Import: `import {CoinDrop} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 - Source audit: E106.
@@ -1917,8 +1923,8 @@ Percent becomes coin, front/back flip, quadratic fall, tumble, damped landing an
 
 Opposing logo entry/merge plus staggered icon convergence, scale and exit.
 
-- Category: Paths & Particles. Kind: scene. Source: `shared-effects/CompleteDepth.tsx`.
-- Import: `import {LogoPair} from "./shared-effects";`
+- Category: Paths & Particles. Kind: scene. Source: `CompleteDepth.tsx`.
+- Import: `import {LogoPair} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 - Source audit: E110.
@@ -1938,8 +1944,8 @@ Opposing logo entry/merge plus staggered icon convergence, scale and exit.
 
 Moving gradient mist and colored light/reflection treatments; no physical volumetric simulation.
 
-- Category: Light & Texture. Kind: scene. Source: `shared-effects/CompleteAtmosphere.tsx`.
-- Import: `import {RisingMist} from "./shared-effects";`
+- Category: Light & Texture. Kind: scene. Source: `CompleteAtmosphere.tsx`.
+- Import: `import {RisingMist} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 - Source audit: E111.
@@ -1956,8 +1962,8 @@ Moving gradient mist and colored light/reflection treatments; no physical volume
 
 Texture/warped pattern around typography, with Canvas implementation variants.
 
-- Category: Light & Texture. Kind: scene. Source: `shared-effects/CompleteAtmosphere.tsx`.
-- Import: `import {WarpDots} from "./shared-effects";`
+- Category: Light & Texture. Kind: scene. Source: `CompleteAtmosphere.tsx`.
+- Import: `import {WarpDots} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 - Source audit: E112.
@@ -1975,8 +1981,8 @@ Texture/warped pattern around typography, with Canvas implementation variants.
 
 Technical background plus pixel glyph reveal and social-card entrance; page-specific source.
 
-- Category: Light & Texture. Kind: scene. Source: `shared-effects/CompleteAtmosphere.tsx`.
-- Import: `import {PerspectiveGrid} from "./shared-effects";`
+- Category: Light & Texture. Kind: scene. Source: `CompleteAtmosphere.tsx`.
+- Import: `import {PerspectiveGrid} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 - Source audit: E113.
@@ -1993,8 +1999,8 @@ Technical background plus pixel glyph reveal and social-card entrance; page-spec
 
 Blue curved graphics grow through a circular mask then slide; expose geometry and dot field.
 
-- Category: Reveals & Masks. Kind: scene. Source: `shared-effects/CompleteAtmosphere.tsx`.
-- Import: `import {HalftoneArc} from "./shared-effects";`
+- Category: Reveals & Masks. Kind: scene. Source: `CompleteAtmosphere.tsx`.
+- Import: `import {HalftoneArc} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 - Source audit: E116.
@@ -2012,8 +2018,8 @@ Blue curved graphics grow through a circular mask then slide; expose geometry an
 
 Grain, dot size variation and framing marks; independent texture helpers.
 
-- Category: Light & Texture. Kind: scene. Source: `shared-effects/CompleteAtmosphere.tsx`.
-- Import: `import {GrainField} from "./shared-effects";`
+- Category: Light & Texture. Kind: scene. Source: `CompleteAtmosphere.tsx`.
+- Import: `import {GrainField} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 - Source audit: E117.
@@ -2032,8 +2038,8 @@ Grain, dot size variation and framing marks; independent texture helpers.
 
 Chosen failure is emphasized while others dim; card flattens into red route.
 
-- Category: UI Animation. Kind: scene. Source: `shared-effects/CompleteWorkflow.tsx`.
-- Import: `import {FailureRoute} from "./shared-effects";`
+- Category: UI Animation. Kind: scene. Source: `CompleteWorkflow.tsx`.
+- Import: `import {FailureRoute} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 - Source audit: E126.
@@ -2052,8 +2058,8 @@ Chosen failure is emphasized while others dim; card flattens into red route.
 
 Four blocks approach from alternating sides; distinguish animated assembly from static mark variants.
 
-- Category: Reveals & Masks. Kind: scene. Source: `shared-effects/CompleteAtmosphere.tsx`.
-- Import: `import {PixelLogo} from "./shared-effects";`
+- Category: Reveals & Masks. Kind: scene. Source: `CompleteAtmosphere.tsx`.
+- Import: `import {PixelLogo} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 - Source audit: E129.
@@ -2071,14 +2077,14 @@ Four blocks approach from alternating sides; distinguish animated assembly from 
 
 Temporal motion blur on a falling rounded rectangle with gravity, diminishing rebounds and contact squash. Accepts custom frame-driven children.
 
-- Category: Transitions. Kind: scene. Source: `shared-effects/CompleteOptional.tsx`.
-- Import: `import {CameraMotionBlur} from "./shared-effects/optional";`
+- Category: Transitions. Kind: scene. Source: `CompleteOptional.tsx`.
+- Import: `import {CameraMotionBlur} from "./effects/optional";`
 - Requires: @remotion/motion-blur
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 - Source audit: E133.
 - New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.
 - Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.
-- Import from shared-effects/optional. Uses the maintained Remotion temporal sampler.
+- Import from ./effects/optional (the copied library folder). Uses the maintained Remotion temporal sampler.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -2093,8 +2099,8 @@ Temporal motion blur on a falling rounded rectangle with gravity, diminishing re
 
 A per-letter blue-white light sweep: a bright front, colored wake, return to white and a retained final word. No camera motion.
 
-- Category: Typography. Kind: scene. Source: `shared-effects/TextLightSweep.tsx`.
-- Import: `import {TextLightSweep} from "./shared-effects";`
+- Category: Typography. Kind: scene. Source: `TextLightSweep.tsx`.
+- Import: `import {TextLightSweep} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 - Text only: pair it with your own camera move or letter entrance.
@@ -2118,8 +2124,8 @@ Presets:
 
 Layered aurora curtains with folding edges, vertical rays, shimmer and ordered dithering. Original dithercn field adapted for frame-driven playback.
 
-- Category: Light & Texture. Kind: scene. Source: `shared-effects/DitherAurora.tsx`.
-- Import: `import {DitherAurora} from "./shared-effects";`
+- Category: Light & Texture. Kind: scene. Source: `DitherAurora.tsx`.
+- Import: `import {DitherAurora} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 - Adapted from https://github.com/opencoredev/dithercn (MIT); license in dither/LICENSE.
@@ -2158,8 +2164,8 @@ Presets:
 
 Rotating Earth with real land outlines, shaded terminator, dithered atmosphere, pulsing geographic markers and lifted great-circle routes.
 
-- Category: Depth & Camera. Kind: scene. Source: `shared-effects/DitherGlobe.tsx`.
-- Import: `import {DitherGlobe} from "./shared-effects";`
+- Category: Depth & Camera. Kind: scene. Source: `DitherGlobe.tsx`.
+- Import: `import {DitherGlobe} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
 - Adapted from dithercn (MIT); bundled Natural Earth land mask is public domain. See dither/LICENSE.

@@ -78,9 +78,21 @@ import {Scene} from "./Scene";
 
 export const installSnippet = (meta: EffectMeta) =>
   [
-    "# Copy the library files (not gallery/) into your Remotion project",
+    "# Copy the library into src/effects/ (a local folder, not an npm package; don't copy gallery/)",
     "git clone --depth 1 https://github.com/holy-cursor/Remotion-Effects-Library",
-    "mkdir -p src/effects && cp -r Remotion-Effects-Library/*.ts Remotion-Effects-Library/*.tsx Remotion-Effects-Library/core Remotion-Effects-Library/meta Remotion-Effects-Library/dither src/effects/",
-    ...(meta.requires?.length ? [`npm i ${meta.requires.join(" ")}`] : []),
+    "mkdir -p src/effects",
+    "cp Remotion-Effects-Library/*.ts Remotion-Effects-Library/*.tsx src/effects/",
+    "cp -r Remotion-Effects-Library/core Remotion-Effects-Library/meta Remotion-Effects-Library/dither src/effects/",
+    "",
+    "# Needed even if you don't use these effects: TypeScript checks every copied file.",
+    "# Match @remotion/motion-blur to your remotion version.",
+    "npm i ogl three @remotion/motion-blur@4.0.534",
+    "npm i -D @types/three",
+    "",
+    "# Theme fonts. Import them once in src/Root.tsx, or text falls back to a system font:",
+    "npm i @fontsource-variable/inter-tight @fontsource-variable/space-grotesk @fontsource-variable/fraunces @fontsource-variable/jetbrains-mono @fontsource/instrument-serif",
+    '#   import "@fontsource-variable/inter-tight";  (and the other four;',
+    '#   for instrument-serif use "@fontsource/instrument-serif/400.css" and "/400-italic.css")',
+    "",
     "# Uses the remotion and react versions already in your project",
   ].join("\n");

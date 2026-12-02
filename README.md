@@ -11,9 +11,10 @@ The remaining source inventory has been implemented: **80 additions cover 85 sou
 
 | Path | What it is |
 | --- | --- |
-| `*.tsx`, `index.ts` | The effects. Copy these into your project. |
+| `*.tsx`, `*.ts` | The effects and `index.ts`. Copy these into your project. |
 | `core/` | Design tokens, `EffectTheme`, shared props and easing. |
 | `meta/` | One description per effect: category, props schema and presets. Drives the gallery and the manifests. |
+| `dither/` | Shader and dither helpers used by DitherAurora and DitherGlobe. Copy it with the effects. |
 | `gallery/` | The gallery web app (Vite and React, with `@remotion/player`). |
 | `SKILL.md` | Agent skill instructions. |
 | `vercel.json` | Vercel build settings for the gallery. |
@@ -46,11 +47,40 @@ Every page has a real URL: `/effects`, `/effects/<slug>` and `/category/<id>`. A
 ---
 ## Use in an existing Remotion project
 
-Copy this folder into your project. Install `ogl` for MoltenMetal. Use the React and Remotion versions already used by your project.
+```bash
+# 1. Copy the library into src/effects/ (a local folder, not an npm package)
+git clone --depth 1 https://github.com/holy-cursor/Remotion-Effects-Library
+mkdir -p src/effects
+cp Remotion-Effects-Library/*.ts Remotion-Effects-Library/*.tsx src/effects/
+cp -r Remotion-Effects-Library/core Remotion-Effects-Library/meta Remotion-Effects-Library/dither src/effects/
+
+# 2. Packages some effects import. Install all of them: TypeScript checks every copied file,
+#    including effects you never use. Match @remotion/motion-blur to your remotion version.
+npm i ogl three @remotion/motion-blur@4.0.534
+npm i -D @types/three
+
+# 3. The fonts the themes use
+npm i @fontsource-variable/inter-tight @fontsource-variable/space-grotesk @fontsource-variable/fraunces @fontsource-variable/jetbrains-mono @fontsource/instrument-serif
+```
+
+Then load the fonts once, at the top of `src/Root.tsx` (or your entry file). Without these imports nothing errors, but text silently falls back to a system font:
+
+```tsx
+import "@fontsource-variable/inter-tight";
+import "@fontsource-variable/space-grotesk";
+import "@fontsource-variable/fraunces";
+import "@fontsource-variable/jetbrains-mono";
+import "@fontsource/instrument-serif/400.css";
+import "@fontsource/instrument-serif/400-italic.css";
+```
+
+Use your project's own `react` and `remotion`. Don't copy `gallery/`: it has its own `node_modules`, and copying it would add a second copy of React.
+
+Then import from the local folder:
 
 ```tsx
 import {useCurrentFrame} from 'remotion';
-import {PixelCascade, CharacterFlip} from './shared-effects';
+import {PixelCascade, CharacterFlip} from './effects'; // the folder you copied, not an npm package
 
 export function Scene() {
   const frame = useCurrentFrame();
@@ -103,7 +133,7 @@ FormSendFlight now contracts the form into an envelope, closes the flap and send
 
 ## Gallery
 
-Double-click `gallery.cmd` (or run `npm run start` in `gallery/`). It opens http://127.0.0.1:4198/. The first run installs dependencies into `gallery/node_modules` only. That folder sits beside the effect files, not above them, so copying `shared-effects` into a project does not drag in a second React.
+Double-click `gallery.cmd` (or run `npm run start` in `gallery/`). It opens http://127.0.0.1:4198/. The first run installs dependencies into `gallery/node_modules` only. That folder sits beside the effect files, not above them, so copying the library files into a project does not drag in a second React.
 
 Each effect page has a live player with a scrubber, a customize panel (content, timing, theme, palette, accent, font, background, grain, grid, undo/redo/reset, share link), style presets, usage code, the source and a props table. Search with `Ctrl K` or `/`. Move between effects with `j` and `k`, play or pause with `Space`, step frames with `,` and `.`, and switch light/dark with `t`.
 

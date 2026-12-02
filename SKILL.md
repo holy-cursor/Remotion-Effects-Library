@@ -61,6 +61,8 @@ import "@fontsource/instrument-serif/400.css";
 import "@fontsource/instrument-serif/400-italic.css";
 ```
 
+Text uses your project's own font unless you choose one. Pass `fontFamily` (`"sans"`, `"grotesk"`, `"serif"`, `"display"` or `"mono"`) on an effect or on `<EffectTheme>` to use the library's fonts. Without the font imports above, those names fall back to system fonts with no error.
+
 Use your project's own `react` and `remotion`. Don't copy `gallery/`: it has its own `node_modules`, and copying it would add a second copy of React.
 
 ### 3. Drive it with progress
@@ -75,7 +77,7 @@ export const Beat: React.FC = () => {
   const frame = useCurrentFrame();
   const p = interpolate(frame, [12, 60], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   return (
-    <EffectTheme palette="saint-orange" theme="light">
+    <EffectTheme palette="saint-orange" theme="light" fontFamily="sans">
       <div style={{width: 1280, height: 720, position: 'relative'}}>
         <Iris progress={p}><YourShot /></Iris>
       </div>

@@ -93,6 +93,7 @@ export const installSnippet = (meta: EffectMeta) =>
     "npm i @fontsource-variable/inter-tight @fontsource-variable/space-grotesk @fontsource-variable/fraunces @fontsource-variable/jetbrains-mono @fontsource/instrument-serif",
     '#   import "@fontsource-variable/inter-tight";  (and the other four;',
     '#   for instrument-serif use "@fontsource/instrument-serif/400.css" and "/400-italic.css")',
+    '# Then pick one with fontFamily="sans" | "grotesk" | "serif" | "display" | "mono"; text otherwise uses your project's font.',
     "",
     "# Uses the remotion and react versions already in your project",
   ].join("\n");

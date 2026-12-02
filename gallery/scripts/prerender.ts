@@ -74,7 +74,7 @@ const library = {
   codeRepository: REPO,
   programmingLanguage: ["TypeScript", "React"],
   runtimePlatform: "Remotion 4",
-  author: { "@type": "Person", name: "David Adeyemi", alternateName: "Saint", url: "https://davidade.xyz" },
+  author: { "@type": "Person", name: "David", alternateName: "Saint", url: "https://www.davidade.xyz/" },
 };
 
 function effectPage(m: EffectMeta): Page {

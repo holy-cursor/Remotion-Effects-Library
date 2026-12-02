@@ -19,7 +19,7 @@ import { compositionSnippet, installSnippet, usageSnippet } from "../src/lib/sni
 
 const SITE = "https://effects.davidade.xyz";
 const REPO = "https://github.com/holy-cursor/Remotion-Effects-Library";
-const NAME = "Motion Effects";
+const NAME = "Remotion Effects Library";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const dist = path.resolve(here, "../dist");
@@ -184,7 +184,7 @@ function homePage(): Page {
   return {
     file: "index.html",
     url: `${SITE}/`,
-    title: `${NAME}: ${EFFECTS.length} progress-driven effects for Remotion`,
+    title: `${NAME}: ${EFFECTS.length} progress-driven motion effects`,
     description: `${EFFECTS.length} reusable motion effects for Remotion video: reveals, typography, transitions, charts, UI animation and more. Each one is a React component driven by a single progress value, with a live playground, presets and copy-paste code.`,
     body,
     jsonLd: [library, { "@type": "WebSite", name: NAME, url: `${SITE}/` }],
@@ -223,11 +223,11 @@ for (const p of pages) {
   fs.writeFileSync(out, render(p));
 }
 
-const today = new Date().toISOString().slice(0, 10);
+// No <lastmod>: a build date would restamp every page on every deploy and make the signal meaningless.
 fs.writeFileSync(
   path.join(dist, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages
-    .map((p) => `  <url><loc>${p.url}</loc><lastmod>${today}</lastmod></url>`)
+    .map((p) => `  <url><loc>${p.url}</loc></url>`)
     .join("\n")}\n</urlset>\n`,
 );
 

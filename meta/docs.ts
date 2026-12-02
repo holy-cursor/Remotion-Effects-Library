@@ -35,7 +35,7 @@ export function effectMarkdown(m: EffectMeta): string {
 /** Whole-library manifest in the style of an llms.txt. */
 export function libraryManifest(): string {
   const head = [
-    "# Motion Effects: progress-driven Remotion effects",
+    "# Remotion Effects Library: progress-driven effects for Remotion video",
     "",
     "> Source: https://github.com/holy-cursor/Remotion-Effects-Library. Copy the library files (not gallery/) into a Remotion 4 project and import from them. Agents: see SKILL.md.",
     "> License: MIT (see LICENSE). Example artwork and brand marks keep their own rights.",
@@ -67,7 +67,7 @@ export function libraryManifest(): string {
 /** JSON manifest (props schema, presets) for tools. */
 export function libraryJson() {
   return {
-    name: "shared-effects",
+    name: "remotion-effects-library",
     status: "preview",
     sharedProps: SHARED_PROPS,
     categories: CATEGORIES,

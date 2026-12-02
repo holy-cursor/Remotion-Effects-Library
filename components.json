@@ -1,5 +1,5 @@
 {
-  "name": "shared-effects",
+  "name": "remotion-effects-library",
   "status": "preview",
   "sharedProps": {
     "progress": {

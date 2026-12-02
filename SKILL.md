@@ -6,7 +6,7 @@ metadata:
   version: "0.1.0"
 ---
 
-# Motion Effects
+# Remotion Effects Library
 
 Give a video agent a richer visual vocabulary. Instead of writing the same fade, slide and scale again, pick an effect that matches the beat, drive it with one `progress` value, and theme it to the brand.
 

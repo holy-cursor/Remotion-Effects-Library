@@ -179,7 +179,7 @@ function FamilyIndex({ theme }: { theme: SiteTheme }) {
 }
 
 /* ------------------------------------------------------------------ agents: the real manifest */
-const FALLBACK = `# Motion Effects: progress-driven Remotion effects\n\n## How to use\n- Every effect is a pure function of \`progress\` (0..1).\n- Wrapper effects animate their \`children\`. Text effects take \`text\`.`;
+const FALLBACK = `# Remotion Effects Library: progress-driven effects for Remotion video\n\n## How to use\n- Every effect is a pure function of \`progress\` (0..1).\n- Wrapper effects animate their \`children\`. Text effects take \`text\`.`;
 function Manifest() {
   const [text, setText] = useState(FALLBACK);
   useEffect(() => {
@@ -240,7 +240,7 @@ export function Landing({ theme }: { theme: SiteTheme }) {
     <div className="lp">
       <section className="lp-hero">
         <div className="lp-intro">
-          <p className="lp-kicker">Motion Effects · {EFFECTS.length} components</p>
+          <p className="lp-kicker">Remotion Effects Library · {EFFECTS.length} components</p>
           <h1>
             Good motion shouldn't
             <br />
@@ -360,7 +360,7 @@ export function Landing({ theme }: { theme: SiteTheme }) {
 
       <footer className="lp-foot">
         <div>
-          <b>Motion Effects</b>
+          <b>Remotion Effects Library</b>
           <span className="faint">An independent motion design resource by Saint. Built with Remotion and React.</span>
         </div>
         <nav aria-label="Footer">

@@ -1,4 +1,4 @@
-# Saint Motion Effects: current inventory
+# Remotion Effects Library: current inventory
 
 Updated 2026-11-26. 114 active effects after requested removals.
 

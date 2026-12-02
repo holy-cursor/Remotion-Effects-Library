@@ -41,7 +41,7 @@ The gallery uses `#` routes, so it needs no rewrites. The build compiles the eff
 
 ## License
 
-[MIT](LICENSE) for the effect code, `core/`, `meta/` and the gallery. Example artwork, logos and brand marks supplied by a user keep their own rights. Third-party dependencies keep their own licenses.
+[MIT](LICENSE) for the effect code, `core/`, `meta/` and the gallery. `dither/` is adapted from [dithercn](https://github.com/opencoredev/dithercn) and keeps its own MIT license in [`dither/LICENSE`](dither/LICENSE). Example artwork, logos and brand marks supplied by a user keep their own rights. Third-party dependencies keep their own licenses.
 
 ---
 ## Use in an existing Remotion project

@@ -31,13 +31,13 @@ On Windows you can double-click `gallery.cmd` instead.
 
 ## Deploy on Vercel
 
-Import this repository in Vercel and keep the **Root Directory** at the repository root. `vercel.json` sets everything else:
+Import this repository in Vercel and set the **Root Directory** to `gallery`. `gallery/vercel.json` sets everything else:
 
-- install: `npm ci --prefix gallery`
-- build: `npm run build --prefix gallery`
-- output: `gallery/dist`
+- install: `npm ci`
+- build: `npm run build` (Vite, then `scripts/prerender.ts`)
+- output: `dist`, served with `cleanUrls`
 
-The gallery uses `#` routes, so it needs no rewrites. The build compiles the effect files from the repository root, so the root directory must stay at the top level.
+Every page has a real URL: `/effects`, `/effects/<slug>` and `/category/<id>`. After the Vite build, `scripts/prerender.ts` writes one HTML file per page with the effect's name, description, usage code, props, notes and presets already in the HTML, so crawlers and agents that don't run JavaScript can read it. The app then takes over as usual. The same step writes `sitemap.xml` and `llms.txt`; `robots.txt` is in `gallery/public`. Old `#/effects/<slug>?s=…` share links still work: the app rewrites them to the path form on load.
 
 ## License
 

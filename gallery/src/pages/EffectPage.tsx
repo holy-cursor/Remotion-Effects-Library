@@ -115,9 +115,9 @@ export function EffectPage({ meta, siteTheme, state }: { meta: EffectMeta; siteT
         <div className="fx-top">
           <div>
             <div className="crumbs">
-              <a href="#/effects">Effects</a>
+              <a href="/effects">Effects</a>
               <span>/</span>
-              <a href={`#/category/${meta.category}`}>{cat?.name}</a>
+              <a href={`/category/${meta.category}`}>{cat?.name}</a>
             </div>
             <h1 className="fx-title">{meta.name}</h1>
             <p className="fx-desc">{meta.description}</p>
@@ -130,10 +130,10 @@ export function EffectPage({ meta, siteTheme, state }: { meta: EffectMeta; siteT
               <Icon name="doc" />
             </button>
             <span className="fx-pager">
-              <button className="icon-btn" onClick={() => go(`#/effects/${prev.slug}`)} title={`Previous: ${prev.name} (k)`} aria-label={`Previous effect: ${prev.name}`}>
+              <button className="icon-btn" onClick={() => go(`/effects/${prev.slug}`)} title={`Previous: ${prev.name} (k)`} aria-label={`Previous effect: ${prev.name}`}>
                 <Icon name="left" />
               </button>
-              <button className="icon-btn" onClick={() => go(`#/effects/${next.slug}`)} title={`Next: ${next.name} (j)`} aria-label={`Next effect: ${next.name}`}>
+              <button className="icon-btn" onClick={() => go(`/effects/${next.slug}`)} title={`Next: ${next.name} (j)`} aria-label={`Next effect: ${next.name}`}>
                 <Icon name="right" />
               </button>
             </span>

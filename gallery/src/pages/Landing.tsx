@@ -97,7 +97,7 @@ function Scrubber({ theme }: { theme: SiteTheme }) {
           clickToPlay={false}
           acknowledgeRemotionLicense
         />
-        <a className="sc-tag" href={`#/effects/${meta.slug}`}>
+        <a className="sc-tag" href={`/effects/${meta.slug}`}>
           {meta.name} <Icon name="right" />
         </a>
       </div>
@@ -143,7 +143,7 @@ function FamilyIndex({ theme }: { theme: SiteTheme }) {
       <ol className="ix-list">
         {rows.map((r, i) => (
           <li key={r.c.id}>
-            <a href={`#/category/${r.c.id}`} className={i === on ? "on" : ""} onMouseEnter={() => setOn(i)} onFocus={() => setOn(i)}>
+            <a href={`/category/${r.c.id}`} className={i === on ? "on" : ""} onMouseEnter={() => setOn(i)} onFocus={() => setOn(i)}>
               <span className="ix-n">{String(i + 1).padStart(2, "0")}</span>
               <span className="ix-name">{r.c.name}</span>
               <span className="ix-blurb">{r.c.blurb}</span>
@@ -251,7 +251,7 @@ export function Landing({ theme }: { theme: SiteTheme }) {
             working with Remotion.
           </p>
           <div className="lp-cta">
-            <a className="btn primary lg" href="#/effects">
+            <a className="btn primary lg" href="/effects">
               Explore effects <Icon name="right" />
             </a>
             <a className="btn lg" href={REPO} target="_blank" rel="noopener noreferrer">
@@ -370,7 +370,7 @@ export function Landing({ theme }: { theme: SiteTheme }) {
           <a href={X_URL} target="_blank" rel="noopener noreferrer">
             X
           </a>
-          <a href="#/effects">Browse effects</a>
+          <a href="/effects">Browse effects</a>
         </nav>
       </footer>
     </div>

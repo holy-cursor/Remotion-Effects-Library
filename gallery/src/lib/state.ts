@@ -14,29 +14,59 @@ export type Route =
   | { page: "effect"; slug: string; state?: string }
   | { page: "all" };
 
-export function parseHash(hash: string): Route {
-  const h = hash.replace(/^#\/?/, "");
-  const [path, query = ""] = h.split("?");
-  const parts = path.split("/").filter(Boolean);
-  const q = new URLSearchParams(query);
+/**
+ * Routes are real paths so every page has its own HTML file (see scripts/prerender.ts):
+ *   /                 home
+ *   /effects          all effects
+ *   /effects/<slug>   one effect, customize state in ?s=
+ *   /category/<id>    one family
+ */
+export function parsePath(pathname: string, search = ""): Route {
+  const parts = pathname.replace(/\.html$/, "").split("/").filter(Boolean);
+  const q = new URLSearchParams(search);
   if (parts[0] === "effects" && parts[1]) return { page: "effect", slug: parts[1], state: q.get("s") ?? undefined };
   if (parts[0] === "category" && parts[1]) return { page: "category", id: parts[1] };
   if (parts[0] === "effects") return { page: "all" };
   return { page: "home" };
 }
 
+/** Paths the app routes itself; anything else (manifests, files) is a normal link. */
+export const isAppPath = (pathname: string) => pathname === "/" || /^\/(effects|category)(\/[^/.]+)?\/?$/.test(pathname);
+
+/**
+ * Old share links used hash routes: /#/effects/<slug>?s=<state>. Hashes never reach
+ * the server, so rewrite them to the path form in place before the app renders.
+ */
+export function upgradeLegacyHash(): void {
+  const h = location.hash;
+  if (!h.startsWith("#/")) return;
+  const [path, query = ""] = h.slice(1).split("?");
+  const clean = "/" + path.split("/").filter(Boolean).join("/");
+  history.replaceState(null, "", clean + (query ? "?" + query : ""));
+}
+
+const NAV = "fx:navigate";
+
 export function useRoute(): Route {
-  const [route, setRoute] = useState(() => parseHash(location.hash));
+  const read = () => parsePath(location.pathname, location.search);
+  const [route, setRoute] = useState(read);
   useEffect(() => {
-    const on = () => setRoute(parseHash(location.hash));
-    window.addEventListener("hashchange", on);
-    return () => window.removeEventListener("hashchange", on);
+    const on = () => setRoute(read());
+    window.addEventListener("popstate", on);
+    window.addEventListener(NAV, on);
+    return () => {
+      window.removeEventListener("popstate", on);
+      window.removeEventListener(NAV, on);
+    };
   }, []);
   return route;
 }
 
-export const go = (hash: string) => {
-  if (location.hash !== hash) location.hash = hash;
+/** Client-side navigation to an app path ("/effects/iris"). */
+export const go = (to: string) => {
+  if (location.pathname + location.search === to) return;
+  history.pushState(null, "", to);
+  window.dispatchEvent(new Event(NAV));
 };
 
 /* ------------------------------------------------------------ site theme */
@@ -183,8 +213,9 @@ export function useCustomize(meta: EffectMeta, siteTheme: "light" | "dark", init
 
   useEffect(() => {
     const s = encodeState(values, defaults);
-    const target = `#/effects/${meta.slug}${s ? "?s=" + s : ""}`;
-    if (location.hash !== target) history.replaceState(null, "", target);
+    const target = `/effects/${meta.slug}${s ? "?s=" + s : ""}`;
+    if (location.pathname !== `/effects/${meta.slug}`) return; // navigated away; don't rewrite another page's URL
+    if (location.pathname + location.search !== target) history.replaceState(null, "", target);
   }, [values, defaults, meta.slug]);
 
   return {

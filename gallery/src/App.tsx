@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { CATEGORIES, EFFECTS, EFFECTS_BY_SLUG } from "../../meta/effects";
 import type { EffectMeta } from "../../meta/schema";
 import { MISSING_EXPORTS } from "./preview/bindings";
-import { defaultsFor, go, ORDER, useRoute, useSiteTheme, type SiteTheme } from "./lib/state";
+import { defaultsFor, go, isAppPath, ORDER, useRoute, useSiteTheme, type SiteTheme } from "./lib/state";
 import { EffectPage } from "./pages/EffectPage";
 import { Landing } from "./pages/Landing";
 import { Icon, Toaster } from "./ui/bits";
@@ -31,7 +31,7 @@ function SearchPalette({ open, onClose }: { open: boolean; onClose: () => void }
   if (!open) return null;
   const pick = (m?: EffectMeta) => {
     if (!m) return;
-    go(`#/effects/${m.slug}`);
+    go(`/effects/${m.slug}`);
     onClose();
   };
   return (
@@ -100,13 +100,13 @@ function Sidebar({ current }: { current?: string }) {
         return (
           <div key={c.id}>
             <h4>
-              <a href={`#/category/${c.id}`}>{c.name}</a>
+              <a href={`/category/${c.id}`}>{c.name}</a>
               <span>{items.length}</span>
             </h4>
             <ul>
               {items.map((m) => (
                 <li key={m.slug}>
-                  <a href={`#/effects/${m.slug}`} className={current === m.slug ? "on" : ""}>
+                  <a href={`/effects/${m.slug}`} className={current === m.slug ? "on" : ""}>
                     {m.name}
                   </a>
                 </li>
@@ -123,7 +123,7 @@ function Cards({ items, theme }: { items: readonly EffectMeta[]; theme: SiteThem
   return (
     <div className="grid">
       {items.map((m) => (
-        <a key={m.slug} className="card" href={`#/effects/${m.slug}`}>
+        <a key={m.slug} className="card" href={`/effects/${m.slug}`}>
           <LiveCard slug={m.slug} values={defaultsFor(m, theme)} />
           <div className="meta">
             <b>
@@ -142,7 +142,7 @@ function IndexPage({ title, blurb, items, theme }: { title: string; blurb: strin
   return (
     <div className="page-pad">
       <div className="crumbs mono">
-        <a href="#/">Effects</a>
+        <a href="/">Effects</a>
         <span>/</span>
         <span>{title}</span>
       </div>
@@ -174,13 +174,28 @@ export function App() {
         const i = current ? ORDER.findIndex((m) => m.slug === current) : -1;
         const n = ORDER.length;
         const next = e.key === "j" ? (i + 1) % n : (i - 1 + n) % n;
-        go(`#/effects/${ORDER[next].slug}`);
+        go(`/effects/${ORDER[next].slug}`);
       }
       if (e.key === "t") setTheme(theme === "dark" ? "light" : "dark");
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [current, theme, setTheme]);
+
+  // Same-page navigation for in-app links, so moving between effects never reloads the page.
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = (e.target as HTMLElement).closest?.("a");
+      if (!a || (a.target && a.target !== "_self") || a.hasAttribute("download")) return;
+      const url = new URL(a.href, location.href);
+      if (url.origin !== location.origin || !isAppPath(url.pathname)) return;
+      e.preventDefault();
+      go(url.pathname + url.search);
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
 
   useEffect(() => {
     window.scrollTo({ top: 0 });
@@ -204,15 +219,15 @@ export function App() {
     <>
       <header className="top">
         <div className="top-left">
-          <a className="brand" href="#/">
+          <a className="brand" href="/">
             <span className="mark" />
             <b>Motion Effects</b>
           </a>
           <nav>
-            <a href="#/effects" className={route.page === "all" || route.page === "effect" ? "on" : ""}>
+            <a href="/effects" className={route.page === "all" || route.page === "effect" ? "on" : ""}>
               Effects
             </a>
-            <a href={`#/category/${CATEGORIES[0].id}`} className={route.page === "category" ? "on" : ""}>
+            <a href={`/category/${CATEGORIES[0].id}`} className={route.page === "category" ? "on" : ""}>
               Families
             </a>
             <a href="/llms-components.txt" target="_blank" rel="noopener noreferrer">

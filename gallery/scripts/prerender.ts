@@ -1,0 +1,254 @@
+// Writes one static HTML file per route after `vite build` (`postbuild`), so crawlers
+// and agents that do not run JavaScript still get each page's text: effect name,
+// description, usage code, props, notes and presets. The app replaces this markup
+// with the interactive gallery as soon as its script runs.
+//
+// Outputs into dist/ (served with Vercel cleanUrls, so /effects/iris -> effects/iris.html):
+//   index.html               home
+//   effects.html             all effects
+//   effects/<slug>.html      one per effect
+//   category/<id>.html       one per family
+//   sitemap.xml, llms.txt    discovery files
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { CATEGORIES, EFFECTS, SHARED_PROPS } from "../../meta/effects";
+import type { EffectMeta, PropSpec } from "../../meta/schema";
+import { defaultsFor, ORDER } from "../src/lib/state";
+import { compositionSnippet, installSnippet, usageSnippet } from "../src/lib/snippet";
+
+const SITE = "https://effects.davidade.xyz";
+const REPO = "https://github.com/holy-cursor/Remotion-Effects-Library";
+const NAME = "Motion Effects";
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const dist = path.resolve(here, "../dist");
+const template = fs.readFileSync(path.join(dist, "index.html"), "utf8");
+if (!template.includes('<div id="root"></div>')) throw new Error("prerender: dist/index.html has no empty #root (already prerendered?)");
+
+const esc = (s: unknown) =>
+  String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const catName = (id: string) => CATEGORIES.find((c) => c.id === id)?.name ?? id;
+const fmtDefault = (s: PropSpec) => (s.default === undefined ? "—" : JSON.stringify(s.default));
+const importPath = (m: EffectMeta) => `./effects${m.file === "CompleteOptional.tsx" ? "/optional" : ""}`;
+/** JSON for a <script> block: no "</script>" breakout. */
+const ld = (o: unknown) => JSON.stringify(o).replace(/</g, "\\u003c");
+
+/* ------------------------------------------------------------------ chrome */
+function header(active: "home" | "effects" | "families") {
+  const on = (k: string) => (k === active ? ' class="on"' : "");
+  return `<header class="top"><div class="top-left"><a class="brand" href="/"><span class="mark"></span><b>${NAME}</b></a><nav aria-label="Main"><a href="/effects"${on("effects")}>Effects</a><a href="/category/${CATEGORIES[0].id}"${on("families")}>Families</a><a href="/llms-components.txt">For agents</a></nav></div><span class="spacer"></span><div class="top-right"><a class="btn" href="${REPO}">GitHub</a></div></header>`;
+}
+
+function sidebar(current?: string) {
+  const groups = CATEGORIES.map((c) => {
+    const items = EFFECTS.filter((m) => m.category === c.id);
+    const li = items.map((m) => `<li><a href="/effects/${m.slug}"${m.slug === current ? ' class="on"' : ""}>${esc(m.name)}</a></li>`).join("");
+    return `<div><h4><a href="/category/${c.id}">${esc(c.name)}</a><span>${items.length}</span></h4><ul>${li}</ul></div>`;
+  }).join("");
+  return `<nav class="side" aria-label="All effects">${groups}</nav>`;
+}
+
+const layout = (current: string | undefined, main: string) => `<div class="layout">${sidebar(current)}<main class="main">${main}</main></div>`;
+
+const code = (label: string, body: string) =>
+  `<div class="code"><div class="code-head"><span class="mono faint">${esc(label)}</span></div><pre><code>${esc(body)}</code></pre></div>`;
+
+function propsTable(m: EffectMeta) {
+  const own = Object.entries(m.props);
+  const shared = m.sharedProps ? Object.entries(SHARED_PROPS).filter(([k]) => !(k in m.props)) : [];
+  const row = ([k, s]: [string, PropSpec], isShared: boolean) =>
+    `<tr${isShared ? ' class="shared"' : ""}><td>${esc(k)}${s.required ? '<span class="req" title="Required">*</span>' : ""}</td><td><code>${esc(s.type)}</code></td><td><code>${esc(fmtDefault(s))}</code></td><td class="muted">${isShared ? '<span class="badge">shared</span> ' : ""}${esc(s.description)}</td></tr>`;
+  return `<div class="code" style="overflow-x:auto"><table class="props"><thead><tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr></thead><tbody>${own.map((e) => row(e, false)).join("")}${shared.map((e) => row(e, true)).join("")}</tbody></table></div>`;
+}
+
+/* ------------------------------------------------------------------ pages */
+type Page = { file: string; url: string; title: string; description: string; body: string; jsonLd: unknown[] };
+
+const library = {
+  "@type": "SoftwareSourceCode",
+  "@id": `${SITE}/#library`,
+  name: NAME,
+  description: `${EFFECTS.length} progress-driven motion effects for Remotion video, written as React components. Each effect is a pure function of one progress value from 0 to 1.`,
+  url: `${SITE}/`,
+  codeRepository: REPO,
+  programmingLanguage: ["TypeScript", "React"],
+  runtimePlatform: "Remotion 4",
+  author: { "@type": "Person", name: "David Adeyemi", alternateName: "Saint", url: "https://davidade.xyz" },
+};
+
+function effectPage(m: EffectMeta): Page {
+  const o = ORDER.findIndex((x) => x.slug === m.slug);
+  const prev = ORDER[(o - 1 + ORDER.length) % ORDER.length];
+  const next = ORDER[(o + 1) % ORDER.length];
+  const defaults = defaultsFor(m, "dark");
+  const facts = [
+    `Category: <a href="/category/${m.category}">${esc(catName(m.category))}</a>`,
+    `Kind: ${esc(m.kind)}`,
+    `Export: <code>${esc(m.exportName)}</code> from <code>${esc(importPath(m))}</code>`,
+    `Source: <a href="${REPO}/blob/main/${encodeURI(m.file)}"><code>${esc(m.file)}</code></a>`,
+    m.requires?.length ? `Requires: ${m.requires.map((r) => `<code>${esc(r)}</code>`).join(", ")}` : "",
+    m.sharedProps ? "Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens)." : "Primitive: does not take the shared props.",
+  ].filter(Boolean);
+  const notes = m.notes?.length ? `<h2>Notes</h2><ul class="notes">${m.notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>` : "";
+  const presets = m.presets?.length
+    ? `<h2>Presets</h2><ul class="notes">${m.presets.map((p) => `<li><b>${esc(p.name)}</b>: ${esc(p.description)} <code>${esc(JSON.stringify(p.values))}</code></li>`).join("")}</ul>`
+    : "";
+  const main = `<article class="fx-page"><div class="fx-main" style="min-width:0">
+<div class="fx-top"><div><div class="crumbs"><a href="/effects">Effects</a><span>/</span><a href="/category/${m.category}">${esc(catName(m.category))}</a></div>
+<h1 class="fx-title">${esc(m.name)}</h1><p class="fx-desc">${esc(m.description)}</p></div></div>
+<div class="plate"><div class="stage-wrap"><div class="stage"></div></div></div>
+<section class="doc-tabs"><div class="doc-body">
+<h2>Usage</h2>${code("Scene.tsx", usageSnippet(m, defaults, defaults))}${code("Root.tsx", compositionSnippet(m))}${code("Install", installSnippet(m))}
+<h2>Details</h2><ul class="notes">${facts.map((f) => `<li>${f}</li>`).join("")}</ul>
+<h2>Props</h2>${propsTable(m)}${notes}${presets}
+<p class="crumbs"><a href="/effects/${prev.slug}" rel="prev">Previous: ${esc(prev.name)}</a><span>·</span><a href="/effects/${next.slug}" rel="next">Next: ${esc(next.name)}</a></p>
+</div></section></div></article>`;
+  const url = `${SITE}/effects/${m.slug}`;
+  return {
+    file: `effects/${m.slug}.html`,
+    url,
+    title: `${m.name} · ${NAME}`,
+    description: `${m.name}: ${m.description} A progress-driven Remotion effect (${catName(m.category)}) with typed props, presets and copy-paste usage code.`,
+    body: header("effects") + layout(m.slug, main),
+    jsonLd: [
+      {
+        "@type": "SoftwareSourceCode",
+        name: `${m.name} (${m.exportName})`,
+        description: m.description,
+        url,
+        codeRepository: REPO,
+        programmingLanguage: "TypeScript",
+        runtimePlatform: "Remotion 4",
+        keywords: m.tags.join(", "),
+        isPartOf: { "@id": `${SITE}/#library` },
+      },
+      breadcrumbs([["Effects", `${SITE}/effects`], [catName(m.category), `${SITE}/category/${m.category}`], [m.name, url]]),
+    ],
+  };
+}
+
+function breadcrumbs(items: [string, string][]) {
+  return {
+    "@type": "BreadcrumbList",
+    itemListElement: items.map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })),
+  };
+}
+
+function cards(items: readonly EffectMeta[]) {
+  return `<div class="grid">${items
+    .map((m) => `<a class="card" href="/effects/${m.slug}"><div class="thumb"></div><div class="meta"><b>${esc(m.name)}</b><p>${esc(m.description)}</p></div></a>`)
+    .join("")}</div>`;
+}
+
+function indexPage(file: string, urlPath: string, title: string, blurb: string, items: readonly EffectMeta[], active: "effects" | "families"): Page {
+  const main = `<div class="page-pad"><div class="crumbs mono"><a href="/">Effects</a><span>/</span><span>${esc(title)}</span></div><h1 class="page-title">${esc(title)}</h1><p class="fx-desc">${esc(blurb)}</p>${cards(items)}</div>`;
+  const url = SITE + urlPath;
+  return {
+    file,
+    url,
+    title: `${title} · ${NAME}`,
+    description: `${title}: ${blurb} ${items.length} progress-driven Remotion effects.`,
+    body: header(active) + layout(undefined, main),
+    jsonLd: [
+      {
+        "@type": "CollectionPage",
+        name: `${title} · ${NAME}`,
+        url,
+        isPartOf: { "@id": `${SITE}/#library` },
+        hasPart: items.map((m) => ({ "@type": "SoftwareSourceCode", name: m.name, url: `${SITE}/effects/${m.slug}` })),
+      },
+    ],
+  };
+}
+
+function homePage(): Page {
+  const families = CATEGORIES.map((c) => {
+    const items = EFFECTS.filter((m) => m.category === c.id);
+    return `<li><h3><a href="/category/${c.id}">${esc(c.name)}</a> <span class="faint">${items.length}</span></h3><p>${esc(c.blurb)}</p><p>${items
+      .map((m) => `<a href="/effects/${m.slug}">${esc(m.name)}</a>`)
+      .join(", ")}</p></li>`;
+  }).join("");
+  const body = `${header("home")}<main class="main landing-main"><div class="lp">
+<section class="lp-hero"><div class="lp-intro"><p class="lp-kicker">${NAME} · ${EFFECTS.length} components</p>
+<h1>Good motion shouldn't <em>start from scratch.</em></h1>
+<p class="lp-sub">A collection of reusable motion graphics, animations and visual effects for video built with code. Designed for creatives, developers and AI agents working with Remotion.</p>
+<div class="lp-cta"><a class="btn primary lg" href="/effects">Explore effects</a><a class="btn lg" href="${REPO}">View on GitHub</a></div>
+<ul class="lp-stats" aria-label="Library at a glance"><li><b>${EFFECTS.length}</b> effects</li><li><b>${CATEGORIES.length}</b> categories</li><li>Fully customizable</li></ul></div></section>
+<section class="lp-sec"><h2>How it works</h2><p>Every effect is a React component driven by one <code>progress</code> value from 0 to 1. Compute it from <code>useCurrentFrame()</code> with <code>interpolate</code>, pass it in, and the effect draws that moment. Effects share one set of props for theme, palette, accent, font, background, speed and grain. Each effect page has a live player, a customize panel, presets, usage code and a typed props table.</p>
+<p>For AI agents: the full catalogue with every prop and preset is in <a href="/llms-components.txt">llms-components.txt</a> (also <a href="/components.json">components.json</a>), and the agent skill is <a href="${REPO}/blob/main/SKILL.md">SKILL.md</a>.</p></section>
+<section class="lp-sec"><h2>The collection</h2><ol class="families">${families}</ol></section>
+<footer class="lp-foot"><div><b>${NAME}</b> <span class="faint">An independent motion design resource by Saint. Built with Remotion and React.</span></div><nav aria-label="Footer"><a href="${REPO}">GitHub</a><a href="https://x.com/0xsaint_">X</a><a href="/effects">Browse effects</a></nav></footer>
+</div></main>`;
+  return {
+    file: "index.html",
+    url: `${SITE}/`,
+    title: `${NAME}: ${EFFECTS.length} progress-driven effects for Remotion`,
+    description: `${EFFECTS.length} reusable motion effects for Remotion video: reveals, typography, transitions, charts, UI animation and more. Each one is a React component driven by a single progress value, with a live playground, presets and copy-paste code.`,
+    body,
+    jsonLd: [library, { "@type": "WebSite", name: NAME, url: `${SITE}/` }],
+  };
+}
+
+/* ------------------------------------------------------------------ write */
+function render(p: Page) {
+  const head = [
+    `<link rel="canonical" href="${p.url}" />`,
+    `<meta property="og:type" content="website" />`,
+    `<meta property="og:site_name" content="${NAME}" />`,
+    `<meta property="og:title" content="${esc(p.title)}" />`,
+    `<meta property="og:description" content="${esc(p.description)}" />`,
+    `<meta property="og:url" content="${p.url}" />`,
+    `<meta name="twitter:card" content="summary" />`,
+    `<script type="application/ld+json">${ld({ "@context": "https://schema.org", "@graph": p.jsonLd })}</script>`,
+  ].join("\n    ");
+  return template
+    .replace(/<title>[^<]*<\/title>/, `<title>${esc(p.title)}</title>`)
+    .replace(/<meta name="description" content="[^"]*" \/>/, `<meta name="description" content="${esc(p.description)}" />`)
+    .replace("</head>", `    ${head}\n  </head>`)
+    .replace('<div id="root"></div>', `<div id="root">${p.body}</div>`);
+}
+
+const pages: Page[] = [
+  homePage(),
+  indexPage("effects.html", "/effects", "All effects", "Every effect in the library.", EFFECTS, "effects"),
+  ...CATEGORIES.map((c) => indexPage(`category/${c.id}.html`, `/category/${c.id}`, c.name, c.blurb, EFFECTS.filter((m) => m.category === c.id), "families")),
+  ...EFFECTS.map(effectPage),
+];
+
+for (const p of pages) {
+  const out = path.join(dist, p.file);
+  fs.mkdirSync(path.dirname(out), { recursive: true });
+  fs.writeFileSync(out, render(p));
+}
+
+const today = new Date().toISOString().slice(0, 10);
+fs.writeFileSync(
+  path.join(dist, "sitemap.xml"),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages
+    .map((p) => `  <url><loc>${p.url}</loc><lastmod>${today}</lastmod></url>`)
+    .join("\n")}\n</urlset>\n`,
+);
+
+fs.writeFileSync(
+  path.join(dist, "llms.txt"),
+  [
+    `# ${NAME}`,
+    "",
+    `> ${EFFECTS.length} progress-driven motion effects for Remotion video, written as React components. Every effect is a pure function of one \`progress\` value from 0 to 1. Source: ${REPO}`,
+    "",
+    "## Agent files",
+    `- [Component manifest](${SITE}/llms-components.txt): every effect with its props, defaults, notes and presets, plus shared props, palettes and usage rules.`,
+    `- [components.json](${SITE}/components.json): the same catalogue as JSON.`,
+    `- [Agent skill](${REPO}/blob/main/SKILL.md): how to choose, configure and sequence effects.`,
+    "",
+    ...CATEGORIES.flatMap((c) => [
+      `## ${c.name}`,
+      "",
+      ...EFFECTS.filter((m) => m.category === c.id).map((m) => `- [${m.name}](${SITE}/effects/${m.slug}): ${m.description}`),
+      "",
+    ]),
+  ].join("\n"),
+);
+
+console.log(`prerender: ${pages.length} pages, sitemap.xml, llms.txt`);

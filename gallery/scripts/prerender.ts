@@ -177,6 +177,7 @@ function homePage(): Page {
 <div class="lp-cta"><a class="btn primary lg" href="/effects">Explore effects</a><a class="btn lg" href="${REPO}">View on GitHub</a></div>
 <ul class="lp-stats" aria-label="Library at a glance"><li><b>${EFFECTS.length}</b> effects</li><li><b>${CATEGORIES.length}</b> categories</li><li>Fully customizable</li></ul></div></section>
 <section class="lp-sec"><h2>How it works</h2><p>Every effect is a React component driven by one <code>progress</code> value from 0 to 1. Compute it from <code>useCurrentFrame()</code> with <code>interpolate</code>, pass it in, and the effect draws that moment. Effects share one set of props for theme, palette, accent, font, background, speed and grain. Each effect page has a live player, a customize panel, presets, usage code and a typed props table.</p>
+<p>Install it as an agent skill: <code>npx skills add holy-cursor/Remotion-Effects-Library</code>. The installed skill is called <code>remotion-effects-library</code>.</p>
 <p>For AI agents: the full catalogue with every prop and preset is in <a href="/llms-components.txt">llms-components.txt</a> (also <a href="/components.json">components.json</a>), and the agent skill is <a href="${REPO}/blob/main/SKILL.md">SKILL.md</a>.</p></section>
 <section class="lp-sec"><h2>The collection</h2><ol class="families">${families}</ol></section>
 <footer class="lp-foot"><div><b>${NAME}</b> <span class="faint">An independent motion design resource by Saint. Built with Remotion and React.</span></div><nav aria-label="Footer"><a href="${REPO}">GitHub</a><a href="https://x.com/0xsaint_">X</a><a href="/effects">Browse effects</a></nav></footer>
@@ -237,6 +238,14 @@ fs.writeFileSync(
     `# ${NAME}`,
     "",
     `> ${EFFECTS.length} progress-driven motion effects for Remotion video, written as React components. Every effect is a pure function of one \`progress\` value from 0 to 1. Source: ${REPO}. License: MIT.`,
+    "",
+    "## Install",
+    "",
+    "```bash",
+    "npx skills add holy-cursor/Remotion-Effects-Library",
+    "```",
+    "",
+    "The installed skill is called `remotion-effects-library`. The agent then copies the effect files into the project as a local folder; it is not an npm package.",
     "",
     "## Agent files",
     `- [Component manifest](${SITE}/llms-components.txt): every effect with its props, defaults, notes and presets, plus shared props, palettes and usage rules.`,

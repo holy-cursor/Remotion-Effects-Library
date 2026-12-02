@@ -7,6 +7,18 @@ The remaining source inventory has been implemented: **80 additions cover 85 sou
 - **For people:** the gallery gives every effect a live player with a scrubber, a customize panel (theme, palette, accent, font, timing, grain), style presets, copyable usage code and a typed props table.
 - **For agents:** [`SKILL.md`](SKILL.md) teaches a video agent how to pick, install, time and theme effects. [`llms-components.txt`](llms-components.txt) and [`components.json`](components.json) describe every effect and its props. The deployed gallery also serves both files at `/llms-components.txt` and `/components.json`.
 
+## Install
+
+For coding agents that support skills, install it with the [Skills CLI](https://www.skills.sh/docs):
+
+```bash
+npx skills add holy-cursor/Remotion-Effects-Library
+```
+
+Choose the agent and scope when prompted. This needs Node.js and npx. The installed skill is called **`remotion-effects-library`**: in Claude Code it lands in `.claude/skills/remotion-effects-library/`. Versions installed before 3 December 2026 were called `motion-effects`; remove that folder and install again.
+
+The skill teaches the agent to copy the effect files into your project. To do that yourself, follow [Use in an existing Remotion project](#use-in-an-existing-remotion-project).
+
 ## Repository layout
 
 | Path | What it is |

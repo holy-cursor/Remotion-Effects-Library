@@ -1,5 +1,5 @@
 ---
-name: motion-effects
+name: remotion-effects-library
 description: Pick and drop in ready-made, progress-driven effects for Remotion videos, including reveals, text motion, counters, transitions, depth, paths, textures, UI animation, charts and primitives. Each effect takes a normalized progress value and shares one theme API. Use when an agent is building or editing a Remotion composition and needs a polished motion moment instead of hand-rolled interpolations.
 metadata:
   author: "David (Saint)"
@@ -9,6 +9,16 @@ metadata:
 # Remotion Effects Library
 
 Give a video agent a richer visual vocabulary. Instead of writing the same fade, slide and scale again, pick an effect that matches the beat, drive it with one `progress` value, and theme it to the brand.
+
+## Install this skill
+
+```bash
+npx skills add holy-cursor/Remotion-Effects-Library
+```
+
+The installed skill is called `remotion-effects-library`. In Claude Code it lands in `.claude/skills/remotion-effects-library/`; other agents use their own skills folder. Versions before 3 December 2026 installed as `motion-effects`: remove that folder and run the command again.
+
+The skill folder holds the whole library, but your project can't import from it. Step 2 below copies the effect files into the project itself.
 
 ## When activated
 
@@ -32,7 +42,7 @@ Input: a Remotion 4 project (React 19) and a scene or beat that needs motion. Ou
 
 ### 2. Install
 
-Copy the library files into the project as a local folder, `src/effects/`, and import from `./effects`. It is not an npm package; don't `npm install` the folder name.
+Copy the library files into the project as a local folder, `src/effects/`, and import from `./effects`. It is not an npm package; don't `npm install` the folder name. If this skill is installed, you can copy from the skill folder instead of cloning.
 
 ```bash
 # 1. Copy the library into src/effects/ (a local folder, not an npm package)

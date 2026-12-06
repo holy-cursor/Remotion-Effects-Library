@@ -154,3 +154,7 @@ Each effect page has a live player with a scrubber, a customize panel (content, 
 While the gallery runs, http://127.0.0.1:4198/llms-components.txt and /components.json serve the agent manifest from `meta/`. `npm run manifest` prints the same text.
 
 Checks, run in `gallery/`: `npm run typecheck` (strict, including the legacy call shapes in `src/compat.tsx`) and `npm run check` (renders every effect at progress 0, 0.5 and 1 in light and dark and writes contact sheets; needs the gallery running).
+
+## Author
+
+Made by [David Adeyemi](https://www.davidade.xyz/), known online as Saint. How I use it: [What a forward deployed editor actually does](https://www.davidade.xyz/what-is-a-forward-deployed-editor), [Hiring a motion designer who writes the code](https://www.davidade.xyz/hire-a-motion-designer-who-codes) and [Keep the decisions, not the keystrokes](https://www.davidade.xyz/keep-creative-control-when-ai-edits). More in [Notes from the rabbit hole](https://www.davidade.xyz/notes).

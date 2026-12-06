@@ -20,6 +20,23 @@ import { compositionSnippet, installSnippet, usageSnippet } from "../src/lib/sni
 const SITE = "https://effects.davidade.xyz";
 const REPO = "https://github.com/holy-cursor/Remotion-Effects-Library";
 const NAME = "Remotion Effects Library";
+const HOME = "https://www.davidade.xyz";
+/** Same Person node as https://www.davidade.xyz/ so both hosts assert one entity. */
+const PERSON = {
+  "@type": "Person",
+  "@id": `${HOME}/#person`,
+  name: "David Adeyemi",
+  alternateName: ["Saint", "David Ade"],
+  url: `${HOME}/`,
+  jobTitle: "Motion Designer and Creative Director",
+  sameAs: ["https://x.com/0xsaint_", "https://github.com/holy-cursor", "https://www.behance.net/davidadeyemi24"],
+};
+/** Notes on davidade.xyz that cite this library, as [title, path]. */
+const NOTES: [string, string][] = [
+  ["What a forward deployed editor actually does", "/what-is-a-forward-deployed-editor"],
+  ["Hiring a motion designer who writes the code", "/hire-a-motion-designer-who-codes"],
+  ["Keep the decisions, not the keystrokes", "/keep-creative-control-when-ai-edits"],
+];
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const dist = path.resolve(here, "../dist");
@@ -75,7 +92,7 @@ const library = {
   programmingLanguage: ["TypeScript", "React"],
   license: "https://opensource.org/licenses/MIT",
   runtimePlatform: "Remotion 4",
-  author: { "@type": "Person", name: "David", alternateName: "Saint", url: "https://www.davidade.xyz/" },
+  author: PERSON,
 };
 
 function effectPage(m: EffectMeta): Page {
@@ -179,8 +196,9 @@ function homePage(): Page {
 <section class="lp-sec"><h2>How it works</h2><p>Every effect is a React component driven by one <code>progress</code> value from 0 to 1. Compute it from <code>useCurrentFrame()</code> with <code>interpolate</code>, pass it in, and the effect draws that moment. Effects share one set of props for theme, palette, accent, font, background, speed and grain. Each effect page has a live player, a customize panel, presets, usage code and a typed props table.</p>
 <p>Install it as an agent skill: <code>npx skills add holy-cursor/Remotion-Effects-Library</code>. The installed skill is called <code>remotion-effects-library</code>.</p>
 <p>For AI agents: the full catalogue with every prop and preset is in <a href="/llms-components.txt">llms-components.txt</a> (also <a href="/components.json">components.json</a>), and the agent skill is <a href="${REPO}/blob/main/SKILL.md">SKILL.md</a>.</p></section>
+<section class="lp-sec"><h2>How I use it</h2><p>I build launch films and AI editing workflows in code, and this library is part of that kit. I've written about how that works:</p><ul>${NOTES.map(([t, p]) => `<li><a href="${HOME}${p}">${esc(t)}</a></li>`).join("")}</ul></section>
 <section class="lp-sec"><h2>The collection</h2><ol class="families">${families}</ol></section>
-<footer class="lp-foot"><div><b>${NAME}</b> <span class="faint">An independent motion design resource by Saint. Built with Remotion and React.</span></div><nav aria-label="Footer"><a href="${REPO}">GitHub</a><a href="https://x.com/0xsaint_">X</a><a href="/effects">Browse effects</a></nav></footer>
+<footer class="lp-foot"><div><b>${NAME}</b> <span class="faint">An independent motion design resource by <a href="${HOME}/" rel="author">David Adeyemi</a>. Built with Remotion and React.</span></div><nav aria-label="Footer"><a href="${REPO}">GitHub</a><a href="https://x.com/0xsaint_">X</a><a href="${HOME}/notes">Notes from the rabbit hole</a><a href="/effects">Browse effects</a></nav></footer>
 </div></main>`;
   return {
     file: "index.html",
@@ -251,6 +269,12 @@ fs.writeFileSync(
     `- [Component manifest](${SITE}/llms-components.txt): every effect with its props, defaults, notes and presets, plus shared props, palettes and usage rules.`,
     `- [components.json](${SITE}/components.json): the same catalogue as JSON.`,
     `- [Agent skill](${REPO}/blob/main/SKILL.md): how to choose, configure and sequence effects.`,
+    "",
+    "## Author",
+    "",
+    `- [David Adeyemi](${HOME}/): built and maintains this library. Known online as Saint.`,
+    `- [Notes from the rabbit hole](${HOME}/notes): notes on code-built video and AI editing workflows.`,
+    ...NOTES.map(([t, p]) => `- [${t}](${HOME}${p})`),
     "",
     ...CATEGORIES.flatMap((c) => [
       `## ${c.name}`,

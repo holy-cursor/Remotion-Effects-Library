@@ -212,6 +212,13 @@ function Manifest() {
 /* ------------------------------------------------------------------ page */
 const X_URL = "https://x.com/0xsaint_";
 const SKILL_URL = `${REPO}/blob/main/SKILL.md`;
+const HOME = "https://www.davidade.xyz";
+/** Notes on davidade.xyz that cite this library. Keep in sync with scripts/prerender.ts. */
+const NOTES: [string, string][] = [
+  ["What a forward deployed editor actually does", "/what-is-a-forward-deployed-editor"],
+  ["Hiring a motion designer who writes the code", "/hire-a-motion-designer-who-codes"],
+  ["Keep the decisions, not the keystrokes", "/keep-creative-control-when-ai-edits"],
+];
 
 function SecHead({ no, label, title, children }: { no: string; label: string; title: string; children?: React.ReactNode }) {
   return (
@@ -356,12 +363,30 @@ export function Landing({ theme }: { theme: SiteTheme }) {
           </p>
           <p className="lp-why-sign">Built for people who create with code, and the agents creating alongside them.</p>
         </div>
+        <div className="lp-why-row">
+          <p>
+            I build launch films and AI editing workflows in code, and this library is part of that kit. I've written about how that works:
+          </p>
+          <ul>
+            {NOTES.map(([title, path]) => (
+              <li key={path}>
+                <a href={`${HOME}${path}`}>{title}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       <footer className="lp-foot">
         <div>
           <b>Remotion Effects Library</b>
-          <span className="faint">An independent motion design resource by Saint. Built with Remotion and React.</span>
+          <span className="faint">
+            An independent motion design resource by{" "}
+            <a href={`${HOME}/`} rel="author">
+              David Adeyemi
+            </a>
+            . Built with Remotion and React.
+          </span>
         </div>
         <nav aria-label="Footer">
           <a href={REPO} target="_blank" rel="noopener noreferrer">
@@ -370,6 +395,7 @@ export function Landing({ theme }: { theme: SiteTheme }) {
           <a href={X_URL} target="_blank" rel="noopener noreferrer">
             X
           </a>
+          <a href={`${HOME}/notes`}>Notes from the rabbit hole</a>
           <a href="/effects">Browse effects</a>
         </nav>
       </footer>

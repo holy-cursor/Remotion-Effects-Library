@@ -26,7 +26,7 @@ const PERSON = {
   "@type": "Person",
   "@id": `${HOME}/#person`,
   name: "David Adeyemi",
-  alternateName: ["Saint", "David Ade"],
+  alternateName: "Saint",
   url: `${HOME}/`,
   jobTitle: "Motion Designer and Creative Director",
   sameAs: ["https://x.com/0xsaint_", "https://github.com/holy-cursor", "https://www.behance.net/davidadeyemi24"],

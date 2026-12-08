@@ -3,6 +3,22 @@ import type { EffectMeta, PropSpec } from "../../../meta/schema";
 import { STYLE_PRESETS, type StylePreset } from "../../../core/tokens";
 import type { Values } from "../preview/bindings";
 import { CATEGORIES, EFFECTS } from "../../../meta/effects";
+import { debounced, track } from "./track";
+
+/** One event per prop once the visitor settles on a value, not one per slider tick. */
+const changeTimers = new Map<string, (slug: string, prop: string, value: unknown) => void>();
+function trackChange(slug: string, prop: string, value: unknown): void {
+  const id = slug + ":" + prop;
+  let fn = changeTimers.get(id);
+  if (!fn) {
+    fn = debounced((s: string, p: string, v: unknown) => {
+      const shown = typeof v === "object" ? JSON.stringify(v) ?? "" : String(v);
+      track("customize_change", { slug: s, prop: p, value: shown.slice(0, 120) });
+    }, 1200);
+    changeTimers.set(id, fn);
+  }
+  fn(slug, prop, value);
+}
 
 /** Reading order used by the sidebar, j/k and prev/next (grouped by category). */
 export const ORDER = CATEGORIES.flatMap((c) => EFFECTS.filter((m) => m.category === c.id));
@@ -145,6 +161,7 @@ export function useCustomize(meta: EffectMeta, siteTheme: "light" | "dark", init
   };
   const endGesture=()=>{
     const before=gesture.current;gesture.current=null;
+    if(before)for(const k of Object.keys(currentValues.current))if(before[k]!==currentValues.current[k])trackChange(meta.slug,k,currentValues.current[k]);
     if(before&&JSON.stringify(before)!==JSON.stringify(currentValues.current)){
       past.current.push(before);if(past.current.length>100)past.current.shift();future.current=[];bump(x=>x+1);
     }
@@ -182,9 +199,10 @@ export function useCustomize(meta: EffectMeta, siteTheme: "light" | "dark", init
   const set = useCallback(
     (key: string, value: unknown) => {
       if (key === "theme") userTheme.current = true;
+      trackChange(meta.slug, key, value);
       commit((v) => ({ ...v, [key]: value }));
     },
-    [commit],
+    [commit, meta.slug],
   );
 
   const undo = useCallback(() => {
@@ -207,9 +225,16 @@ export function useCustomize(meta: EffectMeta, siteTheme: "light" | "dark", init
   }, []);
   const reset = useCallback(() => {
     userTheme.current = false;
+    track("customize_reset", { slug: meta.slug });
     commit({ ...defaults });
-  }, [commit, defaults]);
-  const apply = useCallback((patch: Values) => commit((v) => ({ ...v, ...patch })), [commit]);
+  }, [commit, defaults, meta.slug]);
+  const apply = useCallback(
+    (patch: Values) => {
+      track("preset_apply", { slug: meta.slug, keys: Object.keys(patch).join(",").slice(0, 200) });
+      commit((v) => ({ ...v, ...patch }));
+    },
+    [commit, meta.slug],
+  );
 
   useEffect(() => {
     const s = encodeState(values, defaults);

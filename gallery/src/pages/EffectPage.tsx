@@ -123,10 +123,10 @@ export function EffectPage({ meta, siteTheme, state }: { meta: EffectMeta; siteT
             <p className="fx-desc">{meta.description}</p>
           </div>
           <div className="fx-tools">
-            <button className="btn primary" onClick={() => copy(usage, "Code copied")}>
+            <button className="btn primary" onClick={() => copy(usage, "Code copied", "usage")}>
               <Icon name="copy" /> Copy code
             </button>
-            <button className="icon-btn" onClick={() => copy(effectMarkdown(meta), "Page copied as markdown")} title="Copy this page as markdown" aria-label="Copy page as markdown">
+            <button className="icon-btn" onClick={() => copy(effectMarkdown(meta), "Page copied as markdown", "page-markdown")} title="Copy this page as markdown" aria-label="Copy page as markdown">
               <Icon name="doc" />
             </button>
             <span className="fx-pager">
@@ -166,7 +166,7 @@ export function EffectPage({ meta, siteTheme, state }: { meta: EffectMeta; siteT
           </div>
         </section>
       </div>
-      <Customize meta={meta} api={api} onCopyCode={() => copy(usage, "Usage copied")} />
+      <Customize meta={meta} api={api} onCopyCode={() => copy(usage, "Usage copied", "usage:customize")} />
     </div>
   );
 }

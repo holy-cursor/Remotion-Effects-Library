@@ -397,6 +397,7 @@ export function Landing({ theme }: { theme: SiteTheme }) {
           </a>
           <a href={`${HOME}/notes`}>Notes from the rabbit hole</a>
           <a href="/effects">Browse effects</a>
+          <a href="/privacy">Privacy</a>
         </nav>
       </footer>
     </div>

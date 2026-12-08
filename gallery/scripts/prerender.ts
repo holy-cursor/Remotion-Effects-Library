@@ -198,7 +198,7 @@ function homePage(): Page {
 <p>For AI agents: the full catalogue with every prop and preset is in <a href="/llms-components.txt">llms-components.txt</a> (also <a href="/components.json">components.json</a>), and the agent skill is <a href="${REPO}/blob/main/SKILL.md">SKILL.md</a>.</p></section>
 <section class="lp-sec"><h2>How I use it</h2><p>I build launch films and AI editing workflows in code, and this library is part of that kit. I've written about how that works:</p><ul>${NOTES.map(([t, p]) => `<li><a href="${HOME}${p}">${esc(t)}</a></li>`).join("")}</ul></section>
 <section class="lp-sec"><h2>The collection</h2><ol class="families">${families}</ol></section>
-<footer class="lp-foot"><div><b>${NAME}</b> <span class="faint">An independent motion design resource by <a href="${HOME}/" rel="author">David Adeyemi</a>. Built with Remotion and React.</span></div><nav aria-label="Footer"><a href="${REPO}">GitHub</a><a href="https://x.com/0xsaint_">X</a><a href="${HOME}/notes">Notes from the rabbit hole</a><a href="/effects">Browse effects</a></nav></footer>
+<footer class="lp-foot"><div><b>${NAME}</b> <span class="faint">An independent motion design resource by <a href="${HOME}/" rel="author">David Adeyemi</a>. Built with Remotion and React.</span></div><nav aria-label="Footer"><a href="${REPO}">GitHub</a><a href="https://x.com/0xsaint_">X</a><a href="${HOME}/notes">Notes from the rabbit hole</a><a href="/effects">Browse effects</a><a href="/privacy">Privacy</a></nav></footer>
 </div></main>`;
   return {
     file: "index.html",
@@ -241,6 +241,41 @@ for (const p of pages) {
   fs.mkdirSync(path.dirname(out), { recursive: true });
   fs.writeFileSync(out, render(p));
 }
+
+/* ---------------------------------------------------------------- privacy */
+// Static page with no app script: /privacy is not an app route, so the gallery must not mount over it.
+// Keep this list in step with src/lib/track.ts and middleware.ts.
+const privacy: Page = {
+  file: "privacy.html",
+  url: `${SITE}/privacy`,
+  title: `Privacy · ${NAME}`,
+  description: `What ${NAME} records about visits, and what it never collects.`,
+  jsonLd: [{ "@type": "WebPage", name: `Privacy · ${NAME}`, url: `${SITE}/privacy`, author: { "@id": PERSON["@id"] } }],
+  body: `${header("home")}<main class="main landing-main"><div class="lp"><section class="lp-sec">
+<h1>Privacy</h1>
+<p>The library is free and stays free. Nothing here needs an account, and no code you copy contains tracking.</p>
+<h2>What I record</h2>
+<ul>
+<li>Anonymous usage events through PostHog: pages viewed, which effects are copied, which settings are changed, what is searched and whether the search found anything, and clicks on outside links. This tells me which effects are useful and which are missing.</li>
+<li>Requests from AI crawlers, AI assistants and scripts to this site and its agent files (<code>llms.txt</code>, <code>components.json</code>): the page, the user agent, the referring site and the country.</li>
+<li>Referrer and campaign tags (<code>utm_</code>) on the link you came from.</li>
+</ul>
+<h2>What I don't collect</h2>
+<ul>
+<li>No cookies and no stored visitor ID. Each visit is anonymous and isn't linked to the next one.</li>
+<li>No IP addresses are stored, no session recordings, no fingerprinting, no advertising trackers, and nothing is sold or shared.</li>
+<li>If your browser sends Do Not Track, no usage events are sent.</li>
+</ul>
+<p>Questions: <a href="https://x.com/0xsaint_">@0xsaint_ on X</a> or an issue on <a href="${REPO}/issues">GitHub</a>.</p>
+</section></div></main>`,
+};
+fs.writeFileSync(
+  path.join(dist, privacy.file),
+  render(privacy)
+    .replace(/<script type="module"[^>]*><\/script>\s*/g, "")
+    .replace(/<link rel="modulepreload"[^>]*>\s*/g, ""),
+);
+pages.push(privacy);
 
 // No <lastmod>: a build date would restamp every page on every deploy and make the signal meaningless.
 fs.writeFileSync(

@@ -160,7 +160,7 @@ export function Customize({ meta, api, onCopyCode }: { meta: EffectMeta; api: Ap
         <button className="icon-btn" title="Reset" onClick={api.reset}>
           <Icon name="reset" />
         </button>
-        <button className="icon-btn" title="Copy share link" onClick={() => copy(location.href, "Share link copied")}>
+        <button className="icon-btn" title="Copy share link" onClick={() => copy(location.href, "Share link copied", "share-link")}>
           <Icon name="link" />
         </button>
         <button className="icon-btn" title="Copy code" onClick={onCopyCode}>

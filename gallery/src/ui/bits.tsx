@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
+import { track } from "../lib/track";
 
 /* ------------------------------------------------------------------ icons */
 const paths: Record<string, string> = {
@@ -42,10 +43,13 @@ export function Toaster() {
   }, []);
   return msg ? <div className="toast" role="status">{msg}</div> : null;
 }
-export async function copy(text: string, label = "Copied") {
+/** `what` names the copied thing in analytics, such as "usage", "share-link" or a code tab label. */
+export async function copy(text: string, label = "Copied", what = label) {
   try {
     await navigator.clipboard.writeText(text);
     toast(label);
+    const slug = /^\/effects\/([^/]+)/.exec(location.pathname)?.[1];
+    track("copy", { what, slug, path: location.pathname, chars: text.length });
   } catch {
     toast("Clipboard blocked by the browser");
   }
@@ -94,7 +98,7 @@ export function CodeBlock({ tabs, initial = 0 }: { tabs: { label: string; code: 
           <span className="mono faint">{cur.label}</span>
         )}
         <span className="spacer" />
-        <button className="icon-btn" style={{ width: 28, height: 28 }} title="Copy" onClick={() => copy(cur.code)}>
+        <button className="icon-btn" style={{ width: 28, height: 28 }} title="Copy" onClick={() => copy(cur.code, "Copied", "code:" + cur.label)}>
           <Icon name="copy" />
         </button>
       </div>

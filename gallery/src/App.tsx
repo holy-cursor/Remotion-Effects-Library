@@ -7,6 +7,7 @@ import { EffectPage } from "./pages/EffectPage";
 import { Landing } from "./pages/Landing";
 import { Icon, Toaster } from "./ui/bits";
 import { LiveCard } from "./ui/Stage";
+import { debounced, track } from "./lib/track";
 
 const byCat = (id: string) => EFFECTS.filter((m) => m.category === id);
 const match = (m: EffectMeta, q: string) => {
@@ -16,11 +17,23 @@ const match = (m: EffectMeta, q: string) => {
 };
 
 /* ------------------------------------------------------------------ search */
+/** Queries are logged once typing stops; zero-result queries are the missing-effects list. */
+const trackSearch = debounced((surface: string, q: string, results: number) => {
+  track("search", { surface, q: q.trim().toLowerCase().slice(0, 80), results });
+}, 900);
+const requestUrl = (q: string) =>
+  `https://github.com/holy-cursor/Remotion-Effects-Library/issues/new?title=${encodeURIComponent(`Effect request: ${q.trim().slice(0, 80)}`)}&body=${encodeURIComponent(
+    "What should the effect do, and where would you use it?\n\nA link to a video or reference helps.",
+  )}`;
+
 function SearchPalette({ open, onClose }: { open: boolean; onClose: () => void }) {
   const [q, setQ] = useState("");
   const [i, setI] = useState(0);
   const input = useRef<HTMLInputElement>(null);
   const results = useMemo(() => EFFECTS.filter((m) => match(m, q)).slice(0, 40), [q]);
+  useEffect(() => {
+    if (q.trim().length >= 2) trackSearch("palette", q, EFFECTS.filter((m) => match(m, q)).length);
+  }, [q]);
   useEffect(() => {
     if (open) {
       setQ("");
@@ -31,6 +44,7 @@ function SearchPalette({ open, onClose }: { open: boolean; onClose: () => void }
   if (!open) return null;
   const pick = (m?: EffectMeta) => {
     if (!m) return;
+    track("search_select", { q: q.trim().slice(0, 80), slug: m.slug, rank: results.indexOf(m) + 1 });
     go(`/effects/${m.slug}`);
     onClose();
   };
@@ -66,7 +80,14 @@ function SearchPalette({ open, onClose }: { open: boolean; onClose: () => void }
               <span className="cat mono">{CATEGORIES.find((c) => c.id === m.category)?.name}</span>
             </li>
           ))}
-          {!results.length && <li className="faint">No effect matches “{q}”.</li>}
+          {!results.length && (
+            <li className="faint">
+              No effect matches “{q}”.{" "}
+              <a href={requestUrl(q)} target="_blank" rel="noopener" onClick={() => track("effect_request_click", { q: q.trim().slice(0, 80), surface: "palette" })}>
+                Ask for it on GitHub
+              </a>
+            </li>
+          )}
         </ul>
         <div className="foot">
           <span>
@@ -93,7 +114,13 @@ function Sidebar({ current }: { current?: string }) {
   }, [current]);
   return (
     <div className="side" ref={list}>
-      <input className="filter" placeholder="Filter…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Filter effects" />
+      <input className="filter" placeholder="Filter…" value={q}
+        onChange={(e) => {
+          setQ(e.target.value);
+          if (e.target.value.trim().length >= 2) trackSearch("sidebar", e.target.value, EFFECTS.filter((m) => match(m, e.target.value)).length);
+        }}
+        aria-label="Filter effects"
+      />
       {CATEGORIES.map((c) => {
         const items = byCat(c.id).filter((m) => match(m, q));
         if (!items.length) return null;

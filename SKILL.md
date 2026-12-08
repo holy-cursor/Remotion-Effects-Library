@@ -26,7 +26,7 @@ Input: a Remotion 4 project (React 19) and a scene or beat that needs motion. Ou
 
 ### 1. Find the right effect
 
-1. Read `llms-components.txt` in the repo root. It lists every effect with its category, description, props, defaults and presets. `components.json` holds the same data as JSON.
+1. Read `llms-components.txt` in the repo root. It lists every effect with its category, description, props, defaults and presets. `components.json` holds the same data as JSON. If the `remotion-effects` MCP server (`https://effects.davidade.xyz/mcp`) is connected, `search_effects` and `get_effect` return the same information one effect at a time.
 2. Choose by the beat's job, not by name:
    - **Reveals & Masks:** bring content on screen.
    - **Typography:** headlines and per-letter motion.

@@ -50,6 +50,7 @@ export async function copy(text: string, label = "Copied", what = label) {
     toast(label);
     const slug = /^\/effects\/([^/]+)/.exec(location.pathname)?.[1];
     track("copy", { what, slug, path: location.pathname, chars: text.length });
+    window.dispatchEvent(new CustomEvent("fx:copied", { detail: what }));
   } catch {
     toast("Clipboard blocked by the browser");
   }

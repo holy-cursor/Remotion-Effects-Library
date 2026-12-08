@@ -7,6 +7,7 @@ import { EffectPage } from "./pages/EffectPage";
 import { Landing } from "./pages/Landing";
 import { Icon, Toaster } from "./ui/bits";
 import { LiveCard } from "./ui/Stage";
+import { Signup, SIGNUP_ON } from "./ui/Signup";
 import { debounced, track } from "./lib/track";
 
 const byCat = (id: string) => EFFECTS.filter((m) => m.category === id);
@@ -89,6 +90,11 @@ function SearchPalette({ open, onClose }: { open: boolean; onClose: () => void }
             </li>
           )}
         </ul>
+        {!results.length && q.trim().length >= 2 && SIGNUP_ON && (
+          <div className="palette-signup">
+            <Signup source="search" title="Get an email when new effects land" compact />
+          </div>
+        )}
         <div className="foot">
           <span>
             <kbd>↑</kbd> <kbd>↓</kbd> move

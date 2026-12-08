@@ -5,7 +5,7 @@
 The remaining source inventory has been implemented: **80 additions cover 85 source entries**. See [COMPLETION.md](COMPLETION.md) for the new modular APIs, variants and optional dependencies. Previously rejected effects remain excluded.
 
 - **For people:** the gallery gives every effect a live player with a scrubber, a customize panel (theme, palette, accent, font, timing, grain), style presets, copyable usage code and a typed props table.
-- **For agents:** [`SKILL.md`](SKILL.md) teaches a video agent how to pick, install, time and theme effects. [`llms-components.txt`](llms-components.txt) and [`components.json`](components.json) describe every effect and its props. The deployed gallery also serves both files at `/llms-components.txt` and `/components.json`.
+- **For agents:** [`SKILL.md`](SKILL.md) teaches a video agent how to pick, install, time and theme effects. [`llms-components.txt`](llms-components.txt) and [`components.json`](components.json) describe every effect and its props. The deployed gallery also serves both files at `/llms-components.txt` and `/components.json`, and runs an MCP server at `https://effects.davidade.xyz/mcp` that coding assistants can connect to (in Claude Code: `claude mcp add --transport http remotion-effects https://effects.davidade.xyz/mcp`).
 
 ## Install
 

@@ -613,3 +613,23 @@ a.icon-btn { text-decoration: none; }
   /* index pages */
   .page-pad { padding-left: 14px; padding-right: 14px; }
 }
+
+/* ---------- signup and contact ---------- */
+.signup { display: grid; gap: 10px; padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
+.signup-t { display: grid; gap: 3px; font-size: 14px; }
+.signup-t b { font-weight: 600; }
+.signup-row { display: flex; gap: 8px; }
+.signup-row input[type="email"] { flex: 1; min-width: 0; height: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--paper); color: var(--ink); font: inherit; font-size: 14px; outline: none; }
+.signup-row input[type="email"]:focus { border-color: var(--ink-3); }
+.signup-trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.signup-err { color: #d4380d; font-size: 13px; }
+.signup.compact { padding: 12px 14px; gap: 8px; }
+.signup.compact .signup-t { font-size: 13.5px; }
+.after-copy { margin: -8px 0 18px; }
+.palette-signup { padding: 0 12px 12px; }
+.palette-signup .signup { background: var(--paper-2); border: 0; }
+.talk { margin: 28px 0 0; color: var(--ink-2); font-size: 14px; }
+.talk a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.talk a:hover { color: var(--accent); }
+.lp-keep { display: grid; gap: 6px; max-width: 560px; padding: 40px 0 8px; }
+.lp-keep .talk { margin-top: 10px; }

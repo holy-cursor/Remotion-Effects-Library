@@ -38,6 +38,15 @@ const NOTES: [string, string][] = [
   ["Keep the decisions, not the keystrokes", "/keep-creative-control-when-ai-edits"],
 ];
 
+/** Soft contact line for custom work. No prices. Same text as src/ui/Signup.tsx. */
+const TALK = `<p class="talk">Have an idea or need a custom effect? <a href="https://x.com/0xsaint_">Talk to me</a></p>`;
+/** Static signup form for visitors without JavaScript. Shown only when the Kit form id is set at build time. */
+const SIGNUP_ON = Boolean(process.env.VITE_KIT_FORM_ID);
+const signupForm = (back: string) =>
+  SIGNUP_ON
+    ? `<form class="signup" action="/api/subscribe" method="post"><div class="signup-t"><b>Get new effects by email</b><span class="muted">A short note when new effects land. No spam, unsubscribe any time.</span></div><div class="signup-row"><input type="email" name="email" required placeholder="you@example.com" aria-label="Email address" autocomplete="email" /><input class="signup-trap" name="website" tabindex="-1" aria-hidden="true" autocomplete="off" /><input type="hidden" name="source" value="footer" /><input type="hidden" name="back" value="${back}" /><button class="btn primary" type="submit">Subscribe</button></div></form>`
+    : "";
+
 const here = path.dirname(fileURLToPath(import.meta.url));
 const dist = path.resolve(here, "../dist");
 const template = fs.readFileSync(path.join(dist, "index.html"), "utf8");
@@ -121,7 +130,7 @@ function effectPage(m: EffectMeta): Page {
 <h2>Details</h2><ul class="notes">${facts.map((f) => `<li>${f}</li>`).join("")}</ul>
 <h2>Props</h2>${propsTable(m)}${notes}${presets}
 <p class="crumbs"><a href="/effects/${prev.slug}" rel="prev">Previous: ${esc(prev.name)}</a><span>·</span><a href="/effects/${next.slug}" rel="next">Next: ${esc(next.name)}</a></p>
-</div></section></div></article>`;
+</div></section>${TALK}</div></article>`;
   const url = `${SITE}/effects/${m.slug}`;
   return {
     file: `effects/${m.slug}.html`,
@@ -195,9 +204,11 @@ function homePage(): Page {
 <ul class="lp-stats" aria-label="Library at a glance"><li><b>${EFFECTS.length}</b> effects</li><li><b>${CATEGORIES.length}</b> categories</li><li>Fully customizable</li></ul></div></section>
 <section class="lp-sec"><h2>How it works</h2><p>Every effect is a React component driven by one <code>progress</code> value from 0 to 1. Compute it from <code>useCurrentFrame()</code> with <code>interpolate</code>, pass it in, and the effect draws that moment. Effects share one set of props for theme, palette, accent, font, background, speed and grain. Each effect page has a live player, a customize panel, presets, usage code and a typed props table.</p>
 <p>Install it as an agent skill: <code>npx skills add holy-cursor/Remotion-Effects-Library</code>. The installed skill is called <code>remotion-effects-library</code>.</p>
-<p>For AI agents: the full catalogue with every prop and preset is in <a href="/llms-components.txt">llms-components.txt</a> (also <a href="/components.json">components.json</a>), and the agent skill is <a href="${REPO}/blob/main/SKILL.md">SKILL.md</a>.</p></section>
+<p>For AI agents: the full catalogue with every prop and preset is in <a href="/llms-components.txt">llms-components.txt</a> (also <a href="/components.json">components.json</a>), and the agent skill is <a href="${REPO}/blob/main/SKILL.md">SKILL.md</a>.</p>
+<p>MCP server for coding assistants: <code>${SITE}/mcp</code> (Streamable HTTP). It can search effects, return an effect's props and usage, and fetch its source. In Claude Code: <code>claude mcp add --transport http remotion-effects ${SITE}/mcp</code>.</p></section>
 <section class="lp-sec"><h2>How I use it</h2><p>I build launch films and AI editing workflows in code, and this library is part of that kit. I've written about how that works:</p><ul>${NOTES.map(([t, p]) => `<li><a href="${HOME}${p}">${esc(t)}</a></li>`).join("")}</ul></section>
 <section class="lp-sec"><h2>The collection</h2><ol class="families">${families}</ol></section>
+<section class="lp-keep">${signupForm("/")}${TALK}</section>
 <footer class="lp-foot"><div><b>${NAME}</b> <span class="faint">An independent motion design resource by <a href="${HOME}/" rel="author">David Adeyemi</a>. Built with Remotion and React.</span></div><nav aria-label="Footer"><a href="${REPO}">GitHub</a><a href="https://x.com/0xsaint_">X</a><a href="${HOME}/notes">Notes from the rabbit hole</a><a href="/effects">Browse effects</a><a href="/privacy">Privacy</a></nav></footer>
 </div></main>`;
   return {
@@ -259,7 +270,10 @@ const privacy: Page = {
 <li>Anonymous usage events through PostHog: pages viewed, which effects are copied, which settings are changed, what is searched and whether the search found anything, and clicks on outside links. This tells me which effects are useful and which are missing.</li>
 <li>Requests from AI crawlers, AI assistants and scripts to this site and its agent files (<code>llms.txt</code>, <code>components.json</code>): the page, the user agent, the referring site and the country.</li>
 <li>Referrer and campaign tags (<code>utm_</code>) on the link you came from.</li>
+<li>Calls to the MCP server at <code>/mcp</code>: the assistant's name and version, the tool used and the search words or effect asked for.</li>
 </ul>
+<h2>Email list</h2>
+<p>If you sign up for new effects by email, your address goes to <a href="https://kit.com/">Kit</a>, which sends the confirmation email and the updates. I only use it to tell you about new effects and library updates. Every email has an unsubscribe link. The signup event I record says where on the site you signed up, not your address.</p>
 <h2>What I don't collect</h2>
 <ul>
 <li>No cookies and no stored visitor ID. Each visit is anonymous and isn't linked to the next one.</li>
@@ -304,6 +318,10 @@ fs.writeFileSync(
     `- [Component manifest](${SITE}/llms-components.txt): every effect with its props, defaults, notes and presets, plus shared props, palettes and usage rules.`,
     `- [components.json](${SITE}/components.json): the same catalogue as JSON.`,
     `- [Agent skill](${REPO}/blob/main/SKILL.md): how to choose, configure and sequence effects.`,
+    "",
+    "## MCP server",
+    "",
+    `Remote MCP server (Streamable HTTP): ${SITE}/mcp. Tools: search_effects, get_effect, get_effect_source, get_install_instructions, list_categories. Claude Code: \`claude mcp add --transport http remotion-effects ${SITE}/mcp\`.`,
     "",
     "## Author",
     "",

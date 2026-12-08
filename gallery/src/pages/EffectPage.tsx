@@ -7,6 +7,24 @@ import { compositionSnippet, installSnippet, usageSnippet } from "../lib/snippet
 import { CodeBlock, copy, Icon } from "../ui/bits";
 import { Customize } from "../ui/Customize";
 import { StagePlayer } from "../ui/Stage";
+import { Signup, SIGNUP_ON, TalkToMe } from "../ui/Signup";
+
+/** True once code has been copied in this visit (kept in memory only, so it resets on reload). */
+let copiedThisVisit = false;
+function useCopied() {
+  const [on, setOn] = useState(copiedThisVisit);
+  useEffect(() => {
+    const onCopy = (e: Event) => {
+      const what = String((e as CustomEvent).detail ?? "");
+      if (what === "page-markdown" || what === "share-link") return;
+      copiedThisVisit = true;
+      setOn(true);
+    };
+    window.addEventListener("fx:copied", onCopy);
+    return () => window.removeEventListener("fx:copied", onCopy);
+  }, []);
+  return on;
+}
 
 const sources = import.meta.glob("../../../*.tsx", { query: "?raw", import: "default" }) as Record<string, () => Promise<string>>;
 
@@ -86,6 +104,7 @@ export function EffectPage({ meta, siteTheme, state }: { meta: EffectMeta; siteT
   const next = ORDER[(o + 1) % ORDER.length];
   const cat = CATEGORIES.find((c) => c.id === meta.category);
   const usage = useMemo(() => usageSnippet(meta, api.values, api.defaults), [meta, api.values, api.defaults]);
+  const copied = useCopied();
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -140,6 +159,12 @@ export function EffectPage({ meta, siteTheme, state }: { meta: EffectMeta; siteT
           </div>
         </div>
 
+        {copied && SIGNUP_ON && (
+          <div className="after-copy">
+            <Signup source="copy" title="Copied. Want the next effects too?" compact />
+          </div>
+        )}
+
         <div className="plate">
           <StagePlayer slug={meta.slug} values={api.values} />
         </div>
@@ -165,6 +190,7 @@ export function EffectPage({ meta, siteTheme, state }: { meta: EffectMeta; siteT
             )}
           </div>
         </section>
+        <TalkToMe surface="effect-page" />
       </div>
       <Customize meta={meta} api={api} onCopyCode={() => copy(usage, "Usage copied", "usage:customize")} />
     </div>

@@ -6,6 +6,7 @@ import { DURATION, FPS, PreviewComposition, frameToProgress, progressToFrame } f
 import { defaultsFor, type SiteTheme } from "../lib/state";
 import { Icon } from "../ui/bits";
 import { W, H } from "../ui/Stage";
+import { Signup, TalkToMe } from "../ui/Signup";
 
 const REPO = "https://github.com/holy-cursor/Remotion-Effects-Library";
 const FLAGSHIP = EFFECTS.filter((m) => m.flagship);
@@ -339,6 +340,12 @@ export function Landing({ theme }: { theme: SiteTheme }) {
               <b>Source Components</b>
               <span>Editable React components that integrate directly into Remotion projects.</span>
             </li>
+            <li>
+              <b>MCP Server</b>
+              <span>
+                Connect your coding assistant to <code>effects.davidade.xyz/mcp</code> to search effects, read their props and fetch the source.
+              </span>
+            </li>
             <li className="ag-cta">
               <a className="btn primary lg" href={SKILL_URL} target="_blank" rel="noopener noreferrer">
                 Explore agent resources <Icon name="right" />
@@ -375,6 +382,11 @@ export function Landing({ theme }: { theme: SiteTheme }) {
             ))}
           </ul>
         </div>
+      </section>
+
+      <section className="lp-keep">
+        <Signup source="footer" />
+        <TalkToMe surface="landing" />
       </section>
 
       <footer className="lp-foot">

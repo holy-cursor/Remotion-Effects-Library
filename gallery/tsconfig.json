@@ -54,6 +54,7 @@
   },
   "include": [
     "src",
+    "api",
     "scripts/*.ts",
     "vite.config.ts",
     "../*.ts",

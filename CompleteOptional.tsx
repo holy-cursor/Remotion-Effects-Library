@@ -1,3 +1,4 @@
+// Remotion Effects Library by Saint (David Adeyemi) · https://effects.davidade.xyz · MIT License
 import React, { useLayoutEffect, useRef } from "react";
 import * as THREE from "three";
 import { CameraMotionBlur as RemotionCameraMotionBlur } from "@remotion/motion-blur";

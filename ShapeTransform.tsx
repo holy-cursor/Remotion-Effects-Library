@@ -1,3 +1,4 @@
+// Remotion Effects Library by Saint (David Adeyemi) · https://effects.davidade.xyz · MIT License
 import React from 'react';
 
 export type ShapePose = {x: number; y: number; width: number; height: number; radius: number};

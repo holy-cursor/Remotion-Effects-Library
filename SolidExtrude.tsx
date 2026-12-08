@@ -1,3 +1,4 @@
+// Remotion Effects Library by Saint (David Adeyemi) · https://effects.davidade.xyz · MIT License
 import React from "react";
 export type Outline = ReadonlyArray<readonly [number, number]>;
 /** Closed contours in centered artwork coordinates. Holes use opposite winding. */

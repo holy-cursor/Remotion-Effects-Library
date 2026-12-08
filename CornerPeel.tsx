@@ -1,3 +1,4 @@
+// Remotion Effects Library by Saint (David Adeyemi) · https://effects.davidade.xyz · MIT License
 import React, { useId } from "react";
 import { EffectRoot, useEffectProps, type EffectBaseProps } from "./core/effect";
 import { clamp01, ease } from "./core/motion";

@@ -1,3 +1,4 @@
+// Remotion Effects Library by Saint (David Adeyemi) · https://effects.davidade.xyz · MIT License
 import React, { useId } from "react";
 import { EffectRoot, useEffectProps, type EffectBaseProps, type ResolvedEffect } from "./core/effect";
 import { spring01, springs } from "./core/motion";

@@ -1,3 +1,4 @@
+// Remotion Effects Library by Saint (David Adeyemi) · https://effects.davidade.xyz · MIT License
 /**
  * Motion tokens. Every function is a pure map from progress (0..1) to a value,
  * so effects stay seekable and deterministic in Remotion.

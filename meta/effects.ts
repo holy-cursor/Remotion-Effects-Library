@@ -1,3 +1,4 @@
+// Remotion Effects Library by Saint (David Adeyemi) · https://effects.davidade.xyz · MIT License
 import { COMPLETION_EFFECTS } from "./completion";
 import { DITHER_ADDITIONS } from './dither-additions';
 import { FONTS, PALETTE_IDS, STYLE_PRESETS } from "../core/tokens";

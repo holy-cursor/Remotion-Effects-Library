@@ -1,3 +1,4 @@
+// Remotion Effects Library by Saint (David Adeyemi) · https://effects.davidade.xyz · MIT License
 import type { EffectMeta } from "./schema";
 
 export const COMPLETION_EFFECTS: EffectMeta[] = [

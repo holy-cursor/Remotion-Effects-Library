@@ -1,3 +1,4 @@
+// Remotion Effects Library by Saint (David Adeyemi) · https://effects.davidade.xyz · MIT License
 /**
  * Machine-readable component metadata. Plain data only (no React), so it can
  * drive the gallery, docs and an agent manifest (llms-components.txt) alike.

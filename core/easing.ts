@@ -1,3 +1,4 @@
+// Remotion Effects Library by Saint (David Adeyemi) · https://effects.davidade.xyz · MIT License
 export type EasingCurve = readonly [number, number, number, number];
 export const LINEAR_CURVE:EasingCurve=[0,0,1,1];
 /** Progress curves are bounded so scene cuts and visibility gates remain valid. */

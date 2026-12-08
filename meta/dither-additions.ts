@@ -1,3 +1,4 @@
+// Remotion Effects Library by Saint (David Adeyemi) · https://effects.davidade.xyz · MIT License
 import type {EffectMeta,PropSpec} from './schema';
 const number=(value:number,min:number,max:number,step:number,description:string):PropSpec=>({kind:'number',type:'number',default:value,min,max,step,description,group:'style'});
 const color=(value:string,description:string):PropSpec=>({kind:'color',type:'string',default:value,description,group:'style'});

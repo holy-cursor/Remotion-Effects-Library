@@ -1,3 +1,4 @@
+// Remotion Effects Library by Saint (David Adeyemi) · https://effects.davidade.xyz · MIT License
 import React from 'react';
 import {interpolateColors} from 'remotion';
 import {EffectRoot,useEffectProps,type EffectBaseProps} from './core/effect';

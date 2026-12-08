@@ -73,6 +73,8 @@ import "@fontsource/instrument-serif/400-italic.css";
 
 Text uses your project's own font unless you choose one. Pass `fontFamily` (`"sans"`, `"grotesk"`, `"serif"`, `"display"` or `"mono"`) on an effect or on `<EffectTheme>` to use the library's fonts. Without the font imports above, those names fall back to system fonts with no error.
 
+Each copied file starts with a one-line credit comment. Leave it in place: it is the MIT license notice for that file.
+
 Use your project's own `react` and `remotion`. Don't copy `gallery/`: it has its own `node_modules`, and copying it would add a second copy of React.
 
 ### 3. Drive it with progress

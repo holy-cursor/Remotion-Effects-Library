@@ -1,3 +1,4 @@
+// Remotion Effects Library by Saint (David Adeyemi) · https://effects.davidade.xyz · MIT License
 // Adapted from opencoredev/dithercn (MIT). See dither/LICENSE.
 import React,{useLayoutEffect,useMemo,useRef} from 'react';
 import {EffectRoot,useEffectProps,type EffectBaseProps} from './core/effect';

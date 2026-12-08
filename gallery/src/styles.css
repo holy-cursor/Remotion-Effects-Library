@@ -111,7 +111,9 @@ kbd {
 .icon-btn:disabled { opacity: 0.4; cursor: default; }
 .icon-btn svg { width: 16px; height: 16px; }
 
-.layout { display: grid; grid-template-columns: var(--sidebar) minmax(0, 1fr); min-height: calc(100% - var(--top)); }
+.layout { display: grid; grid-template-columns: var(--sidebar) minmax(0, 1fr); grid-template-areas: "side main"; min-height: calc(100% - var(--top)); }
+.layout > .main { grid-area: main; }
+.layout > .side { grid-area: side; }
 .side {
   position: sticky; top: var(--top); align-self: start;
   height: calc(100vh - var(--top)); overflow: auto;
@@ -344,7 +346,7 @@ table.props .req { color: var(--accent); margin-left: 3px; }
   .hero { grid-template-columns: 1fr; }
 }
 @media (max-width: 860px) {
-  .layout { grid-template-columns: 1fr; }
+  .layout { grid-template-columns: 1fr; grid-template-areas: "main"; }
   .side { display: none; }
   .search-btn { min-width: 0; }
   .search-btn span { display: none; }

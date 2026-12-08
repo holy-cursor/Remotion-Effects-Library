@@ -9,6 +9,7 @@
 //   effects/<slug>.html      one per effect
 //   category/<id>.html       one per family
 //   sitemap.xml, llms.txt    discovery files
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -47,6 +48,30 @@ const signupForm = (back: string) =>
     ? `<form class="signup" action="/api/subscribe" method="post"><div class="signup-t"><b>Get new effects by email</b><span class="muted">A short note when new effects land. No spam, unsubscribe any time.</span></div><div class="signup-row"><input type="email" name="email" required placeholder="you@example.com" aria-label="Email address" autocomplete="email" /><input class="signup-trap" name="website" tabindex="-1" aria-hidden="true" autocomplete="off" /><input type="hidden" name="source" value="footer" /><input type="hidden" name="back" value="${back}" /><button class="btn primary" type="submit">Subscribe</button></div></form>`
     : "";
 
+/**
+ * Last commit date (YYYY-MM-DD) of each library source file, from git history. Used for sitemap
+ * <lastmod> and dateModified. A shallow clone (as on Vercel) only knows recent commits, so a file
+ * not touched inside that window gets no date at all rather than a wrong one.
+ */
+const fileDates = (() => {
+  const dates = new Map<string, string>();
+  try {
+    const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+    const log = execFileSync("git", ["log", "--format=@%cs", "--name-only", "--", "*.ts", "*.tsx"], { cwd: repoRoot, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
+    let day = "";
+    for (const line of log.split("\n")) {
+      if (line.startsWith("@")) day = line.slice(1);
+      else if (line && day && !dates.has(line)) dates.set(line, day);
+    }
+  } catch {
+    // No git available: leave dates out.
+  }
+  return dates;
+})();
+const modified = (file: string) => fileDates.get(file);
+const newest = (items: readonly EffectMeta[]) =>
+  items.map((m) => modified(m.file)).filter((d): d is string => Boolean(d)).sort().at(-1);
+
 const here = path.dirname(fileURLToPath(import.meta.url));
 const dist = path.resolve(here, "../dist");
 const template = fs.readFileSync(path.join(dist, "index.html"), "utf8");
@@ -75,7 +100,8 @@ function sidebar(current?: string) {
   return `<nav class="side" aria-label="All effects">${groups}</nav>`;
 }
 
-const layout = (current: string | undefined, main: string) => `<div class="layout">${sidebar(current)}<main class="main">${main}</main></div>`;
+// Main before the sidebar in source order: the page's own text comes first for crawlers; CSS grid areas keep the list on the left.
+const layout = (current: string | undefined, main: string) => `<div class="layout"><main class="main">${main}</main>${sidebar(current)}</div>`;
 
 const code = (label: string, body: string) =>
   `<div class="code"><div class="code-head"><span class="mono faint">${esc(label)}</span></div><pre><code>${esc(body)}</code></pre></div>`;
@@ -89,7 +115,7 @@ function propsTable(m: EffectMeta) {
 }
 
 /* ------------------------------------------------------------------ pages */
-type Page = { file: string; url: string; title: string; description: string; body: string; jsonLd: unknown[] };
+type Page = { file: string; url: string; title: string; description: string; body: string; jsonLd: unknown[]; lastmod?: string };
 
 const library = {
   "@type": "SoftwareSourceCode",
@@ -135,6 +161,7 @@ function effectPage(m: EffectMeta): Page {
   return {
     file: `effects/${m.slug}.html`,
     url,
+    lastmod: modified(m.file),
     title: `${m.name} · ${NAME}`,
     description: `${m.name}: ${m.description} A progress-driven Remotion effect (${catName(m.category)}) with typed props, presets and copy-paste usage code.`,
     body: header("effects") + layout(m.slug, main),
@@ -148,7 +175,11 @@ function effectPage(m: EffectMeta): Page {
         programmingLanguage: "TypeScript",
         runtimePlatform: "Remotion 4",
         keywords: m.tags.join(", "),
+        license: "https://opensource.org/licenses/MIT",
+        isAccessibleForFree: true,
+        author: { "@id": PERSON["@id"] },
         isPartOf: { "@id": `${SITE}/#library` },
+        ...(modified(m.file) ? { dateModified: modified(m.file) } : {}),
       },
       breadcrumbs([["Effects", `${SITE}/effects`], [catName(m.category), `${SITE}/category/${m.category}`], [m.name, url]]),
     ],
@@ -174,6 +205,7 @@ function indexPage(file: string, urlPath: string, title: string, blurb: string, 
   return {
     file,
     url,
+    lastmod: newest(items),
     title: `${title} · ${NAME}`,
     description: `${title}: ${blurb} ${items.length} progress-driven Remotion effects.`,
     body: header(active) + layout(undefined, main),
@@ -214,6 +246,7 @@ function homePage(): Page {
   return {
     file: "index.html",
     url: `${SITE}/`,
+    lastmod: newest(EFFECTS),
     title: `${NAME}: ${EFFECTS.length} progress-driven motion effects`,
     description: `${EFFECTS.length} reusable motion effects for Remotion video: reveals, typography, transitions, charts, UI animation and more. Each one is a React component driven by a single progress value, with a live playground, presets and copy-paste code.`,
     body,
@@ -291,11 +324,12 @@ fs.writeFileSync(
 );
 pages.push(privacy);
 
-// No <lastmod>: a build date would restamp every page on every deploy and make the signal meaningless.
+// <lastmod> is the last commit that changed the effect's source file, never the build date:
+// a build date would restamp every page on every deploy and make the signal meaningless.
 fs.writeFileSync(
   path.join(dist, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages
-    .map((p) => `  <url><loc>${p.url}</loc></url>`)
+    .map((p) => `  <url><loc>${p.url}</loc>${p.lastmod ? `<lastmod>${p.lastmod}</lastmod>` : ""}</url>`)
     .join("\n")}\n</urlset>\n`,
 );
 
@@ -326,6 +360,7 @@ fs.writeFileSync(
     "## Author",
     "",
     `- [David Adeyemi](${HOME}/): built and maintains this library. Known online as Saint.`,
+    `- Need an effect that is not here? David builds custom effects on request: https://x.com/0xsaint_`,
     `- [Notes from the rabbit hole](${HOME}/notes): notes on code-built video and AI editing workflows.`,
     ...NOTES.map(([t, p]) => `- [${t}](${HOME}${p})`),
     "",

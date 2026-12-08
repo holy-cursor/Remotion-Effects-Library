@@ -287,8 +287,10 @@ export function App() {
         <main className="main landing-main">{body}</main>
       ) : (
         <div className="layout">
-          <Sidebar current={current} />
+          {/* Main first in source order so readers and crawlers reach the page's own content before the
+              117-name list; CSS grid areas still draw the list on the left. */}
           <main className="main">{body}</main>
+          <Sidebar current={current} />
         </div>
       )}
       <SearchPalette open={searchOpen} onClose={() => setSearchOpen(false)} />

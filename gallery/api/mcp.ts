@@ -205,41 +205,151 @@ function find(c: Catalog, slug: unknown): Effect {
 
 class ToolError extends Error {}
 
-function search(c: Catalog, args: Json) {
-  const words = String(args.query ?? "").toLowerCase().split(/\s+/).filter(Boolean);
-  const category = args.category ? String(args.category) : null;
-  const limit = Math.max(1, Math.min(120, Number(args.limit) || 20));
-  const scored = c.effects
-    .filter((e) => !category || e.category === category)
-    .map((e) => {
-      const name = `${e.name} ${e.exportName}`.toLowerCase();
-      const hay = `${name} ${e.description} ${e.tags.join(" ")} ${e.category}`.toLowerCase();
-      let score = 0;
-      for (const w of words) {
-        if (!hay.includes(w)) return { e, score: -1 };
-        score += name.includes(w) ? 3 : e.tags.some((t) => t.toLowerCase().includes(w)) ? 2 : 1;
-      }
-      return { e, score: score + (e.flagship ? 0.5 : 0) };
-    })
-    .filter((x) => x.score >= 0)
-    .sort((a, b) => b.score - a.score);
-  return { total: scored.length, results: scored.slice(0, limit).map((x) => x.e) };
+/** Words that carry no meaning in an effect search ("an effect where the text appears"). */
+const STOP = new Set(
+  "a an the and or of for to with by in on at as is it its that this then from into my our your some any one effect effects animation animated animate motion remotion video clip scene style like".split(" "),
+);
+/**
+ * Plain words people use in a brief, mapped to the words the catalogue uses. Keys and values are
+ * stems (see stem()). A query word matches an effect when the word or any of its synonyms does.
+ */
+const SYNONYMS: Record<string, string[]> = {
+  chart: ["chart", "data", "bars", "gauge"],
+  graph: ["chart", "data", "bars"],
+  plot: ["chart", "data", "scatter"],
+  bar: ["bars", "chart"],
+  pie: ["chart", "ring", "gauge"],
+  donut: ["chart", "ring", "gauge"],
+  candle: ["candle", "ohlc", "finance"],
+  stock: ["finance", "ohlc", "candle"],
+  typography: ["text", "type", "letter", "words"],
+  kinetic: ["text", "type", "letter"],
+  letter: ["letter", "character", "text", "type"],
+  character: ["character", "letter", "text"],
+  word: ["words", "word", "text"],
+  font: ["text", "type"],
+  title: ["text", "type", "words"],
+  headline: ["text", "type", "words"],
+  caption: ["caption", "text", "words"],
+  subtitle: ["caption", "text"],
+  typing: ["typewriter", "type", "caret"],
+  typewriter: ["typewriter", "type", "caret"],
+  wipe: ["wipe", "reveals", "mask"],
+  dissolve: ["dissolve", "dither", "reveals", "transitions"],
+  reveal: ["reveal", "reveals", "mask", "wipe"],
+  mask: ["mask", "reveals"],
+  appear: ["enter", "reveal", "rise", "pop", "in"],
+  intro: ["enter", "reveal", "rise"],
+  outro: ["exit"],
+  disappear: ["exit"],
+  counter: ["counter", "number", "numbers", "odometer"],
+  count: ["counter", "number", "numbers"],
+  number: ["number", "numbers", "counter", "stats"],
+  stat: ["stats", "number", "counter"],
+  percent: ["progress", "number", "gauge", "ring"],
+  loading: ["progress", "loop"],
+  progress: ["progress", "meter", "gauge"],
+  camera: ["camera", "depth", "zoom", "parallax"],
+  zoom: ["zoom", "camera", "depth"],
+  parallax: ["parallax", "depth", "layers"],
+  "3d": ["3d", "depth", "perspective", "extrude"],
+  particle: ["particle", "paths", "dots", "trail"],
+  trail: ["trail", "paths", "echo"],
+  transition: ["transition", "transitions"],
+  swipe: ["slide", "transitions", "wipe"],
+  glow: ["glow", "light", "shine"],
+  light: ["light", "glow", "shine", "texture"],
+  grain: ["grain", "noise", "texture"],
+  glitch: ["glitch", "chromatic", "scanlines"],
+  retro: ["retro", "pixel", "dither", "scanlines"],
+  ui: ["ui", "cards", "dock", "form"],
+  app: ["ui", "cards", "dock"],
+  interface: ["ui", "cards"],
+  logo: ["logo"],
+  background: ["background", "texture", "gradient", "grid"],
+};
+/** Rough English stem so "charts", "appears", "letters" and "typing" match their base word. */
+function stem(w: string): string {
+  if (w.length > 4 && w.endsWith("ies")) return `${w.slice(0, -3)}y`;
+  if (w.length > 5 && w.endsWith("ing")) return w.slice(0, -3);
+  if (w.length > 4 && w.endsWith("ed")) return w.slice(0, -2);
+  if (w.length > 3 && w.endsWith("s") && !w.endsWith("ss")) return w.slice(0, -1);
+  return w;
 }
 
+/**
+ * Ranked OR search: every query word that matches adds to the score, and effects that match more
+ * of the words rank first. An agent relaying a human brief ("text appears letter by letter")
+ * gets the closest effects instead of nothing. Returns total and whether every word matched.
+ */
+function search(c: Catalog, args: Json) {
+  const raw = String(args.query ?? "").toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+  const words = [...new Set(raw.filter((w) => !STOP.has(w)).map(stem))];
+  const category = args.category ? String(args.category) : null;
+  const limit = Math.max(1, Math.min(120, Number(args.limit) || 20));
+  const pool = c.effects.filter((e) => !category || e.category === category);
+  if (!words.length) return { total: pool.length, results: pool.slice(0, limit), exact: true };
+  const scored = pool
+    .map((e) => {
+      const name = `${e.name} ${e.exportName}`.toLowerCase();
+      const tags = e.tags.map((t) => t.toLowerCase());
+      const hay = `${name} ${e.description} ${tags.join(" ")} ${e.category}`.toLowerCase();
+      let score = 0;
+      let hits = 0;
+      for (const w of words) {
+        // Own word first, then synonyms at a lower weight.
+        let best = 0;
+        for (const [term, weight] of [[w, 1], ...(SYNONYMS[w] ?? []).map((t) => [t, 0.6] as const)] as [string, number][]) {
+          const s = name.includes(term) ? 3 : tags.some((t) => t.startsWith(term)) || e.category === term ? 2 : hay.includes(term) ? 1 : 0;
+          best = Math.max(best, s * weight);
+        }
+        if (best > 0) {
+          hits += 1;
+          score += best;
+        }
+      }
+      return { e, hits, score: score + (hits && e.flagship ? 0.5 : 0) };
+    })
+    // Long briefs must hit at least two of their words, so one common word ("text") does not list everything.
+    .filter((x) => x.hits >= (words.length >= 3 ? 2 : 1))
+    .sort((a, b) => b.hits - a.hits || b.score - a.score);
+  const exact = scored.filter((x) => x.hits === words.length).length;
+  return { total: scored.length, results: scored.slice(0, limit).map((x) => x.e), exact: exact > 0 };
+}
+
+/** Soft contact line for custom work, shown where agents read. No prices. */
+const CONTACT = "Need an effect that is not here? David Adeyemi, who built this library, makes custom effects on request: https://x.com/0xsaint_";
+
 async function callTool(name: string, args: Json): Promise<{ text: string; results?: number }> {
-  if (name === "get_install_instructions") return { text: INSTALL };
+  if (name === "get_install_instructions") return { text: `${INSTALL}\n\n${CONTACT}` };
   const c = await getCatalog();
   switch (name) {
     case "search_effects": {
-      const { total, results } = search(c, args);
+      const { total, results, exact } = search(c, args);
+      const row = (e: Effect) => `- ${e.slug} (\`${e.exportName}\`, ${e.category}, ${e.kind}): ${e.description}`;
       if (!results.length) {
+        // Never a dead end: point at the families and a few flagship effects.
+        const picks = c.effects.filter((e) => e.flagship).slice(0, 5);
+        const cats = c.categories.map((x) => `- ${x.id}: ${x.name}. ${x.blurb}`);
         return {
-          text: `No effect matches "${String(args.query ?? "")}". Try fewer or broader words, or list_categories. Missing an effect? Ask for it: https://github.com/${REPO}/issues`,
+          text: [
+            `Nothing matches "${String(args.query ?? "")}" directly. The library's families are below; search_effects with category set lists one family.`,
+            "",
+            ...cats,
+            ...(picks.length ? ["", "Some flagship effects:", ...picks.map(row)] : []),
+            "",
+            `Missing an effect? Ask for it: https://github.com/${REPO}/issues`,
+            CONTACT,
+          ].join("\n"),
           results: 0,
         };
       }
-      const rows = results.map((e) => `- ${e.slug} (\`${e.exportName}\`, ${e.category}, ${e.kind}): ${e.description}`);
-      return { text: `${total} match${total === 1 ? "" : "es"}${total > results.length ? `, showing ${results.length}` : ""}. Use get_effect with a slug for props and usage.\n\n${rows.join("\n")}`, results: total };
+      const head = exact
+        ? `${total} match${total === 1 ? "" : "es"}`
+        : `No effect matches every word, so these are the closest ${total} (best first)`;
+      const more = total > results.length ? `, showing ${results.length}` : "";
+      const tail = exact ? "" : `\n\nNot quite it? ${CONTACT}`;
+      return { text: `${head}${more}. Use get_effect with a slug for props and usage.\n\n${results.map(row).join("\n")}${tail}`, results: total };
     }
     case "get_effect":
       return { text: effectDoc(find(c, args.slug), c) };
@@ -306,7 +416,7 @@ async function handle(msg: Msg, request: Request): Promise<Json | null> {
           capabilities: { tools: { listChanged: false } },
           serverInfo: SERVER,
           instructions:
-            "Remotion Effects Library: over 100 progress-driven motion effects for Remotion video, as React components. Use search_effects to find one, get_effect for props and usage, get_install_instructions once per project. Every effect is driven by a progress value from 0 to 1.",
+            "Remotion Effects Library: over 100 progress-driven motion effects for Remotion video, as React components. Use search_effects to find one, get_effect for props and usage, get_install_instructions once per project. Every effect is driven by a progress value from 0 to 1. " + CONTACT,
         };
         break;
       }

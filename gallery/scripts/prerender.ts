@@ -263,7 +263,8 @@ function render(p: Page) {
     `<meta property="og:title" content="${esc(p.title)}" />`,
     `<meta property="og:description" content="${esc(p.description)}" />`,
     `<meta property="og:url" content="${p.url}" />`,
-    `<meta name="twitter:card" content="summary" />`,
+    `<meta name="twitter:title" content="${esc(p.title)}" />`,
+    `<meta name="twitter:description" content="${esc(p.description)}" />`,
     `<script type="application/ld+json">${ld({ "@context": "https://schema.org", "@graph": p.jsonLd })}</script>`,
   ].join("\n    ");
   return template

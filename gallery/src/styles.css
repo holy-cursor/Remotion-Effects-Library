@@ -635,3 +635,58 @@ a.icon-btn { text-decoration: none; }
 .talk a:hover { color: var(--accent); }
 .lp-keep { display: grid; gap: 6px; max-width: 560px; padding: 40px 0 8px; }
 .lp-keep .talk { margin-top: 10px; }
+
+/* Gallery refresh: live stage, concise calls to action, and category navigation. */
+:root { --brand-orange: #fb7501; }
+.landing-main {
+  background: radial-gradient(ellipse 560px 400px at 73% 260px, color-mix(in srgb, var(--brand-orange) 12%, transparent), transparent 95%);
+}
+.lp-hero { padding-block: 62px 44px; border-bottom: 0; }
+.lp-sub { margin-top: 22px; }
+.lp-cta { margin-top: 25px; }
+.lp-stats { margin-top: 25px; }
+.reel-deck { min-width: 0; }
+.reel-deck .sc { gap: 9px; border: 1px solid var(--line); border-radius: 20px; padding: 10px; background: var(--card); box-shadow: var(--shadow); }
+.sc-heading { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 5px 7px; font: 500 10px var(--mono); text-transform: uppercase; letter-spacing: .05em; color: var(--ink-2); }
+.sc-heading span:first-child { display: flex; align-items: center; gap: 8px; color: var(--ink); }
+.sc-heading i { flex: none; width: 6px; height: 6px; background: var(--brand-orange); border-radius: 50%; }
+.reel-deck .sc-stage { border-radius: 12px; box-shadow: none; border: 1px solid var(--line); }
+.reel-deck .sc-rail { box-shadow: none; padding: 6px 8px; }
+.reel-deck .sc-num { font-size: 23px; }
+.reel-deck .sc-reel { padding: 0 5px 3px; }
+.growth-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 14px; padding-bottom: 38px; border-bottom: 1px solid var(--line); }
+.growth-card { min-width: 0; padding: clamp(20px, 3vw, 32px); border: 1px solid var(--line); border-radius: 18px; background: var(--card); }
+.growth-work { border-color: color-mix(in srgb, var(--brand-orange) 36%, var(--line)); background: color-mix(in srgb, var(--brand-orange) 8%, var(--card)); }
+.growth-card .growth-label { color: var(--ink-2); margin: 0 0 9px; text-transform: uppercase; letter-spacing: .09em; font: 500 10px var(--mono); }
+.growth-card h2 { margin: 0 0 5px; font: 400 clamp(30px, 3vw, 43px)/1 var(--serif); }
+.growth-card p { margin: 0 0 15px; color: var(--ink-2); font-size: 15px; }
+.growth-card .signup { background: transparent; border: 0; padding: 0; max-width: 420px; }
+.growth-card .signup-row input, .growth-card .signup-row button { height: 40px; }
+.growth-note { display: inline-block; margin-top: 6px; color: var(--ink-2); font-size: 12px; }
+.growth-note a { text-decoration: underline; text-underline-offset: 3px; }
+.footer-work { display: inline-flex; align-items: center; gap: 8px; width: fit-content; padding-block: 4px; color: var(--ink); }
+.footer-work:hover { color: var(--accent); }
+.footer-work svg { width: 14px; height: 14px; }
+.catalog-page { max-width: 1550px; margin-inline: auto; }
+.catalog-nav { display: flex; flex-wrap: wrap; gap: 6px; margin: 22px 0 20px; padding-block: 11px; border-block: 1px solid var(--line); }
+.catalog-nav a { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--line); background: var(--card); padding: 5px 9px; border-radius: 8px; font-size: 12px; font-weight: 550; }
+.catalog-nav small { font: 10px var(--mono); color: var(--ink-2); }
+.catalog-nav a:hover, .catalog-nav a[aria-current="page"] { border-color: var(--accent); background: var(--accent-soft); }
+.catalog-page .grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 236px), 1fr)); gap: 14px; }
+.catalog-page .card { position: relative; padding: 6px; border-radius: 14px; }
+.catalog-page .card:is(:hover, :focus-visible) { border-color: var(--accent); }
+.catalog-page .card .thumb { border: 0; border-radius: 9px; }
+.catalog-page .card .meta { padding: 10px 30px 8px 6px; }
+.catalog-page .card .meta b { font-size: 15px; }
+.card-arrow { position: absolute; bottom: 12px; right: 11px; display: grid; place-items: center; height: 20px; width: 20px; color: var(--ink-2); }
+.card-arrow svg { width: 14px; height: 14px; }
+.plate { border-color: color-mix(in srgb, var(--line) 85%, var(--brand-orange)); box-shadow: var(--shadow); }
+@media (max-width: 480px) {
+  .lp-hero { padding-block: 38px 28px; }
+  .lp-stats { letter-spacing: .015em; }
+  .reel-deck .sc { border-radius: 15px; padding: 6px; }
+  .reel-deck .sc-reel { gap: 3px 10px; }
+  .reel-deck .sc-reel button { font-size: 12px; }
+  .catalog-page { padding-inline: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .catalog-page .card { transition: none; } }

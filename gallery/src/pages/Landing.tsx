@@ -6,7 +6,7 @@ import { DURATION, FPS, PreviewComposition, frameToProgress, progressToFrame } f
 import { defaultsFor, type SiteTheme } from "../lib/state";
 import { Icon } from "../ui/bits";
 import { W, H } from "../ui/Stage";
-import { Signup, TalkToMe } from "../ui/Signup";
+import { ContactLink, Signup, SIGNUP_ON } from "../ui/Signup";
 
 const REPO = "https://github.com/holy-cursor/Remotion-Effects-Library";
 const FLAGSHIP = EFFECTS.filter((m) => m.flagship);
@@ -26,7 +26,7 @@ function Scrubber({ theme }: { theme: SiteTheme }) {
   const ref = useRef<PlayerRef>(null);
   const [k, setK] = useState(0);
   const [frame, setFrame] = useState(progressToFrame(0.5));
-  const [held, setHeld] = useState(false);
+  const [held, setHeld] = useState(reduced);
   const last = useRef(0);
   const meta = REEL[k % REEL.length];
 
@@ -74,13 +74,14 @@ function Scrubber({ theme }: { theme: SiteTheme }) {
     }
   };
   const choose = (i: number) => {
-    setHeld(false);
+    setHeld(reduced());
     setK(i);
   };
   const progress = frameToProgress(frame);
 
   return (
     <div className="sc">
+      <div className="sc-heading"><span><i aria-hidden="true" /> Live preview</span><span>01 / Motion playground</span></div>
       <div className="sc-stage">
         <Player
           key={meta.slug}
@@ -255,16 +256,13 @@ export function Landing({ theme }: { theme: SiteTheme }) {
             <em>start from scratch.</em>
           </h1>
           <p className="lp-sub">
-            A collection of reusable motion graphics, animations and visual effects for video built with code. Designed for creatives, developers and AI agents
-            working with Remotion.
+            Reusable motion effects for Remotion. Play them in the browser, dial in the details, and copy the code into your video.
           </p>
           <div className="lp-cta">
             <a className="btn primary lg" href="/effects">
               Explore effects <Icon name="right" />
             </a>
-            <a className="btn lg" href={REPO} target="_blank" rel="noopener noreferrer">
-              <Icon name="github" /> View on GitHub
-            </a>
+            <ContactLink surface="hero" className="btn lg">Hire me for motion <Icon name="right" /></ContactLink>
           </div>
           <ul className="lp-stats" aria-label="Library at a glance">
             <li>
@@ -276,7 +274,27 @@ export function Landing({ theme }: { theme: SiteTheme }) {
             <li>Fully customizable</li>
           </ul>
         </div>
-        <Scrubber theme={theme} />
+        <div className="reel-deck">
+          <Scrubber theme={theme} />
+        </div>
+      </section>
+
+      <section className="growth-strip" aria-label="Library updates and custom work">
+        {SIGNUP_ON && (
+          <div className="growth-card growth-news">
+            <p className="growth-label">Library updates</p>
+            <h2>Get new effects by email.</h2>
+            <p>New effects and previews, straight to your inbox.</p>
+            <Signup source="landing-updates" title="Email updates" compact hideTitle />
+            <span className="growth-note">Unsubscribe any time. <a href="/privacy">Privacy</a></span>
+          </div>
+        )}
+        <div className="growth-card growth-work">
+          <p className="growth-label">Available for client work</p>
+          <h2>Need motion for your product?</h2>
+          <p>I make product launch videos, custom Remotion effects and reusable video templates.</p>
+          <ContactLink surface="landing-work" className="btn lg">Discuss your project <Icon name="right" /></ContactLink>
+        </div>
       </section>
 
       <section className="lp-sec">
@@ -386,7 +404,7 @@ export function Landing({ theme }: { theme: SiteTheme }) {
 
       <section className="lp-keep">
         <Signup source="footer" />
-        <TalkToMe surface="landing" />
+        <ContactLink surface="landing-footer" className="footer-work">Discuss a motion project <Icon name="right" /></ContactLink>
       </section>
 
       <footer className="lp-foot">

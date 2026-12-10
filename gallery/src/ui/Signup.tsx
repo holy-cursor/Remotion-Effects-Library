@@ -6,10 +6,10 @@ const ENV = (import.meta.env ?? {}) as Record<string, string | undefined>;
 export const SIGNUP_ON = Boolean(ENV.VITE_KIT_FORM_ID);
 export const X_URL = "https://x.com/0xsaint_";
 
-type Source = "copy" | "footer" | "search" | "effect-page";
+type Source = "copy" | "footer" | "search" | "effect-page" | "landing-updates";
 
 /** "Get new effects by email". Kit sends a confirmation email; nothing is stored in the browser. */
-export function Signup({ source, title, compact = false }: { source: Source; title?: string; compact?: boolean }) {
+export function Signup({ source, title, compact = false, hideTitle = false }: { source: Source; title?: string; compact?: boolean; hideTitle?: boolean }) {
   const [email, setEmail] = useState("");
   const [trap, setTrap] = useState("");
   const [state, setState] = useState<"idle" | "busy" | "done" | "error">("idle");
@@ -49,10 +49,12 @@ export function Signup({ source, title, compact = false }: { source: Source; tit
   }
   return (
     <form className={"signup" + (compact ? " compact" : "")} onSubmit={submit} onMouseDown={(e) => e.stopPropagation()}>
-      <div className="signup-t">
-        <b>{title ?? "Get new effects by email"}</b>
-        {!compact && <span className="muted">A short note when new effects land. No spam, unsubscribe any time.</span>}
-      </div>
+      {!hideTitle && (
+        <div className="signup-t">
+          <b>{title ?? "Get new effects by email"}</b>
+          {!compact && <span className="muted">A short note when new effects land. No spam, unsubscribe any time.</span>}
+        </div>
+      )}
       <div className="signup-row">
         <input type="email" required placeholder="you@example.com" aria-label="Email address" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" />
         <input className="signup-trap" tabIndex={-1} aria-hidden="true" autoComplete="off" value={trap} onChange={(e) => setTrap(e.target.value)} name="website" />
@@ -60,8 +62,17 @@ export function Signup({ source, title, compact = false }: { source: Source; tit
           {state === "busy" ? "Sending…" : "Subscribe"}
         </button>
       </div>
-      {state === "error" && <span className="signup-err">{msg}</span>}
+      {state === "error" && <span className="signup-err" role="alert">{msg}</span>}
     </form>
+  );
+}
+
+export function ContactLink({ surface, className, children }: { surface: string; className?: string; children: React.ReactNode }) {
+  return (
+    <a className={className} href={X_URL} target="_blank" rel="noopener noreferrer"
+      onClick={() => track("talk_click", { surface, path: location.pathname })}>
+      {children}
+    </a>
   );
 }
 
@@ -70,9 +81,7 @@ export function TalkToMe({ surface }: { surface: string }) {
   return (
     <p className="talk">
       Have an idea or need a custom effect?{" "}
-      <a href={X_URL} target="_blank" rel="noopener noreferrer" onClick={() => track("talk_click", { surface, path: location.pathname })}>
-        Talk to me
-      </a>
+      <ContactLink surface={surface}>Talk to me</ContactLink>
     </p>
   );
 }

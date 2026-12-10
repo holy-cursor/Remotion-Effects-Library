@@ -11,7 +11,7 @@ import { waitUntil } from "@vercel/functions";
 
 const FORM = process.env.KIT_FORM_ID ?? process.env.VITE_KIT_FORM_ID;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const SOURCES = new Set(["copy", "footer", "search", "effect-page", "static"]);
+const SOURCES = new Set(["copy", "footer", "search", "effect-page", "landing-updates", "static"]);
 
 function capture(event: string, props: Record<string, unknown>, request: Request) {
   const key = process.env.POSTHOG_KEY ?? process.env.VITE_POSTHOG_KEY;

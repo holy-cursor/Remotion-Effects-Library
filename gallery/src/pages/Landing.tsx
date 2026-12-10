@@ -81,7 +81,7 @@ function Scrubber({ theme }: { theme: SiteTheme }) {
 
   return (
     <div className="sc">
-      <div className="sc-heading"><span><i aria-hidden="true" /> Live preview</span><span>01 / Motion playground</span></div>
+      <div className="sc-heading"><span><i aria-hidden="true" /> Live preview</span><span>Motion playground</span></div>
       <div className="sc-stage">
         <Player
           key={meta.slug}
@@ -126,7 +126,6 @@ function Scrubber({ theme }: { theme: SiteTheme }) {
       <div className="sc-reel" role="tablist" aria-label="Effects in the reel">
         {REEL.map((m, i) => (
           <button key={m.slug} role="tab" aria-selected={i === k % REEL.length} className={i === k % REEL.length ? "on" : ""} onClick={() => choose(i)}>
-            <span>{String(i + 1).padStart(2, "0")}</span>
             {m.name}
           </button>
         ))}
@@ -137,7 +136,7 @@ function Scrubber({ theme }: { theme: SiteTheme }) {
 
 /* ------------------------------------------------------------------ index: hover a family, it plays */
 function FamilyIndex({ theme }: { theme: SiteTheme }) {
-  const rows = CATEGORIES.map((c, i) => ({ c, i, m: lead(c.id), n: count(c.id) })).filter((r) => r.m);
+  const rows = CATEGORIES.map((c) => ({ c, m: lead(c.id), n: count(c.id) })).filter((r) => r.m);
   const [on, setOn] = useState(0);
   const cur = rows[on] ?? rows[0];
   return (
@@ -146,7 +145,6 @@ function FamilyIndex({ theme }: { theme: SiteTheme }) {
         {rows.map((r, i) => (
           <li key={r.c.id}>
             <a href={`/category/${r.c.id}`} className={i === on ? "on" : ""} onMouseEnter={() => setOn(i)} onFocus={() => setOn(i)}>
-              <span className="ix-n">{String(i + 1).padStart(2, "0")}</span>
               <span className="ix-name">{r.c.name}</span>
               <span className="ix-blurb">{r.c.blurb}</span>
               <span className="ix-count">{r.n}</span>
@@ -222,12 +220,12 @@ const NOTES: [string, string][] = [
   ["Keep the decisions, not the keystrokes", "/keep-creative-control-when-ai-edits"],
 ];
 
-function SecHead({ no, label, title, children }: { no: string; label: string; title: string; children?: React.ReactNode }) {
+function SecHead({ label, title, children }: { label: string; title: string; children?: React.ReactNode }) {
   return (
     <header className="lp-h">
       <div className="lp-h-t">
         <p className="lp-label">
-          {no} / {label}
+          {label}
         </p>
         <h2>{title}</h2>
       </div>
@@ -251,9 +249,7 @@ export function Landing({ theme }: { theme: SiteTheme }) {
         <div className="lp-intro">
           <p className="lp-kicker">Remotion Effects Library · {EFFECTS.length} components</p>
           <h1>
-            Good motion shouldn't
-            <br />
-            <em>start from scratch.</em>
+            Good motion shouldn't <em>start from scratch.</em>
           </h1>
           <p className="lp-sub">
             Reusable motion effects for Remotion. Play them in the browser, dial in the details, and copy the code into your video.
@@ -298,20 +294,19 @@ export function Landing({ theme }: { theme: SiteTheme }) {
       </section>
 
       <section className="lp-sec">
-        <SecHead no="01" label="The collection" title="A library of motion.">
+        <SecHead label="The collection" title="A library of motion.">
           From the smallest text animation to full-scene transitions. Explore, experiment and find the right movement for your next video.
         </SecHead>
         <FamilyIndex theme={theme} />
       </section>
 
       <section className="lp-sec">
-        <SecHead no="02" label="The playground" title="Make it yours.">
+        <SecHead label="The playground" title="Make it yours.">
           Every effect comes with an interactive playground. Experiment with timing, easing, colors and composition before bringing it into your project.
         </SecHead>
         <ol className="steps">
-          {STEPS.map((s, i) => (
+          {STEPS.map((s) => (
             <li key={s.t}>
-              <span className="steps-n">{String(i + 1).padStart(2, "0")}</span>
               <h3>{s.t}</h3>
               <p>{s.d}</p>
             </li>
@@ -320,14 +315,13 @@ export function Landing({ theme }: { theme: SiteTheme }) {
       </section>
 
       <section className="lp-sec">
-        <SecHead no="03" label="The system" title="Different effects. A consistent language.">
+        <SecHead label="The system" title="Different effects. A consistent language.">
           A shared animation architecture makes it easy to combine, customize and reuse effects across entire video projects.
         </SecHead>
         <div className="sys">
           <ul className="sys-list">
-            {SYSTEM.map((x, i) => (
+            {SYSTEM.map((x) => (
               <li key={x}>
-                <span>{String(i + 1).padStart(2, "0")}</span>
                 {x}
               </li>
             ))}
@@ -339,7 +333,7 @@ export function Landing({ theme }: { theme: SiteTheme }) {
       </section>
 
       <section className="lp-sec">
-        <SecHead no="04" label="Agentic video" title="A motion toolkit for your AI agent.">
+        <SecHead label="Agentic video" title="A motion toolkit for your AI agent.">
           AI agents shouldn't have to reinvent a text reveal, a transition or a chart animation every time they create a video. Give your agent a library of
           reusable motion components, along with the knowledge to select, customize and sequence them.
         </SecHead>
@@ -377,7 +371,7 @@ export function Landing({ theme }: { theme: SiteTheme }) {
       </section>
 
       <section className="lp-why">
-        <p className="lp-label">05 / Why this exists</p>
+        <p className="lp-label">Why this exists</p>
         <h2>
           Spend more time directing motion, <em>less time rebuilding it.</em>
         </h2>

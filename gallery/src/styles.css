@@ -391,7 +391,7 @@ a.icon-btn { text-decoration: none; }
 
 .lp-hero { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 56px; align-items: center; padding: 72px 0 96px; border-bottom: 1px solid var(--line); }
 .lp-kicker { margin: 0 0 22px; font: 500 12px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
-.lp-intro h1 { margin: 0; font: 600 clamp(43px, 5.3vw, 74px)/1 var(--display); letter-spacing: -0.068em; text-wrap: balance; }
+.lp-intro h1 { margin: 0; font: 600 clamp(43px, 5.3vw, 74px)/1.02 var(--display); letter-spacing: -0.05em; text-wrap: balance; }
 .lp-intro h1 em { font-style: normal; color: var(--ink-2); }
 .lp-sub { max-width: 46ch; margin: 28px 0 0; font-size: 18px; line-height: 1.6; color: var(--ink-2); text-wrap: pretty; }
 .lp-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
@@ -476,7 +476,7 @@ a.icon-btn { text-decoration: none; }
 .ag-files b { font-family: var(--sans); }
 
 .lp-why { padding: 120px 0 96px; border-bottom: 1px solid var(--line); }
-.lp-why h2 { max-width: 18ch; margin: 0; font: 600 clamp(37px, 5.6vw, 78px)/1.02 var(--display); letter-spacing: -0.06em; text-wrap: balance; }
+.lp-why h2 { max-width: 18ch; margin: 0; font: 600 clamp(37px, 5.6vw, 78px)/1.04 var(--display); letter-spacing: -0.05em; text-wrap: balance; }
 .lp-why-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 56px; margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); }
 .lp-why-row p { margin: 0; max-width: 52ch; color: var(--ink-2); font-size: 17px; line-height: 1.65; }
 .lp-why-sign { color: var(--ink) !important; font-weight: 550; }

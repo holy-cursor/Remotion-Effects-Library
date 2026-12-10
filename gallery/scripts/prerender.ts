@@ -231,7 +231,7 @@ function homePage(): Page {
   const body = `${header("home")}<main class="main landing-main"><div class="lp">
 <section class="lp-hero"><div class="lp-intro"><p class="lp-kicker">${NAME} · ${EFFECTS.length} components</p>
 <h1>Good motion shouldn't <em>start from scratch.</em></h1>
-<p class="lp-sub">A collection of reusable motion graphics, animations and visual effects for video built with code. Designed for creatives, developers and AI agents working with Remotion.</p>
+<p class="lp-sub">Reusable motion effects for Remotion. Play them in the browser, dial in the details, and copy the code into your video.</p>
 <div class="lp-cta"><a class="btn primary lg" href="/effects">Explore effects</a><a class="btn lg" href="${REPO}">View on GitHub</a></div>
 <ul class="lp-stats" aria-label="Library at a glance"><li><b>${EFFECTS.length}</b> effects</li><li><b>${CATEGORIES.length}</b> categories</li><li>Fully customizable</li></ul></div></section>
 <section class="lp-sec"><h2>How it works</h2><p>Every effect is a React component driven by one <code>progress</code> value from 0 to 1. Compute it from <code>useCurrentFrame()</code> with <code>interpolate</code>, pass it in, and the effect draws that moment. Effects share one set of props for theme, palette, accent, font, background, speed and grain. Each effect page has a live player, a customize panel, presets, usage code and a typed props table.</p>

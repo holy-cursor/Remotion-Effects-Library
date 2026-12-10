@@ -258,7 +258,9 @@ export function Landing({ theme }: { theme: SiteTheme }) {
             <a className="btn primary lg" href="/effects">
               Explore effects <Icon name="right" />
             </a>
-            <ContactLink surface="hero" className="btn lg">Hire me for motion <Icon name="right" /></ContactLink>
+            <a className="btn lg" href={REPO} target="_blank" rel="noopener noreferrer">
+              <Icon name="github" /> View on GitHub
+            </a>
           </div>
           <ul className="lp-stats" aria-label="Library at a glance">
             <li>
@@ -397,7 +399,6 @@ export function Landing({ theme }: { theme: SiteTheme }) {
       </section>
 
       <section className="lp-keep">
-        <Signup source="footer" />
         <ContactLink surface="landing-footer" className="footer-work">Discuss a motion project <Icon name="right" /></ContactLink>
       </section>
 

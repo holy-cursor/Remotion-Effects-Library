@@ -165,15 +165,16 @@ function Cards({ items, theme }: { items: readonly EffectMeta[]; theme: SiteThem
             </b>
             <p>{m.description}</p>
           </div>
+          <span className="card-arrow" aria-hidden="true"><Icon name="right" /></span>
         </a>
       ))}
     </div>
   );
 }
 
-function IndexPage({ title, blurb, items, theme }: { title: string; blurb: string; items: readonly EffectMeta[]; theme: SiteTheme }) {
+function IndexPage({ title, blurb, items, theme, category }: { title: string; blurb: string; items: readonly EffectMeta[]; theme: SiteTheme; category?: string }) {
   return (
-    <div className="page-pad">
+    <div className="page-pad catalog-page">
       <div className="crumbs mono">
         <a href="/">Effects</a>
         <span>/</span>
@@ -181,6 +182,14 @@ function IndexPage({ title, blurb, items, theme }: { title: string; blurb: strin
       </div>
       <h1 className="page-title">{title}</h1>
       <p className="fx-desc">{blurb}</p>
+      <nav className="catalog-nav" aria-label="Effect categories">
+        <a href="/effects" aria-current={!category ? "page" : undefined}>All <small>{EFFECTS.length}</small></a>
+        {CATEGORIES.map((c) => (
+          <a key={c.id} href={`/category/${c.id}`} aria-current={category === c.id ? "page" : undefined}>
+            {c.name} <small>{byCat(c.id).length}</small>
+          </a>
+        ))}
+      </nav>
       <Cards items={items} theme={theme} />
     </div>
   );
@@ -234,7 +243,7 @@ export function App() {
     window.scrollTo({ top: 0 });
     const m = current ? EFFECTS_BY_SLUG[current] : undefined;
     document.title = m ? `${m.name} · Remotion Effects Library` : "Remotion Effects Library";
-  }, [current, route.page]);
+  }, [current, route.page, route.page === "category" ? route.id : undefined]);
 
   let body: React.ReactNode;
   if (route.page === "effect") {
@@ -242,7 +251,7 @@ export function App() {
     body = m ? <EffectPage key={m.slug} meta={m} siteTheme={theme} state={route.state} /> : <div className="page-pad">Unknown effect “{route.slug}”.</div>;
   } else if (route.page === "category") {
     const c = CATEGORIES.find((x) => x.id === route.id);
-    body = c ? <IndexPage title={c.name} blurb={c.blurb} items={byCat(c.id)} theme={theme} /> : <div className="page-pad">Unknown category.</div>;
+    body = c ? <IndexPage title={c.name} blurb={c.blurb} items={byCat(c.id)} theme={theme} category={c.id} /> : <div className="page-pad">Unknown category.</div>;
   } else if (route.page === "all") {
     body = <IndexPage title="All effects" blurb="Every effect in the library. Hover a card to play it." items={EFFECTS} theme={theme} />;
   } else body = <Landing theme={theme} />;
@@ -270,7 +279,7 @@ export function App() {
         </div>
         <span className="spacer" />
         <div className="top-right">
-          <button className="search-btn" onClick={() => setSearchOpen(true)}>
+          <button className="search-btn" aria-label="Search effects" onClick={() => setSearchOpen(true)}>
             <Icon name="search" />
             <span>Search</span>
             <kbd>Ctrl K</kbd>

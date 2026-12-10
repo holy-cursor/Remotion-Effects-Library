@@ -52,7 +52,7 @@ function Glyph({ kind = 0, size = 64, color }: { kind?: number; size?: number; c
 }
 
 /** A designed sample card used as content for wrapper effects. */
-export function DemoCard({ roles, title = "Launch day", kicker = "N° 01 / Motion", w = 380, h = 214, glyph = 0 }: { roles: Roles; title?: string; kicker?: string; w?: number; h?: number; glyph?: number }) {
+export function DemoCard({ roles, title = "Launch day", kicker = "Motion", w = 380, h = 214, glyph = 0 }: { roles: Roles; title?: string; kicker?: string; w?: number; h?: number; glyph?: number }) {
   const hi = mix(roles.accent, "#ffffff", 0.22);
   return (
     <div

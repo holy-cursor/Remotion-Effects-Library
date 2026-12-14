@@ -238,7 +238,7 @@ const SYNONYMS: Record<string, string[]> = {
   dissolve: ["dissolve", "dither", "reveals", "transitions"],
   reveal: ["reveal", "reveals", "mask", "wipe"],
   mask: ["mask", "reveals"],
-  appear: ["enter", "reveal", "rise", "pop", "in"],
+  appear: ["enter", "reveal", "rise", "pop"],
   intro: ["enter", "reveal", "rise"],
   outro: ["exit"],
   disappear: ["exit"],
@@ -277,44 +277,104 @@ function stem(w: string): string {
   return w;
 }
 
+/** Splits text into stemmed words; "RisingMist" and "rising-mist" both give rising, mist. */
+function tokens(text: string): string[] {
+  return text
+    .replace(/([a-z])([A-Z])/g, "$1 $2")
+    .toLowerCase()
+    .split(/[^a-z0-9]+/)
+    .filter(Boolean)
+    .map(stem);
+}
+
 /**
- * Ranked OR search: every query word that matches adds to the score, and effects that match more
- * of the words rank first. An agent relaying a human brief ("text appears letter by letter")
- * gets the closest effects instead of nothing. Returns total and whether every word matched.
+ * Phrases that mean "one unit at a time". Each becomes one query word whose terms count at full
+ * weight, because the phrase, not its single words, carries the meaning.
+ */
+const PHRASES: [RegExp, string, string[]][] = [
+  [/\b(?:letter|character|char)s? by (?:letter|character|char)s?\b|\bone (?:letter|character) at a time\b/g, "qletterbyletter", ["typewriter", "type", "caret", "scramble", "decode", "character"]],
+  [/\bword by word\b|\bone word at a time\b/g, "qwordbyword", ["word", "caption", "typewriter", "type"]],
+  [/\bone by one\b|\bone after another\b/g, "qonebyone", ["stagger", "sequence", "cascade"]],
+];
+const PHRASE_TERMS = new Map(PHRASES.map(([, key, terms]) => [key, terms.map(stem)]));
+
+/** SYNONYMS keyed and valued by stem, so "typing" and "letters" find their entries. */
+const SYN = new Map(Object.entries(SYNONYMS).map(([k, v]) => [stem(k), v.map(stem)]));
+
+type Indexed = { e: Effect; name: Set<string>; tags: Set<string>; all: Set<string>; desc: string[] };
+const indexCache = new WeakMap<Catalog, { docs: Indexed[]; df: Map<string, number> }>();
+/** Word sets per effect plus document frequency per word, built once per catalogue load. */
+function index(c: Catalog) {
+  let ix = indexCache.get(c);
+  if (ix) return ix;
+  const docs = c.effects.map((e) => {
+    const name = new Set(tokens(`${e.name} ${e.exportName}`));
+    const tags = new Set([...e.tags.flatMap(tokens), ...tokens(e.category)]);
+    const desc = tokens(e.description);
+    return { e, name, tags, desc, all: new Set([...name, ...tags, ...desc]) };
+  });
+  const df = new Map<string, number>();
+  for (const d of docs) for (const w of d.all) df.set(w, (df.get(w) ?? 0) + 1);
+  ix = { docs, df };
+  indexCache.set(c, ix);
+  return ix;
+}
+
+/**
+ * Ranked OR search over whole words. Each query word adds its best field score (name 3, tag or
+ * category 2, description 1), times a rarity weight (IDF over the catalogue), so the rare word that
+ * carries the meaning ("letter") outweighs a common one ("text"). Synonyms count at 0.6. Query words
+ * that appear next to each other, in order, in an effect's description earn a phrase bonus.
+ * An agent relaying a human brief ("text appears letter by letter") gets the closest effects first.
  */
 function search(c: Catalog, args: Json) {
-  const raw = String(args.query ?? "").toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
-  const words = [...new Set(raw.filter((w) => !STOP.has(w)).map(stem))];
+  let q = String(args.query ?? "").toLowerCase();
+  for (const [re, key] of PHRASES) q = q.replace(re, ` ${key} `);
+  const raw = tokens(q).filter((w) => !STOP.has(w));
+  const words = [...new Set(raw)];
   const category = args.category ? String(args.category) : null;
   const limit = Math.max(1, Math.min(120, Number(args.limit) || 20));
-  const pool = c.effects.filter((e) => !category || e.category === category);
-  if (!words.length) return { total: pool.length, results: pool.slice(0, limit), exact: true };
+  const { docs, df } = index(c);
+  const pool = docs.filter((d) => !category || d.e.category === category);
+  if (!words.length) return { total: pool.length, results: pool.slice(0, limit).map((d) => d.e), exact: true };
+  const n = docs.length;
+  const idf = (t: string) => Math.log((n + 1) / ((df.get(t) ?? 0) + 0.5));
+  const syn = (w: string) => SYN.get(w) ?? [];
   const scored = pool
-    .map((e) => {
-      const name = `${e.name} ${e.exportName}`.toLowerCase();
-      const tags = e.tags.map((t) => t.toLowerCase());
-      const hay = `${name} ${e.description} ${tags.join(" ")} ${e.category}`.toLowerCase();
+    .map((d) => {
       let score = 0;
       let hits = 0;
+      const own = new Set<string>();
       for (const w of words) {
-        // Own word first, then synonyms at a lower weight.
         let best = 0;
-        for (const [term, weight] of [[w, 1], ...(SYNONYMS[w] ?? []).map((t) => [t, 0.6] as const)] as [string, number][]) {
-          const s = name.includes(term) ? 3 : tags.some((t) => t.startsWith(term)) || e.category === term ? 2 : hay.includes(term) ? 1 : 0;
-          best = Math.max(best, s * weight);
+        const terms = PHRASE_TERMS.get(w)?.map((t) => [t, 1] as const) ?? [[w, 1] as const, ...syn(w).map((t) => [t, 0.6] as const)];
+        for (const [term, weight] of terms) {
+          const f = d.name.has(term) ? 3 : d.tags.has(term) ? 2 : d.all.has(term) ? 1 : 0;
+          if (f && term === w) own.add(w);
+          best = Math.max(best, f * weight * idf(term));
         }
         if (best > 0) {
           hits += 1;
           score += best;
         }
       }
-      return { e, hits, score: score + (hits && e.flagship ? 0.5 : 0) };
+      // Phrase bonus: consecutive query words found in order, at most one word apart, in the description.
+      for (let i = 0; i + 1 < raw.length; i++) {
+        const [a, b] = [raw[i], raw[i + 1]];
+        if (a === b || !own.has(a) || !own.has(b)) continue;
+        const at = d.desc.flatMap((t, j) => (t === a ? [j] : []));
+        if (at.some((j) => d.desc.slice(j + 1, j + 3).includes(b))) score += 2;
+      }
+      return { e: d.e, hits, score: score + (hits && d.e.flagship ? 0.3 : 0) };
     })
-    // Long briefs must hit at least two of their words, so one common word ("text") does not list everything.
+    // Long briefs must hit at least two of their words, so one common word does not list everything.
     .filter((x) => x.hits >= (words.length >= 3 ? 2 : 1))
-    .sort((a, b) => b.hits - a.hits || b.score - a.score);
-  const exact = scored.filter((x) => x.hits === words.length).length;
-  return { total: scored.length, results: scored.slice(0, limit).map((x) => x.e), exact: exact > 0 };
+    .sort((a, b) => b.score - a.score || b.hits - a.hits);
+  // Drop the long tail that only shares weak words with the brief.
+  const top = scored[0]?.score ?? 0;
+  const kept = scored.filter((x) => x.score >= top * 0.25);
+  const exact = kept.some((x) => x.hits === words.length);
+  return { total: kept.length, results: kept.slice(0, limit).map((x) => x.e), exact };
 }
 
 /** Soft contact line for custom work, shown where agents read. No prices. */

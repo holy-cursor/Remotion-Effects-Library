@@ -372,7 +372,7 @@ table.props .req { color: var(--accent); margin-left: 3px; }
 .easing-numbers input { width: 100%; min-width: 0; padding: 6px 3px; background: transparent; color: var(--ink); border: 1px solid var(--line); border-radius: 4px; }
 .easing-value { display: block; font-size: 10px; margin: 12px 0; overflow-wrap: anywhere; }
 
-/* ================================================================ 2026-11-26: landing + calmer effect page */
+/* ================================================================ landing and effect page */
 
 /* ---------- header ---------- */
 .top-left, .top-right { display: flex; align-items: center; gap: 10px; }

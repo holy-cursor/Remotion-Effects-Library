@@ -4,11 +4,10 @@ import { EffectRoot, useEffectProps, type EffectBaseProps, type ResolvedEffect }
 import { spring01, springs } from "./core/motion";
 import { alpha, PALETTES, rolesFor, mix } from "./core/tokens";
 
-/** Fourteen retained adaptations of the original audit. All motion is a pure function of progress.
+/** UI, data and typography effects. All motion is a pure function of progress.
  * SVG effects use a 600 x 260 viewBox. No clocks or random values.
  * Colours come from design-token roles (core/tokens); `theme` accepts "light" | "dark"
  * or, as before, a partial InventoryTheme object.
- * See review/InventoryReferences.md for audit IDs and differences from older effects.
  */
 export type InventoryTheme = {
   ink: string;
@@ -18,7 +17,7 @@ export type InventoryTheme = {
   muted: string;
 };
 const so = PALETTES["saint-orange"].light;
-/** The Saint Orange light values, unchanged from the original release. */
+/** The Saint Orange light values, the library default. */
 export const inventoryTheme: InventoryTheme = {
   ink: so.ink,
   paper: so.surface,
@@ -172,7 +171,7 @@ function Envelope({
   );
 }
 
-/** E021: expanding layout gap pushes two text runs apart as an object enters. */
+/** Expanding layout gap pushes two text runs apart as an object enters. */
 export function WordGapInsert({
   progress: rawProgress,
   theme,
@@ -251,7 +250,7 @@ export function WordGapInsert({
   );
 }
 
-/** E024: geometric selection turns supplied SVG glyphs from filled to outlined. */
+/** Geometric selection turns supplied SVG glyphs from filled to outlined. */
 export function GlyphSelection({
   progress: rawProgress,
   theme,
@@ -348,7 +347,7 @@ export function GlyphSelection({
   );
 }
 
-/** E043: independently timed proof cards tumble from a stack; final card remains. */
+/** Independently timed proof cards tumble from a stack; final card remains. */
 export function ProofStackTumble({
   progress: rawProgress,
   theme,
@@ -443,7 +442,7 @@ export function ProofStackTumble({
 }
 
 
-/** E074: drag selection, cycle candidates, lock one, then expand it. */
+/** Drag selection, cycle candidates, lock one, then expand it. */
 export function SelectionRoulette({
   progress: rawProgress,
   theme,
@@ -520,7 +519,7 @@ export function SelectionRoulette({
 }
 
 
-/** E077: a selected row overtakes others; the displaced rows retain their order. */
+/** A selected row overtakes others; the displaced rows retain their order. */
 export function LeaderboardPromotion({
   progress: rawProgress,
   theme,
@@ -646,7 +645,7 @@ export function LeaderboardPromotion({
 }
 
 
-/** E084: form contracts into an envelope, seals and departs. */
+/** Form contracts into an envelope, seals and departs. */
 export function FormSendFlight({ recipient = "hello@studio.co", message = "Let's make something great.", sendLabel = "Send", sentLabel = "Sent", style, ...props
 }: InventoryProps & {recipient?: string; message?: string; sendLabel?: string; sentLabel?: string}) {
   const fx = useInv(props), t = fx.c, p = fx.t;
@@ -683,7 +682,7 @@ export function FormSendFlight({ recipient = "hello@studio.co", message = "Let's
   </Canvas>;
 }
 
-/** E086: timed cards land behind a folder rim, producing contact pulses. */
+/** Timed cards land behind a folder rim, producing contact pulses. */
 export function FolderCatch({
   progress: rawProgress,
   theme,
@@ -752,7 +751,7 @@ export function FolderCatch({
 }
 
 
-/** E091: sent/delivered/seen checks, followed by expansion of the message body. */
+/** Sent/delivered/seen checks, followed by expansion of the message body. */
 export function DeliveryStatus({
   progress: rawProgress,
   theme,
@@ -848,7 +847,7 @@ const exampleCandles: CandleDatum[] = Array.from({ length: 25 }, (_, i) => {
     volume: 10 + ((i * 13) % 28),
   };
 });
-/** E095: supplied OHLC data, candle-by-candle draw, live price and volume HUD. */
+/** Supplied OHLC data, candle-by-candle draw, live price and volume HUD. */
 export function CandlestickHUD({
   progress: rawProgress,
   theme,
@@ -925,7 +924,7 @@ export function CandlestickHUD({
 const exampleSeries = [
   28, 34, 31, 40, 38, 45, 42, 56, 50, 63, 58, 72, 68, 74, 69, 82, 78, 91,
 ];
-/** E097: partial series path with interpolated tip, camera tracking and fixed HUD. */
+/** Partial series path with interpolated tip, camera tracking and fixed HUD. */
 export function TrackingLineChart({
   progress: rawProgress,
   theme,
@@ -1027,7 +1026,7 @@ export function TrackingLineChart({
   );
 }
 
-/** E099: every arriving token increments the counter and the pot fill together. */
+/** Every arriving token increments the counter and the pot fill together. */
 export function TokenPotFill({
   progress: rawProgress,
   theme,
@@ -1115,7 +1114,7 @@ export function TokenPotFill({
   );
 }
 
-/** E103: sequential time segments followed by an explicitly two-point rise. */
+/** Sequential time segments followed by an explicitly two-point rise. */
 export type TimelineSegment = { label: string; color?: string };
 export type TimelineRiseProps = InventoryProps & {
   labels?: string[]; segments?: TimelineSegment[]; increase?: number;
@@ -1156,7 +1155,7 @@ export function RisePlot({ progress, fromValue = 0, toValue = 86, x = 70, y = 21
 }
 
 
-/** E109: accelerated fall, contact squash, rebound and settle, anchored at the floor. */
+/** Accelerated fall, contact squash, rebound and settle, anchored at the floor. */
 export function LogoLanding({
   progress: rawProgress,
   theme,
@@ -1261,7 +1260,7 @@ export function LogoLanding({
   );
 }
 
-/** E123: browser shell resolves into a device; dark/network condition rows follow. */
+/** Browser shell resolves into a device; dark/network condition rows follow. */
 export type DeviceSize = { width: number; height: number; radius?: number };
 export type DeviceCondition = { label: string; at?: number; passed?: boolean };
 export type DeviceConditionsProps = InventoryProps & {
@@ -1295,20 +1294,20 @@ export function ConditionChecklist({ progress, conditions, x = 325, y = 100, col
 }
 
 export const INVENTORY_ADDITIONS = [
-  { id: "E021", name: "Word Gap Insert", component: WordGapInsert },
-  { id: "E024", name: "Glyph Selection", component: GlyphSelection },
-  { id: "E043", name: "Proof Stack Tumble", component: ProofStackTumble },
-  { id: "E074", name: "Selection Roulette", component: SelectionRoulette },
+  { id: "word-gap-insert", name: "Word Gap Insert", component: WordGapInsert },
+  { id: "glyph-selection", name: "Glyph Selection", component: GlyphSelection },
+  { id: "proof-stack-tumble", name: "Proof Stack Tumble", component: ProofStackTumble },
+  { id: "selection-roulette", name: "Selection Roulette", component: SelectionRoulette },
   {
-    id: "E077",
+    id: "leaderboard-promotion",
     name: "Leaderboard Promotion",
     component: LeaderboardPromotion,
   },
-  { id: "E084", name: "Form Send Flight", component: FormSendFlight },
-  { id: "E086", name: "Folder Catch", component: FolderCatch },
-  { id: "E091", name: "Delivery Status", component: DeliveryStatus },
-  { id: "E095", name: "Candlestick HUD", component: CandlestickHUD },
-  { id: "E097", name: "Tracking Line Chart", component: TrackingLineChart },
-  { id: "E099", name: "Token Pot Fill", component: TokenPotFill },
-  { id: "E109", name: "Logo Landing", component: LogoLanding },
+  { id: "form-send-flight", name: "Form Send Flight", component: FormSendFlight },
+  { id: "folder-catch", name: "Folder Catch", component: FolderCatch },
+  { id: "delivery-status", name: "Delivery Status", component: DeliveryStatus },
+  { id: "candlestick-hud", name: "Candlestick HUD", component: CandlestickHUD },
+  { id: "tracking-line-chart", name: "Tracking Line Chart", component: TrackingLineChart },
+  { id: "token-pot-fill", name: "Token Pot Fill", component: TokenPotFill },
+  { id: "logo-landing", name: "Logo Landing", component: LogoLanding },
 ] as const;

@@ -14,7 +14,7 @@ import {
 } from "./tokens";
 
 /**
- * Legacy palette shape used by InventoryEffects before 2026-11-24.
+ * Legacy palette shape still accepted by InventoryEffects.
  * Still accepted by every effect's `theme` prop.
  */
 export type LegacyPalette = {

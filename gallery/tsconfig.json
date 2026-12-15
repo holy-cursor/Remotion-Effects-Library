@@ -65,10 +65,8 @@
   "exclude": [
     "node_modules",
     "dist",
-    "src/before.tsx",
     "../RotatingCarousel.tsx",
     "../TextReveal.tsx",
-    "../TypingEffect.tsx",
-    "../MotionExamples.tsx"
+    "../TypingEffect.tsx"
   ]
 }

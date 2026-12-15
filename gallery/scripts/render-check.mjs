@@ -1,11 +1,11 @@
 // Render check + contact sheets. Requires the dev server (npm run dev) on :4198.
 // Usage: node scripts/render-check.mjs [outDir]
-// Writes after-<theme>-<n>.jpg and render-check.json into outDir (default ../review/redesign-2026-11-24/after).
+// Writes after-<theme>-<n>.jpg and render-check.json into outDir (default render-check).
 import puppeteer from "puppeteer-core";
 import fs from "node:fs";
 import path from "node:path";
 
-const out = path.resolve(process.argv[2] ?? "../review/redesign-2026-11-24/after");
+const out = path.resolve(process.argv[2] ?? "render-check");
 fs.mkdirSync(out, { recursive: true });
 const exe = process.env.CHROME ?? "C:/Program Files/Google/Chrome/Application/chrome.exe";
 const browser = await puppeteer.launch({ executablePath: exe, headless: true, args: ["--no-sandbox", "--disable-crash-reporter", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });

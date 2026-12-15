@@ -1,6 +1,6 @@
 /**
  * Type-level backward-compatibility check (not rendered by the app).
- * Every call below uses a prop shape that existed before 2026-11-24.
+ * Every call below uses a prop shape from an earlier version that must keep working.
  * `npm run typecheck` fails if a legacy shape stops compiling.
  */
 import React from "react";

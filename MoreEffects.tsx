@@ -612,7 +612,7 @@ export type DockProps = Props & {
 /**
  * Content travels on an arc to a docked corner position and shrinks.
  * Legacy: if `targetScale` is not set, a numeric `scale` is read as the target scale
- * (its meaning before 2026-11-24) and does not scale the whole effect.
+ * (its earlier meaning) and does not scale the whole effect.
  */
 export function Dock(props: DockProps) {
   const { children, x = 175, y = -86, arc = 40 } = props;

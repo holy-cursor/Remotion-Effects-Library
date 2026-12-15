@@ -2,7 +2,7 @@
 /**
  * Design tokens for shared-effects.
  *
- * Two layers (after Sho's brand-kit proposal, 2026-11-23):
+ * Two layers:
  *  1. Primitives: raw values, referenced only inside this file.
  *  2. Roles: what effect code reads. Effects never hard-code hex values;
  *     they read roles from `resolveEffect()` (see ./effect.ts).
@@ -53,7 +53,7 @@ const saint = {
   amber: "#FBA107",
   yellow: "#FAD889",
   cream: "#F6E7C1",
-  // Dark mode uses cool neutrals (changed 2026-11-24 from warm #171310 at Saint's request).
+  // Dark mode uses cool neutrals.
   night: "#0C0D0F",
   nightRaised: "#17191C",
   nightLine: "#2A2D31",
@@ -138,7 +138,7 @@ export const PALETTES = {
   "saint-orange": {
     id: "saint-orange",
     name: "Saint Orange",
-    description: "The original orange and cream look of this library, kept as-is.",
+    description: "Orange and cream. The default look of this library.",
     light: {
       canvas: saint.white,
       surface: saint.white,
@@ -347,7 +347,7 @@ export const STYLE_PRESETS: readonly StylePreset[] = [
   {
     id: "saint-orange",
     name: "Saint Orange",
-    description: "Original cream and orange, crisp sans, no grain. Matches the old gallery.",
+    description: "Cream and orange, crisp sans, no grain.",
     palette: "saint-orange",
     theme: "light",
     fontFamily: "sans",

@@ -19,7 +19,7 @@
 - Wrap a subtree in `<EffectTheme palette=… theme=… accent=…>` to set defaults for every effect below it.
 
 ## Palettes
-- `saint-orange` Saint Orange: The original orange and cream look of this library, kept as-is.
+- `saint-orange` Saint Orange: Orange and cream. The default look of this library.
 - `graphite` Graphite: Neutral product UI: quiet greys with one cobalt accent.
 - `editorial` Editorial: Printed-matter warmth: bone paper, black ink, a single vermilion.
 - `indigo-signal` Indigo Signal: Indigo, black and white with a lime signal colour for one key moment.
@@ -27,7 +27,7 @@
 - `ember` Late Ember: Warm glow on near-black; a dark-first sibling of Saint Orange.
 
 ## Style presets
-- `saint-orange` Saint Orange: Original cream and orange, crisp sans, no grain. Matches the old gallery. (palette saint-orange, light, font sans, grain 0, speed 1)
+- `saint-orange` Saint Orange: Cream and orange, crisp sans, no grain. (palette saint-orange, light, font sans, grain 0, speed 1)
 - `saint-night` Saint Night: Saint Orange on warm black with a little film grain. (palette saint-orange, dark, font sans, grain 0.35, speed 1)
 - `studio-graphite` Studio Graphite: Product-launch neutral. Dark graphite, cobalt focus, brisk timing. (palette graphite, dark, font grotesk, grain 0.15, speed 1.25)
 - `broadsheet` Broadsheet: Editorial serif on bone paper, unhurried, with a print-like tooth. (palette editorial, light, font serif, grain 0.45, speed 0.85)
@@ -1119,8 +1119,6 @@ Orbit, entry blur, depth order, radius burst, scale and fade; expose card layout
 - Import: `import {OrbitBurst} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
-- Source audit: E003, E034.
-- New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.
 - Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.
 
 | Prop | Type | Default | Description |
@@ -1139,14 +1137,12 @@ Replace fixed branded paths with supplied paths and viewBox; retain draw/fill ti
 - Import: `import {StrokeFill} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
-- Source audit: E004.
-- New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.
 - Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `text` | `string` | "Stroke Fill" | Display text. Defaults to the effect name. |
-| `paths` | `string[]` | — | SVG paths in the 640 × 360 viewBox. No client logo is embedded. |
+| `paths` | `string[]` | — | SVG paths in the 640 × 360 viewBox. |
 | `amount` | `number` | 3 | Effect magnitude; component-specific units are documented in source. |
 | `start` | `number` | 0 | Start within the normalized timeline. |
 | `end` | `number` | 1 | Finish within the normalized timeline. |
@@ -1159,8 +1155,6 @@ Slow moving grid plus radial light sweep and center shade; no actual pointer nee
 - Import: `import {SweepGrid} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
-- Source audit: E008.
-- New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.
 - Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.
 
 | Prop | Type | Default | Description |
@@ -1178,8 +1172,6 @@ Pulsing radial field and deterministic wrapped dots; expose density, seed and di
 - Import: `import {AmbientParticles} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
-- Source audit: E010.
-- New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.
 - Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.
 
 | Prop | Type | Default | Description |
@@ -1198,8 +1190,6 @@ Letters swing before whole composition whips; expose pivot, anticipation and tra
 - Import: `import {WhipLetters} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
-- Source audit: E014.
-- New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.
 - Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.
 
 | Prop | Type | Default | Description |
@@ -1216,8 +1206,6 @@ Letter collapse, moneybag replacement, neighboring pushes/wobble, fall and sprea
 - Import: `import {WordIconSwap} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
-- Source audit: E017.
-- New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.
 - Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.
 
 | Prop | Type | Default | Description |
@@ -1235,8 +1223,6 @@ Words enter with delays distributed around the center; expose origin and propaga
 - Import: `import {CenterRipple} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
-- Source audit: E020.
-- New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.
 - Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.
 
 | Prop | Type | Default | Description |
@@ -1254,8 +1240,6 @@ Seeded strip offsets and channel shadows around impact; older scene source, not 
 - Import: `import {SliceGlitch} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
-- Source audit: E022.
-- New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.
 - Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.
 
 | Prop | Type | Default | Description |
@@ -1274,8 +1258,6 @@ Connected pixel strokes keep heading legible; separate raster/glyph construction
 - Import: `import {PixelStroke} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
-- Source audit: E027.
-- New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.
 - Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.
 
 | Prop | Type | Default | Description |
@@ -1287,14 +1269,12 @@ Connected pixel strokes keep heading legible; separate raster/glyph construction
 
 ## Scrolling Type (`ScrollingType`)
 
-Alternating-direction text rows, masked center text, bars and panel wipes; source is retained even where not mounted in latest film.
+Alternating-direction text rows, masked center text, bars and panel wipes.
 
 - Category: Typography. Kind: scene. Source: `CompleteTypography.tsx`.
 - Import: `import {ScrollingType} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
-- Source audit: E030.
-- New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.
 - Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.
 
 | Prop | Type | Default | Description |
@@ -1312,8 +1292,6 @@ Gradient-edge reveal plus small lift; independent from metric content.
 - Import: `import {SoftText} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
-- Source audit: E031.
-- New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.
 - Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.
 
 | Prop | Type | Default | Description |
@@ -1330,8 +1308,6 @@ Timed text chunks and cue captions; use explicit cue timings rather than claim w
 - Import: `import {CaptionCues} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
-- Source audit: E032.
-- New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.
 - Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.
 
 | Prop | Type | Default | Description |
@@ -1349,8 +1325,6 @@ Sinusoidal drift, entry and glow; expose amplitude, phase and asset.
 - Import: `import {FloatingToken} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
-- Source audit: E033.
-- New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.
 - Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.
 
 | Prop | Type | Default | Description |
@@ -1369,8 +1343,6 @@ Large card rises from below, settles tilted and sequentially highlights choices;
 - Import: `import {CardRise} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
-- Source audit: E038.
-- New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.
 - Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.
 
 | Prop | Type | Default | Description |
@@ -1389,8 +1361,6 @@ Selected panel advances in Z with dimmed surroundings and a glare sweep.
 - Import: `import {CardFocus} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
-- Source audit: E040.
-- New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.
 - Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.
 
 | Prop | Type | Default | Description |
@@ -1409,8 +1379,6 @@ Rows approach in depth and highlight in sequence; separate content from timing.
 - Import: `import {DepthCallouts} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
-- Source audit: E041.
-- New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.
 - Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.
 
 | Prop | Type | Default | Description |
@@ -1428,8 +1396,6 @@ Wrapped scrolling cards, speed-related blur and focused foreground card; feed su
 - Import: `import {DepthStream} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
-- Source audit: E042, E044, E051, E085.
-- New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.
 - Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.
 
 | Prop | Type | Default | Description |
@@ -1453,8 +1419,6 @@ Detailed phone mockup with metal frame, lenses, screen bezel and side buttons; p
 - Import: `import {PhoneTurn} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
-- Source audit: E045.
-- New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.
 - Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.
 
 | Prop | Type | Default | Description |
@@ -1472,8 +1436,6 @@ Whole-scene camera move with surrounding landmarks that share its pan, rotation 
 - Import: `import {CameraMove} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
-- Source audit: E052.
-- New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.
 - Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.
 
 | Prop | Type | Default | Description |
@@ -1494,8 +1456,6 @@ Basic reusable opacity envelope; consolidate duplicate inline fades.
 - Import: `import {FadeEnvelope} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
-- Source audit: E053.
-- New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.
 - Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.
 
 | Prop | Type | Default | Description |
@@ -1513,8 +1473,6 @@ Scene travel with velocity-linked vertical smear; preserve both scene coordinate
 - Import: `import {WorldSlide} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
-- Source audit: E054.
-- New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.
 - Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.
 
 | Prop | Type | Default | Description |
@@ -1534,8 +1492,6 @@ Extreme text zoom becomes full-screen background; expose target glyph and anchor
 - Import: `import {GlyphZoom} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
-- Source audit: E056.
-- New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.
 - Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.
 
 | Prop | Type | Default | Description |
@@ -1553,8 +1509,6 @@ Scale/rotate a foreground card until it replaces the scene; preserve transform a
 - Import: `import {CardExpand} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
-- Source audit: E057.
-- New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.
 - Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.
 
 | Prop | Type | Default | Description |
@@ -1575,8 +1529,6 @@ UI tilts in, focuses fields, flips 180 degrees and replaces contents with sheen/
 - Import: `import {FormFlip} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
-- Source audit: E059.
-- New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.
 - Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.
 
 | Prop | Type | Default | Description |
@@ -1593,8 +1545,6 @@ Candle collapses into slit; feathered light cone grows, reveals type, flickers t
 - Import: `import {ProjectorReveal} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
-- Source audit: E060.
-- New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.
 - Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.
 
 | Prop | Type | Default | Description |
@@ -1611,8 +1561,6 @@ Camera follows chart, pulls back to giant candle and zooms toward its tip; inclu
 - Import: `import {ChartTipZoom} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
-- Source audit: E061.
-- New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.
 - Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.
 
 | Prop | Type | Default | Description |
@@ -1630,14 +1578,12 @@ Raster-sampled glyph/object silhouette becomes cells, then fills outward using d
 - Import: `import {PixelField} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
-- Source audit: E063.
-- New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.
 - Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `text` | `string` | "Pixel Field" | Display text. Defaults to the effect name. |
-| `paths` | `string[]` | — | SVG paths in the 640 × 360 viewBox. No client logo is embedded. |
+| `paths` | `string[]` | — | SVG paths in the 640 × 360 viewBox. |
 | `seed` | `number` | 7 | Stable variation seed. |
 | `start` | `number` | 0 | Start within the normalized timeline. |
 | `end` | `number` | 1 | Finish within the normalized timeline. |
@@ -1650,8 +1596,6 @@ Camera pulls back from a thin-bezel television, revealing its feet, floor and su
 - Import: `import {TelevisionReveal} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
-- Source audit: E066.
-- New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.
 - Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.
 
 | Prop | Type | Default | Description |
@@ -1674,8 +1618,6 @@ Zigzag line reaches the bottom edge, cuts to a new scene and enters from the top
 - Import: `import {LineMatchCut} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
-- Source audit: E067.
-- New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.
 - Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.
 
 | Prop | Type | Default | Description |
@@ -1692,8 +1634,6 @@ Original vertical guides press inward while horizontal guides stay fixed; text s
 - Import: `import {GridPress} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
-- Source audit: E071.
-- New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.
 - Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.
 
 | Prop | Type | Default | Description |
@@ -1711,8 +1651,6 @@ Logo becomes verification badge and docks into profile; artwork crossfade with g
 - Import: `import {BadgeHandoff} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
-- Source audit: E072.
-- New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.
 - Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.
 
 | Prop | Type | Default | Description |
@@ -1729,8 +1667,6 @@ Generic cursor path/timing and press; variants elsewhere should share this found
 - Import: `import {CursorClick} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
-- Source audit: E073.
-- New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.
 - Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.
 
 | Prop | Type | Default | Description |
@@ -1749,8 +1685,6 @@ Raised pill, moving shine, press into Z, fill response and cursor-led whip camer
 - Import: `import {ButtonPress} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
-- Source audit: E075.
-- New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.
 - Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.
 
 | Prop | Type | Default | Description |
@@ -1772,8 +1706,6 @@ Backdrop blur, translucent border, fade and vertical lift; separate from founder
 - Import: `import {LowerThird} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
-- Source audit: E081.
-- New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.
 - Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.
 
 | Prop | Type | Default | Description |
@@ -1790,8 +1722,6 @@ Phone conversation bubble enlarges into an isolated composition; shared-object b
 - Import: `import {BubbleExpand} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
-- Source audit: E083.
-- New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.
 - Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.
 
 | Prop | Type | Default | Description |
@@ -1811,8 +1741,6 @@ Ink texture, stamp landing and unfolding label; isolate typography/art from text
 - Import: `import {InkStamp} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
-- Source audit: E087.
-- New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.
 - Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.
 
 | Prop | Type | Default | Description |
@@ -1830,8 +1758,6 @@ Browser search page with typed query, result titles, site icons, snippets, point
 - Import: `import {SearchJourney} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
-- Source audit: E093.
-- New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.
 - Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.
 
 | Prop | Type | Default | Description |
@@ -1849,15 +1775,13 @@ Outline draws, halves separate and symbol settles before supplied logo crossfade
 - Import: `import {SplitLogo} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
-- Source audit: E135.
-- New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.
 - Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `text` | `string` | "Split Logo" | Display text. Defaults to the effect name. |
 | `children` | `React.ReactNode` | — | Your artwork or scene content. |
-| `paths` | `string[]` | — | SVG paths in the 640 × 360 viewBox. No client logo is embedded. |
+| `paths` | `string[]` | — | SVG paths in the 640 × 360 viewBox. |
 | `start` | `number` | 0 | Start within the normalized timeline. |
 | `end` | `number` | 1 | Finish within the normalized timeline. |
 
@@ -1869,8 +1793,6 @@ Three-dimensional candlestick bodies and wicks with an oblique camera, ground gr
 - Import: `import {CandleGeometry} from "./effects/optional";`
 - Requires: three
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
-- Source audit: E096.
-- New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.
 - Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.
 - Import from ./effects/optional (the copied library folder). True Three.js geometry; optional WebGL dependency.
 
@@ -1889,8 +1811,6 @@ Number progression, side entries and vertical text reveal inside pills; expose v
 - Import: `import {MetricPills} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
-- Source audit: E102.
-- New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.
 - Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.
 
 | Prop | Type | Default | Description |
@@ -1910,8 +1830,6 @@ Percent becomes coin, front/back flip, quadratic fall, tumble, damped landing an
 - Import: `import {CoinDrop} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
-- Source audit: E106.
-- New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.
 - Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.
 
 | Prop | Type | Default | Description |
@@ -1929,8 +1847,6 @@ Opposing logo entry/merge plus staggered icon convergence, scale and exit.
 - Import: `import {LogoPair} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
-- Source audit: E110.
-- New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.
 - Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.
 
 | Prop | Type | Default | Description |
@@ -1950,8 +1866,6 @@ Moving gradient mist and colored light/reflection treatments; no physical volume
 - Import: `import {RisingMist} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
-- Source audit: E111.
-- New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.
 - Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.
 
 | Prop | Type | Default | Description |
@@ -1968,8 +1882,6 @@ Texture/warped pattern around typography, with Canvas implementation variants.
 - Import: `import {WarpDots} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
-- Source audit: E112.
-- New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.
 - Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.
 
 | Prop | Type | Default | Description |
@@ -1987,8 +1899,6 @@ Technical background plus pixel glyph reveal and social-card entrance; page-spec
 - Import: `import {PerspectiveGrid} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
-- Source audit: E113.
-- New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.
 - Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.
 
 | Prop | Type | Default | Description |
@@ -2005,8 +1915,6 @@ Blue curved graphics grow through a circular mask then slide; expose geometry an
 - Import: `import {HalftoneArc} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
-- Source audit: E116.
-- New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.
 - Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.
 
 | Prop | Type | Default | Description |
@@ -2024,8 +1932,6 @@ Grain, dot size variation and framing marks; independent texture helpers.
 - Import: `import {GrainField} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
-- Source audit: E117.
-- New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.
 - Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.
 
 | Prop | Type | Default | Description |
@@ -2044,8 +1950,6 @@ Chosen failure is emphasized while others dim; card flattens into red route.
 - Import: `import {FailureRoute} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
-- Source audit: E126.
-- New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.
 - Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.
 
 | Prop | Type | Default | Description |
@@ -2064,8 +1968,6 @@ Four blocks approach from alternating sides; distinguish animated assembly from 
 - Import: `import {PixelLogo} from "./effects";`
 
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
-- Source audit: E129.
-- New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.
 - Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.
 
 | Prop | Type | Default | Description |
@@ -2083,8 +1985,6 @@ Temporal motion blur on a falling rounded rectangle with gravity, diminishing re
 - Import: `import {CameraMotionBlur} from "./effects/optional";`
 - Requires: @remotion/motion-blur
 - Accepts the shared props (progress, theme, palette, accent, fontFamily, background, scale, speed, delay, grain, grid, tokens).
-- Source audit: E133.
-- New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.
 - Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.
 - Import from ./effects/optional (the copied library folder). Uses the maintained Remotion temporal sampler.
 

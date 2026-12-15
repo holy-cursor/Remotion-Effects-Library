@@ -129,5 +129,4 @@ Deliver:
 
 ## Notes
 
-- `MIGRATION.md` covers behaviour changes from the earlier API. Old prop shapes still compile.
-- The library has no license file yet. Until one is added, ask the author before you redistribute it.
+- MIT licensed: see `LICENSE`. `dither/` keeps its own MIT license in `dither/LICENSE`.

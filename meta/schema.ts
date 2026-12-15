@@ -74,7 +74,7 @@ export type EffectMeta = {
   tags: readonly string[];
   /** Accepts the shared EffectBaseProps (theme, accent, speed…). */
   sharedProps: boolean;
-  /** Reworked at full quality in the 2026-11-24 pass. */
+  /** Fully detailed effect. */
   flagship?: boolean;
   /** Added or substantially changed in this release. */
   isNew?: boolean;

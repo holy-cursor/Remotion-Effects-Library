@@ -1,10 +1,8 @@
-# Source inventory: updated 26 November 2026
+# Advanced usage
 
-117 effects are active.
+## Common inputs
 
-## Components and inputs
-
-The additions are organized into typography, atmosphere, depth, transitions, interface, workflow and data modules. Every animation is driven by deterministic `progress`, with shared design tokens and configurable content. The gallery props tables and components.json describe the inputs for each effect.
+Every animation is driven by deterministic `progress`, with shared design tokens and configurable content. The gallery props tables and components.json describe the inputs for each effect.
 
 Common inputs include `text`, `items`, `values`, `paths`, `points`, `edges`, `from`, `to`, `children`, `start` and `end`. Geometry uses a 640 × 360 coordinate system. `start` and `end` specify a subrange of normalized progress, after shared speed and delay. Defaults are demonstration artwork. Numerical examples and waveforms are synthetic; cue captions use explicit times, not inferred audio alignment.
 
@@ -21,7 +19,7 @@ import {CardExpand, CaptionCues} from './effects';
   cues={[{start:0,end:.5,text:'First cue'}, {start:.5,end:1,text:'Second cue'}]} />
 ```
 
-### Related variants
+## Variants
 
 | Component | Variants |
 | --- | --- |
@@ -40,14 +38,3 @@ import {CandleGeometry, CameraMotionBlur} from './effects/optional';
 ```
 
 Install `three` and `@types/three` for CandleGeometry. Install `@remotion/motion-blur` at the same version as your project's `remotion` for CameraMotionBlur. The install steps in the README and SKILL.md already include these; install them even if you skip these effects, because TypeScript checks every copied file. The gallery includes matching dependencies. Pass a frame-driven scene as `children` to sample your own motion; with no children it shows a moving-object demo. Normalized progress maps to a 96-frame sampling timeline. The maintained sampler can also be imported directly to use your composition's frame range unchanged.
-
-## Validation
-
-Run from `gallery/`:
-
-```sh
-npm run typecheck
-npm run build
-```
-
-No render checks were run for the 26 November revision, as requested.

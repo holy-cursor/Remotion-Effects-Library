@@ -61,8 +61,6 @@ export const COMPLETION_EFFECTS: EffectMeta[] = [
       },
     },
     notes: [
-      "Source audit: E003, E034.",
-      "New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.",
       "Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.",
     ],
   },
@@ -90,7 +88,7 @@ export const COMPLETION_EFFECTS: EffectMeta[] = [
         kind: "json",
         type: "string[]",
         description:
-          "SVG paths in the 640 × 360 viewBox. No client logo is embedded.",
+          "SVG paths in the 640 × 360 viewBox.",
         group: "content",
         control: false,
       },
@@ -127,8 +125,6 @@ export const COMPLETION_EFFECTS: EffectMeta[] = [
       },
     },
     notes: [
-      "Source audit: E004.",
-      "New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.",
       "Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.",
     ],
   },
@@ -185,8 +181,6 @@ export const COMPLETION_EFFECTS: EffectMeta[] = [
       },
     },
     notes: [
-      "Source audit: E008.",
-      "New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.",
       "Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.",
     ],
   },
@@ -252,8 +246,6 @@ export const COMPLETION_EFFECTS: EffectMeta[] = [
       },
     },
     notes: [
-      "Source audit: E010.",
-      "New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.",
       "Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.",
     ],
   },
@@ -299,8 +291,6 @@ export const COMPLETION_EFFECTS: EffectMeta[] = [
       },
     },
     notes: [
-      "Source audit: E014.",
-      "New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.",
       "Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.",
     ],
   },
@@ -353,8 +343,6 @@ export const COMPLETION_EFFECTS: EffectMeta[] = [
       },
     },
     notes: [
-      "Source audit: E017.",
-      "New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.",
       "Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.",
     ],
   },
@@ -411,8 +399,6 @@ export const COMPLETION_EFFECTS: EffectMeta[] = [
       },
     },
     notes: [
-      "Source audit: E020.",
-      "New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.",
       "Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.",
     ],
   },
@@ -478,8 +464,6 @@ export const COMPLETION_EFFECTS: EffectMeta[] = [
       },
     },
     notes: [
-      "Source audit: E022.",
-      "New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.",
       "Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.",
     ],
   },
@@ -536,8 +520,6 @@ export const COMPLETION_EFFECTS: EffectMeta[] = [
       },
     },
     notes: [
-      "Source audit: E027.",
-      "New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.",
       "Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.",
     ],
   },
@@ -551,7 +533,7 @@ export const COMPLETION_EFFECTS: EffectMeta[] = [
     sharedProps: true,
     isNew: true,
     description:
-      "Alternating-direction text rows, masked center text, bars and panel wipes; source is retained even where not mounted in latest film.",
+      "Alternating-direction text rows, masked center text, bars and panel wipes.",
     tags: ["text", "e030"],
     props: {
       text: {
@@ -594,8 +576,6 @@ export const COMPLETION_EFFECTS: EffectMeta[] = [
       },
     },
     notes: [
-      "Source audit: E030.",
-      "New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.",
       "Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.",
     ],
   },
@@ -641,8 +621,6 @@ export const COMPLETION_EFFECTS: EffectMeta[] = [
       },
     },
     notes: [
-      "Source audit: E031.",
-      "New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.",
       "Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.",
     ],
   },
@@ -696,8 +674,6 @@ export const COMPLETION_EFFECTS: EffectMeta[] = [
       },
     },
     notes: [
-      "Source audit: E032.",
-      "New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.",
       "Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.",
     ],
   },
@@ -764,8 +740,6 @@ export const COMPLETION_EFFECTS: EffectMeta[] = [
       },
     },
     notes: [
-      "Source audit: E033.",
-      "New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.",
       "Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.",
     ],
   },
@@ -828,8 +802,6 @@ export const COMPLETION_EFFECTS: EffectMeta[] = [
       },
     },
     notes: [
-      "Source audit: E038.",
-      "New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.",
       "Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.",
     ],
   },
@@ -892,8 +864,6 @@ export const COMPLETION_EFFECTS: EffectMeta[] = [
       },
     },
     notes: [
-      "Source audit: E040.",
-      "New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.",
       "Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.",
     ],
   },
@@ -946,8 +916,6 @@ export const COMPLETION_EFFECTS: EffectMeta[] = [
       },
     },
     notes: [
-      "Source audit: E041.",
-      "New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.",
       "Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.",
     ],
   },
@@ -1008,8 +976,6 @@ export const COMPLETION_EFFECTS: EffectMeta[] = [
       },
     },
     notes: [
-      "Source audit: E042, E044, E051, E085.",
-      "New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.",
       "Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.",
     ],
     presets: [
@@ -1088,8 +1054,6 @@ export const COMPLETION_EFFECTS: EffectMeta[] = [
       },
     },
     notes: [
-      "Source audit: E045.",
-      "New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.",
       "Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.",
     ],
   },
@@ -1168,8 +1132,6 @@ export const COMPLETION_EFFECTS: EffectMeta[] = [
       },
     },
     notes: [
-      "Source audit: E052.",
-      "New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.",
       "Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.",
     ],
   },
@@ -1222,8 +1184,6 @@ export const COMPLETION_EFFECTS: EffectMeta[] = [
       },
     },
     notes: [
-      "Source audit: E053.",
-      "New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.",
       "Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.",
     ],
   },
@@ -1291,8 +1251,6 @@ export const COMPLETION_EFFECTS: EffectMeta[] = [
       },
     },
     notes: [
-      "Source audit: E054.",
-      "New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.",
       "Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.",
     ],
   },
@@ -1345,8 +1303,6 @@ export const COMPLETION_EFFECTS: EffectMeta[] = [
       },
     },
     notes: [
-      "Source audit: E056.",
-      "New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.",
       "Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.",
     ],
   },
@@ -1425,8 +1381,6 @@ export const COMPLETION_EFFECTS: EffectMeta[] = [
       },
     },
     notes: [
-      "Source audit: E057.",
-      "New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.",
       "Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.",
     ],
   },
@@ -1472,8 +1426,6 @@ export const COMPLETION_EFFECTS: EffectMeta[] = [
       },
     },
     notes: [
-      "Source audit: E059.",
-      "New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.",
       "Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.",
     ],
   },
@@ -1519,8 +1471,6 @@ export const COMPLETION_EFFECTS: EffectMeta[] = [
       },
     },
     notes: [
-      "Source audit: E060.",
-      "New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.",
       "Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.",
     ],
   },
@@ -1574,8 +1524,6 @@ export const COMPLETION_EFFECTS: EffectMeta[] = [
       },
     },
     notes: [
-      "Source audit: E061.",
-      "New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.",
       "Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.",
     ],
   },
@@ -1603,7 +1551,7 @@ export const COMPLETION_EFFECTS: EffectMeta[] = [
         kind: "json",
         type: "string[]",
         description:
-          "SVG paths in the 640 × 360 viewBox. No client logo is embedded.",
+          "SVG paths in the 640 × 360 viewBox.",
         group: "content",
         control: false,
       },
@@ -1639,8 +1587,6 @@ export const COMPLETION_EFFECTS: EffectMeta[] = [
       },
     },
     notes: [
-      "Source audit: E063.",
-      "New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.",
       "Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.",
     ],
   },
@@ -1701,8 +1647,6 @@ export const COMPLETION_EFFECTS: EffectMeta[] = [
       },
     },
     notes: [
-      "Source audit: E066.",
-      "New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.",
       "Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.",
     ],
     presets: [
@@ -1766,8 +1710,6 @@ export const COMPLETION_EFFECTS: EffectMeta[] = [
       },
     },
     notes: [
-      "Source audit: E067.",
-      "New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.",
       "Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.",
     ],
   },
@@ -1820,8 +1762,6 @@ export const COMPLETION_EFFECTS: EffectMeta[] = [
       },
     },
     notes: [
-      "Source audit: E071.",
-      "New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.",
       "Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.",
     ],
   },
@@ -1867,8 +1807,6 @@ export const COMPLETION_EFFECTS: EffectMeta[] = [
       },
     },
     notes: [
-      "Source audit: E072.",
-      "New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.",
       "Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.",
     ],
   },
@@ -1929,8 +1867,6 @@ export const COMPLETION_EFFECTS: EffectMeta[] = [
       },
     },
     notes: [
-      "Source audit: E073.",
-      "New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.",
       "Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.",
     ],
   },
@@ -1984,8 +1920,6 @@ export const COMPLETION_EFFECTS: EffectMeta[] = [
       },
     },
     notes: [
-      "Source audit: E075.",
-      "New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.",
       "Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.",
     ],
     presets: [
@@ -2049,8 +1983,6 @@ export const COMPLETION_EFFECTS: EffectMeta[] = [
       },
     },
     notes: [
-      "Source audit: E081.",
-      "New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.",
       "Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.",
     ],
   },
@@ -2118,8 +2050,6 @@ export const COMPLETION_EFFECTS: EffectMeta[] = [
       },
     },
     notes: [
-      "Source audit: E083.",
-      "New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.",
       "Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.",
     ],
   },
@@ -2175,8 +2105,6 @@ export const COMPLETION_EFFECTS: EffectMeta[] = [
       },
     },
     notes: [
-      "Source audit: E087.",
-      "New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.",
       "Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.",
     ],
   },
@@ -2229,8 +2157,6 @@ export const COMPLETION_EFFECTS: EffectMeta[] = [
       },
     },
     notes: [
-      "Source audit: E093.",
-      "New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.",
       "Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.",
     ],
   },
@@ -2265,7 +2191,7 @@ export const COMPLETION_EFFECTS: EffectMeta[] = [
         kind: "json",
         type: "string[]",
         description:
-          "SVG paths in the 640 × 360 viewBox. No client logo is embedded.",
+          "SVG paths in the 640 × 360 viewBox.",
         group: "content",
         control: false,
       },
@@ -2291,8 +2217,6 @@ export const COMPLETION_EFFECTS: EffectMeta[] = [
       },
     },
     notes: [
-      "Source audit: E135.",
-      "New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.",
       "Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.",
     ],
   },
@@ -2346,8 +2270,6 @@ export const COMPLETION_EFFECTS: EffectMeta[] = [
       },
     },
     notes: [
-      "Source audit: E096.",
-      "New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.",
       "Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.",
       "Import from ./effects/optional (the copied library folder). True Three.js geometry; optional WebGL dependency.",
     ],
@@ -2417,8 +2339,6 @@ export const COMPLETION_EFFECTS: EffectMeta[] = [
       },
     },
     notes: [
-      "Source audit: E102.",
-      "New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.",
       "Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.",
     ],
   },
@@ -2475,8 +2395,6 @@ export const COMPLETION_EFFECTS: EffectMeta[] = [
       },
     },
     notes: [
-      "Source audit: E106.",
-      "New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.",
       "Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.",
     ],
   },
@@ -2543,8 +2461,6 @@ export const COMPLETION_EFFECTS: EffectMeta[] = [
       },
     },
     notes: [
-      "Source audit: E110.",
-      "New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.",
       "Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.",
     ],
   },
@@ -2590,8 +2506,6 @@ export const COMPLETION_EFFECTS: EffectMeta[] = [
       },
     },
     notes: [
-      "Source audit: E111.",
-      "New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.",
       "Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.",
     ],
   },
@@ -2648,8 +2562,6 @@ export const COMPLETION_EFFECTS: EffectMeta[] = [
       },
     },
     notes: [
-      "Source audit: E112.",
-      "New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.",
       "Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.",
     ],
   },
@@ -2695,8 +2607,6 @@ export const COMPLETION_EFFECTS: EffectMeta[] = [
       },
     },
     notes: [
-      "Source audit: E113.",
-      "New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.",
       "Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.",
     ],
   },
@@ -2753,8 +2663,6 @@ export const COMPLETION_EFFECTS: EffectMeta[] = [
       },
     },
     notes: [
-      "Source audit: E116.",
-      "New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.",
       "Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.",
     ],
   },
@@ -2820,8 +2728,6 @@ export const COMPLETION_EFFECTS: EffectMeta[] = [
       },
     },
     notes: [
-      "Source audit: E117.",
-      "New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.",
       "Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.",
     ],
   },
@@ -2884,8 +2790,6 @@ export const COMPLETION_EFFECTS: EffectMeta[] = [
       },
     },
     notes: [
-      "Source audit: E126.",
-      "New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.",
       "Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.",
     ],
   },
@@ -2942,8 +2846,6 @@ export const COMPLETION_EFFECTS: EffectMeta[] = [
       },
     },
     notes: [
-      "Source audit: E129.",
-      "New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.",
       "Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.",
     ],
   },
@@ -3017,8 +2919,6 @@ export const COMPLETION_EFFECTS: EffectMeta[] = [
       },
     },
     notes: [
-      "Source audit: E133.",
-      "New reusable adaptation of the recorded behavior. Original client scenes and artwork are not bundled.",
       "Uses a 640 × 360 coordinate system. See the props table for content and geometry inputs.",
       "Import from ./effects/optional (the copied library folder). Uses the maintained Remotion temporal sampler.",
     ],

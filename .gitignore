@@ -2,17 +2,8 @@ node_modules/
 gallery/node_modules/
 gallery/dist/
 *.mp4
-review/**/*.jpg
-review/**/*.png
-review/*-clips/
 *.log
-
-# internal: review film tooling, render evidence, client one-offs
-review/
-gallery/before.html
-gallery/src/before.tsx
-gallery/vite.log
-StonkLogoTrace.tsx
+gallery/render-check/
 
 # generated at build time from meta/
 gallery/public/llms-components.txt

@@ -13,7 +13,7 @@ export type NoiseDissolveProps = Omit<RevealProps, "grain"> & {
   /** Noise frequency (0.05 coarse … 1 fine). Default 0.48. */
   noiseScale?: number;
   /**
-   * Legacy: before 2026-11-24 `grain` meant noise frequency on this effect, and a number
+   * Legacy: `grain` used to mean noise frequency on this effect, and a number
    * here is still read that way. Film grain needs a background; use `noiseScale` for frequency.
    */
   grain?: number | boolean;

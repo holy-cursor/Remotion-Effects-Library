@@ -119,6 +119,24 @@ Every effect except the primitives (Extrude, SolidExtrude, SurfaceExtrude, Shape
 
 More on inputs, variants and the effects with optional dependencies: [ADVANCED.md](ADVANCED.md).
 
+## On a team, or across several machines
+
+A setup that works on one machine usually breaks on the second one for a boring reason: a different version of something, found weeks later in a finished video. Four things keep it from drifting.
+
+**Pin what renders.** The effects are copied into your project rather than installed, which is deliberate: the copy is reviewed, committed and diffable, so an effect cannot change under a video you already shipped. Pin `remotion`, pin Node, pin `@remotion/motion-blur` to your remotion version, and commit the font packages. A minor bump in a motion dependency is not maintenance, it is an edit to every video the project produces.
+
+**Commit the agent's instructions, not each person's copy.** `SKILL.md`, `llms-components.txt` and `components.json` are plain files in the repository. Install the skill the same way on every machine and every agent behaves the same way. The moment one person edits their local copy to work around a problem, the setup has forked silently. Fix it in the repo and pull it everywhere.
+
+**Let the catalogue be fetched, not remembered.** Agents should look effects up rather than hold a stale list. The MCP server at `https://effects.davidade.xyz/mcp` (streamable HTTP, no auth) serves the same search, props, presets, usage code and source to every machine and every person, so three people read one catalogue and nobody syncs anything:
+
+```bash
+claude mcp add --transport http remotion-effects https://effects.davidade.xyz/mcp
+```
+
+**Keep timing as a parameter.** Every effect is a function of `progress` from 0 to 1, not of frame numbers, so retiming a sequence is a number change rather than a rewrite. That is what makes a shared template safe for someone else to adjust: the pacing can move without the motion being rebuilt.
+
+What does not move to a second machine is the review. Once versions are pinned and the catalogue is shared, the remaining job is somebody judging pacing and whether the thing is any good, which is the part worth a person's time.
+
 ## Repository layout
 
 | Path | What it is |

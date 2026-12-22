@@ -15,8 +15,10 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { CATEGORIES, EFFECTS, SHARED_PROPS } from "../../meta/effects";
 import type { EffectMeta, PropSpec } from "../../meta/schema";
+import { createElementPayload, serializeElementPayloadForHtml } from "@remotion/studio-protocol";
 import { defaultsFor, ORDER } from "../src/lib/state";
 import { compositionSnippet, installSnippet, usageSnippet } from "../src/lib/snippet";
+import { CATEGORY_LABELS, ELEMENT_DEFS, type ElementDef } from "../src/elements/catalog";
 
 const SITE = "https://effects.davidade.xyz";
 const REPO = "https://github.com/holy-cursor/Remotion-Effects-Library";
@@ -86,9 +88,82 @@ const importPath = (m: EffectMeta) => `./effects${m.file === "CompleteOptional.t
 const ld = (o: unknown) => JSON.stringify(o).replace(/</g, "\\u003c");
 
 /* ------------------------------------------------------------------ chrome */
-function header(active: "home" | "effects" | "families") {
+function header(active: "home" | "effects" | "families" | "elements") {
   const on = (k: string) => (k === active ? ' class="on"' : "");
-  return `<header class="top"><div class="top-left"><a class="brand" href="/"><span class="mark"></span><b>${NAME}</b></a><nav aria-label="Main"><a href="/effects"${on("effects")}>Effects</a><a href="/category/${CATEGORIES[0].id}"${on("families")}>Families</a><a href="/llms-components.txt">For agents</a></nav></div><span class="spacer"></span><div class="top-right"><a class="btn" href="${REPO}">GitHub</a></div></header>`;
+  return `<header class="top"><div class="top-left"><a class="brand" href="/"><span class="mark"></span><b>${NAME}</b></a><nav aria-label="Main"><a href="/effects"${on("effects")}>Effects</a><a href="/elements"${on("elements")}>Elements</a><a href="/category/${CATEGORIES[0].id}"${on("families")}>Families</a><a href="/llms-components.txt">For agents</a></nav></div><span class="spacer"></span><div class="top-right"><a class="btn" href="${REPO}">GitHub</a></div></header>`;
+}
+
+/* --------------------------------------------------------------- elements */
+const elementsSrc = path.resolve(here, "../src/elements/sources");
+function elementPayload(def: ElementDef) {
+  const sourceCode = fs.readFileSync(path.join(elementsSrc, def.sourceFile), "utf8");
+  return createElementPayload({
+    displayName: def.displayName,
+    slug: def.slug,
+    sourceCode,
+    dependencies: def.dependencies,
+    dimensions: def.dimensions,
+    durationInFrames: def.durationInFrames,
+    initialProps: def.initialProps,
+    installationMode: "wrapped",
+  });
+}
+
+function elementsIndexPage(): Page {
+  const cards = ELEMENT_DEFS.map(
+    (d) => `<a class="card" href="/elements/${d.slug}"><div class="thumb"></div><div class="meta"><b>${esc(d.displayName)}</b><p>${esc(d.description)}</p></div></a>`,
+  ).join("");
+  const main = `<div class="page-pad"><div class="crumbs mono"><a href="/">Effects</a><span>/</span><span>Remotion Elements</span></div><h1 class="page-title">Remotion Elements</h1><p class="fx-desc">${ELEMENT_DEFS.length} flagship effects packaged as self-contained .element.tsx files for Remotion Elements. Install them directly into Remotion Studio, drag one onto your timeline, or add the whole library.</p><div class="grid">${cards}</div></div>`;
+  const url = `${SITE}/elements`;
+  return {
+    file: "elements.html",
+    url,
+    title: `Remotion Elements · ${NAME}`,
+    description: `${ELEMENT_DEFS.length} flagship Remotion Effects packaged as self-contained .element.tsx files. Install them directly into Remotion Studio, drag them onto a timeline, or add the library.`,
+    body: header("elements") + main,
+    jsonLd: [
+      {
+        "@type": "CollectionPage",
+        name: `Remotion Elements · ${NAME}`,
+        url,
+        isPartOf: { "@id": `${SITE}/#library` },
+        hasPart: ELEMENT_DEFS.map((d) => ({ "@type": "SoftwareSourceCode", name: d.displayName, url: `${SITE}/elements/${d.slug}` })),
+      },
+    ],
+  };
+}
+
+function elementPage(def: ElementDef): Page {
+  const url = `${SITE}/elements/${def.slug}`;
+  const payload = elementPayload(def);
+  const cli = `npx remotion elements use ${url}`;
+  const deps = def.dependencies.length
+    ? def.dependencies.map((d) => `<code>${esc(d.name)}${d.version ? "@" + esc(d.version) : ""}</code>`).join(", ")
+    : "No extra packages";
+  const main = `<div class="page-pad"><div class="crumbs mono"><a href="/elements">Remotion Elements</a><span>/</span><span>${esc(def.displayName)}</span></div><h1 class="page-title">${esc(def.displayName)}</h1><p class="fx-desc">${esc(def.description)}</p><div class="plate"><div class="stage-wrap"><div class="stage"></div></div></div><section class="doc-tabs"><div class="doc-body"><h2>Install</h2>${code("Terminal", cli)}<h2>Details</h2><ul class="notes"><li>Element slug: <code>${esc(def.slug)}</code></li><li>Category: <a href="/category/${esc(def.category)}">${esc(CATEGORY_LABELS[def.category] ?? def.category)}</a></li><li>Source file: <code>${esc(def.sourceFile)}</code> (single self-contained file)</li><li>Dimensions: ${def.dimensions.width} × ${def.dimensions.height}, ${def.durationInFrames} frames at 30 fps</li><li>Dependencies: ${deps}</li><li>Original effect: <a href="/effects/${esc(def.effectSlug)}">${esc(def.displayName)}</a></li></ul></div></section></div>`;
+  return {
+    file: `elements/${def.slug}.html`,
+    url,
+    title: `${def.displayName} · Remotion Elements · ${NAME}`,
+    description: `${def.displayName}: ${def.description} A self-contained Remotion Element (.element.tsx) you can install directly in Remotion Studio.`,
+    body: header("elements") + main,
+    jsonLd: [
+      {
+        "@type": "SoftwareSourceCode",
+        name: `${def.displayName} (Remotion Element)`,
+        description: def.description,
+        url,
+        codeRepository: REPO,
+        programmingLanguage: "TypeScript",
+        runtimePlatform: "Remotion 4",
+        license: "https://opensource.org/licenses/MIT",
+        author: { "@id": PERSON["@id"] },
+        isPartOf: { "@id": `${SITE}/#library` },
+      },
+      breadcrumbs([["Elements", `${SITE}/elements`], [def.displayName, url]]),
+    ],
+    elementPayload: serializeElementPayloadForHtml(payload),
+  };
 }
 
 function sidebar(current?: string) {
@@ -115,7 +190,7 @@ function propsTable(m: EffectMeta) {
 }
 
 /* ------------------------------------------------------------------ pages */
-type Page = { file: string; url: string; title: string; description: string; body: string; jsonLd: unknown[]; lastmod?: string };
+type Page = { file: string; url: string; title: string; description: string; body: string; jsonLd: unknown[]; lastmod?: string; elementPayload?: string };
 
 const library = {
   "@type": "SoftwareSourceCode",
@@ -233,7 +308,8 @@ function homePage(): Page {
 <h1>Good motion shouldn't <em>start from scratch.</em></h1>
 <p class="lp-sub">Reusable motion effects for Remotion. Play them in the browser, dial in the details, and copy the code into your video.</p>
 <div class="lp-cta"><a class="btn primary lg" href="/effects">Explore effects</a><a class="btn lg" href="${REPO}">View on GitHub</a></div>
-<ul class="lp-stats" aria-label="Library at a glance"><li><b>${EFFECTS.length}</b> effects</li><li><b>${CATEGORIES.length}</b> categories</li><li>Fully customizable</li></ul></div></section>
+<ul class="lp-stats" aria-label="Library at a glance"><li><b>${EFFECTS.length}</b> effects</li><li><b>${CATEGORIES.length}</b> categories</li><li>Fully customizable</li></ul>
+<p class="lp-elements-link"><a href="/elements">Remotion Elements</a>: install these effects directly into Remotion Studio.</p></div></section>
 <section class="lp-sec"><h2>How it works</h2><p>Every effect is a React component driven by one <code>progress</code> value from 0 to 1. Compute it from <code>useCurrentFrame()</code> with <code>interpolate</code>, pass it in, and the effect draws that moment. Effects share one set of props for theme, palette, accent, font, background, speed and grain. Each effect page has a live player, a customize panel, presets, usage code and a typed props table.</p>
 <p>Install it as an agent skill: <code>npx skills add holy-cursor/Remotion-Effects-Library</code>. The installed skill is called <code>remotion-effects-library</code>.</p>
 <p>For AI agents: the full catalogue with every prop and preset is in <a href="/llms-components.txt">llms-components.txt</a> (also <a href="/components.json">components.json</a>), and the agent skill is <a href="${REPO}/blob/main/SKILL.md">SKILL.md</a>.</p>
@@ -266,6 +342,7 @@ function render(p: Page) {
     `<meta name="twitter:title" content="${esc(p.title)}" />`,
     `<meta name="twitter:description" content="${esc(p.description)}" />`,
     `<script type="application/ld+json">${ld({ "@context": "https://schema.org", "@graph": p.jsonLd })}</script>`,
+    ...(p.elementPayload ? [`<script type="application/vnd.remotion.element+json">${p.elementPayload}</script>`] : []),
   ].join("\n    ");
   return template
     .replace(/<title>[^<]*<\/title>/, `<title>${esc(p.title)}</title>`)
@@ -279,6 +356,8 @@ const pages: Page[] = [
   indexPage("effects.html", "/effects", "All effects", "Every effect in the library.", EFFECTS, "effects"),
   ...CATEGORIES.map((c) => indexPage(`category/${c.id}.html`, `/category/${c.id}`, c.name, c.blurb, EFFECTS.filter((m) => m.category === c.id), "families")),
   ...EFFECTS.map(effectPage),
+  elementsIndexPage(),
+  ...ELEMENT_DEFS.map(elementPage),
 ];
 
 for (const p of pages) {
@@ -353,6 +432,17 @@ fs.writeFileSync(
     `- [Component manifest](${SITE}/llms-components.txt): every effect with its props, defaults, notes and presets, plus shared props, palettes and usage rules.`,
     `- [components.json](${SITE}/components.json): the same catalogue as JSON.`,
     `- [Agent skill](${REPO}/blob/main/SKILL.md): how to choose, configure and sequence effects.`,
+    "",
+    "## Remotion Elements",
+    "",
+    "Self-contained `.element.tsx` files for Remotion Elements. Install one directly into Remotion Studio with the Remotion CLI:",
+    "",
+    "```bash",
+    ...ELEMENT_DEFS.map((d) => `npx remotion elements use ${SITE}/elements/${d.slug}`),
+    "```",
+    "",
+    `- [Remotion Elements](${SITE}/elements): all ${ELEMENT_DEFS.length} Elements with live previews, editable initial props and source.`,
+    ...ELEMENT_DEFS.map((d) => `- [${d.displayName}](${SITE}/elements/${d.slug}): ${d.description}`),
     "",
     "## MCP server",
     "",

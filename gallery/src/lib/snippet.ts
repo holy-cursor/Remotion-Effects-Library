@@ -86,7 +86,7 @@ export const installSnippet = (meta: EffectMeta) =>
     "",
     "# Needed even if you don't use these effects: TypeScript checks every copied file.",
     "# Match @remotion/motion-blur to your remotion version.",
-    "npm i ogl three @remotion/motion-blur@4.0.534",
+    "npm i ogl three @remotion/motion-blur@4.0.551",
     "npm i -D @types/three",
     "",
     "# Theme fonts. Import them once in src/Root.tsx, or text falls back to a system font:",

@@ -1,9 +1,13 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { isInsideStudio } from "@remotion/studio-protocol";
 import { CATEGORIES, EFFECTS, EFFECTS_BY_SLUG } from "../../meta/effects";
 import type { EffectMeta } from "../../meta/schema";
 import { MISSING_EXPORTS } from "./preview/bindings";
 import { defaultsFor, go, isAppPath, ORDER, useRoute, useSiteTheme, type SiteTheme } from "./lib/state";
 import { EffectPage } from "./pages/EffectPage";
+import { ElementsIndexPage } from "./pages/ElementsIndexPage";
+import { ElementPage } from "./pages/ElementPage";
+import { ELEMENT_BY_SLUG } from "./elements/catalog";
 import { Landing } from "./pages/Landing";
 import { Icon, Toaster } from "./ui/bits";
 import { LiveCard } from "./ui/Stage";
@@ -200,7 +204,12 @@ export function App() {
   const route = useRoute();
   const [theme, setTheme] = useSiteTheme();
   const [searchOpen, setSearchOpen] = useState(false);
+  const [inStudio, setInStudio] = useState<boolean | null>(null);
   const current = route.page === "effect" ? route.slug : undefined;
+
+  useLayoutEffect(() => {
+    setInStudio(isInsideStudio());
+  }, []);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -212,7 +221,7 @@ export function App() {
         return;
       }
       if (typing || e.metaKey || e.ctrlKey || e.altKey) return;
-      if (e.key === "j" || e.key === "k") {
+      if ((e.key === "j" || e.key === "k") && route.page === "effect") {
         const i = current ? ORDER.findIndex((m) => m.slug === current) : -1;
         const n = ORDER.length;
         const next = e.key === "j" ? (i + 1) % n : (i - 1 + n) % n;
@@ -222,7 +231,7 @@ export function App() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [current, theme, setTheme]);
+  }, [current, theme, setTheme, route.page]);
 
   // Same-page navigation for in-app links, so moving between effects never reloads the page.
   useEffect(() => {
@@ -232,6 +241,12 @@ export function App() {
       if (!a || (a.target && a.target !== "_self") || a.hasAttribute("download")) return;
       const url = new URL(a.href, location.href);
       if (url.origin !== location.origin || !isAppPath(url.pathname)) return;
+      const curParams = new URLSearchParams(location.search);
+      for (const k of ["remotion-studio", "remotion-studio-context"]) {
+        if (curParams.has(k) && !url.searchParams.has(k)) {
+          url.searchParams.set(k, curParams.get(k)!);
+        }
+      }
       e.preventDefault();
       go(url.pathname + url.search);
     };
@@ -242,11 +257,24 @@ export function App() {
   useEffect(() => {
     window.scrollTo({ top: 0 });
     const m = current ? EFFECTS_BY_SLUG[current] : undefined;
-    document.title = m ? `${m.name} · Remotion Effects Library` : "Remotion Effects Library";
-  }, [current, route.page, route.page === "category" ? route.id : undefined]);
+    const el = route.page === "element" ? ELEMENT_BY_SLUG[route.slug] : undefined;
+    document.title =
+      route.page === "elements"
+        ? "Remotion Elements · Remotion Effects Library"
+        : el
+          ? `${el.displayName} · Remotion Elements · Remotion Effects Library`
+          : m
+            ? `${m.name} · Remotion Effects Library`
+            : "Remotion Effects Library";
+  }, [current, route]);
 
   let body: React.ReactNode;
-  if (route.page === "effect") {
+  if (route.page === "elements") {
+    body = <ElementsIndexPage />;
+  } else if (route.page === "element") {
+    const el = ELEMENT_BY_SLUG[route.slug];
+    body = el ? <ElementPage key={el.slug} def={el} /> : <div className="page-pad">Unknown element “{route.slug}”.</div>;
+  } else if (route.page === "effect") {
     const m = EFFECTS_BY_SLUG[route.slug];
     body = m ? <EffectPage key={m.slug} meta={m} siteTheme={theme} state={route.state} /> : <div className="page-pad">Unknown effect “{route.slug}”.</div>;
   } else if (route.page === "category") {
@@ -256,10 +284,12 @@ export function App() {
     body = <IndexPage title="All effects" blurb="Every effect in the library. Hover a card to play it." items={EFFECTS} theme={theme} />;
   } else body = <Landing theme={theme} />;
   const home = route.page === "home";
+  const elementsRoute = route.page === "elements" || route.page === "element";
 
   return (
     <>
-      <header className="top">
+      {!(elementsRoute && inStudio === true) && (
+        <header className="top">
         <div className="top-left">
           <a className="brand" href="/">
             <span className="mark" />
@@ -268,6 +298,9 @@ export function App() {
           <nav>
             <a href="/effects" className={route.page === "all" || route.page === "effect" ? "on" : ""}>
               Effects
+            </a>
+            <a href="/elements" className={elementsRoute ? "on" : ""}>
+              Elements
             </a>
             <a href={`/category/${CATEGORIES[0].id}`} className={route.page === "category" ? "on" : ""}>
               Families
@@ -292,8 +325,11 @@ export function App() {
           </button>
         </div>
       </header>
+      )}
       {home ? (
         <main className="main landing-main">{body}</main>
+      ) : elementsRoute ? (
+        <main className="main">{body}</main>
       ) : (
         <div className="layout">
           {/* Main first in source order so readers and crawlers reach the page's own content before the

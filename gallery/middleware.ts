@@ -14,6 +14,8 @@ export const config = {
     "/effects",
     "/effects/:path*",
     "/category/:path*",
+    "/elements",
+    "/elements/:path*",
     "/privacy",
     "/llms.txt",
     "/llms-components.txt",

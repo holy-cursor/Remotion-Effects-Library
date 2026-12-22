@@ -28,7 +28,9 @@ export type Route =
   | { page: "home" }
   | { page: "category"; id: string }
   | { page: "effect"; slug: string; state?: string }
-  | { page: "all" };
+  | { page: "all" }
+  | { page: "elements" }
+  | { page: "element"; slug: string };
 
 /**
  * Routes are real paths so every page has its own HTML file (see scripts/prerender.ts):
@@ -36,6 +38,8 @@ export type Route =
  *   /effects          all effects
  *   /effects/<slug>   one effect, customize state in ?s=
  *   /category/<id>    one family
+ *   /elements         Remotion Elements index
+ *   /elements/<slug>  one Remotion Element
  */
 export function parsePath(pathname: string, search = ""): Route {
   const parts = pathname.replace(/\.html$/, "").split("/").filter(Boolean);
@@ -43,11 +47,13 @@ export function parsePath(pathname: string, search = ""): Route {
   if (parts[0] === "effects" && parts[1]) return { page: "effect", slug: parts[1], state: q.get("s") ?? undefined };
   if (parts[0] === "category" && parts[1]) return { page: "category", id: parts[1] };
   if (parts[0] === "effects") return { page: "all" };
+  if (parts[0] === "elements" && parts[1]) return { page: "element", slug: parts[1] };
+  if (parts[0] === "elements") return { page: "elements" };
   return { page: "home" };
 }
 
 /** Paths the app routes itself; anything else (manifests, files) is a normal link. */
-export const isAppPath = (pathname: string) => pathname === "/" || /^\/(effects|category)(\/[^/.]+)?\/?$/.test(pathname);
+export const isAppPath = (pathname: string) => pathname === "/" || /^\/(effects|category|elements)(\/[^/.]+)?\/?$/.test(pathname);
 
 /**
  * Old share links used hash routes: /#/effects/<slug>?s=<state>. Hashes never reach

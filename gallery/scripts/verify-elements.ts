@@ -1,4 +1,4 @@
-// Verifies all 117 Remotion Elements: payload validation, single exported component,
+// Verifies all 106 Remotion Elements: payload validation, single exported component,
 // size limits, dependency rules, prerendered HTML payloads, iframe-safe headers, and the
 // repository guardrails (root effects and the 6 preserved Elements untouched).
 // Run from gallery/:  npx tsx scripts/verify-elements.ts
@@ -35,6 +35,12 @@ const PRESERVED_SLUGS = [
   "logo-landing",
 ] as const;
 
+const EXCLUDED_SLUGS = new Set([
+  "accordion", "failure-route", "perspective-grid", "split-logo",
+  "form-flip", "token-pot-fill", "delivery-status", "trail-echo",
+  "grid-ripple", "path-follow", "checker-fold",
+]);
+
 const EXPECTED_COMPONENTS: Record<string, string> = Object.fromEntries(
   EFFECTS.map((m) => [
     m.slug,
@@ -51,17 +57,17 @@ const MIT_LINE = "// Remotion Effects Library by Saint (David Adeyemi) · https:
 
 console.log("== Remotion Elements verification ==\n");
 
-// 0. Inventory: exactly 117 Elements, matching meta/effects.ts slugs and order.
-const metaSlugs = EFFECTS.map((m) => m.slug);
+// 0. Inventory: 106 Elements, matching the selected effect slugs and order.
+const metaSlugs = EFFECTS.filter((m) => !EXCLUDED_SLUGS.has(m.slug)).map((m) => m.slug);
 const defSlugs = ELEMENT_DEFS.map((d) => d.slug);
-check(ELEMENT_DEFS.length === 117, "catalog has 117 Elements", `${ELEMENT_DEFS.length}`);
+check(ELEMENT_DEFS.length === 106, "catalog has 106 Elements", `${ELEMENT_DEFS.length}`);
 check(EFFECTS.length === 117, "meta/effects.ts has 117 effects", `${EFFECTS.length}`);
 check(
   defSlugs.length === metaSlugs.length && defSlugs.every((s, i) => s === metaSlugs[i]),
   "catalog slugs match meta/effects.ts exactly (and same order)",
 );
 const sourceFiles = fs.readdirSync(sourcesDir).filter((f) => f.endsWith(".element.tsx"));
-check(sourceFiles.length === 117, "117 .element.tsx files in sources/", `${sourceFiles.length}`);
+check(sourceFiles.length === 106, "106 .element.tsx files in sources/", `${sourceFiles.length}`);
 
 for (const def of ELEMENT_DEFS) {
   const sourcePath = path.join(sourcesDir, def.sourceFile);

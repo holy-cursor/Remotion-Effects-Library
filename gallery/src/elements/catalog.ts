@@ -314,7 +314,7 @@ const PRESERVED_ELEMENT_DEFS: readonly ElementDef[] = [
   },
 ];
 
-/** All 117 Elements, ordered the same way as meta/effects.ts. */
+/** The selected 106 Elements, ordered the same way as meta/effects.ts. */
 export const ELEMENT_DEFS: readonly ElementDef[] = (() => {
   const all = [...PRESERVED_ELEMENT_DEFS, ...GENERATED_ELEMENT_DEFS];
   const order = new Map(EFFECTS.map((m, i) => [m.slug, i]));

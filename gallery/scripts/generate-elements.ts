@@ -28,6 +28,13 @@ const PRESERVED_SLUGS = new Set([
   "logo-landing",
 ]);
 
+// Saint removed these from the installable Elements library. Keep the original effects intact.
+const EXCLUDED_SLUGS = new Set([
+  "accordion", "failure-route", "perspective-grid", "split-logo",
+  "form-flip", "token-pot-fill", "delivery-status", "trail-echo",
+  "grid-ripple", "path-follow", "checker-fold",
+]);
+
 const read = (rel: string) => fs.readFileSync(path.join(root, rel), "utf8").replace(/\r\n/g, "\n");
 
 /* ------------------------------------------------------------ module stripping */
@@ -1044,10 +1051,14 @@ ${body}
 /* ------------------------------------------------------------------- main loop */
 
 const generated: Record<string, unknown>[] = [];
-const effectsInOrder = EFFECTS.filter((m) => !PRESERVED_SLUGS.has(m.slug));
+const effectsInOrder = EFFECTS.filter((m) => !PRESERVED_SLUGS.has(m.slug) && !EXCLUDED_SLUGS.has(m.slug));
 
-if (effectsInOrder.length !== 111) {
-  throw new Error(`Expected 111 generated effects, found ${effectsInOrder.length}`);
+if (effectsInOrder.length !== 100) {
+  throw new Error(`Expected 100 generated effects, found ${effectsInOrder.length}`);
+}
+
+for (const slug of EXCLUDED_SLUGS) {
+  fs.rmSync(path.join(outDir, `${slug}.element.tsx`), { force: true });
 }
 
 for (const meta of effectsInOrder) {

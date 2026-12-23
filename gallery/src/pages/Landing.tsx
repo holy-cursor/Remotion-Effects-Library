@@ -271,6 +271,9 @@ export function Landing({ theme }: { theme: SiteTheme }) {
             </li>
             <li>Fully customizable</li>
           </ul>
+          <p className="lp-elements-link">
+            <a href="/elements">Remotion Elements</a>: install these effects directly into Remotion Studio.
+          </p>
         </div>
         <div className="reel-deck">
           <Scrubber theme={theme} />

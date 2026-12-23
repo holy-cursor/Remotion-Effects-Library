@@ -11,19 +11,21 @@
     "preview": "vite preview --port 4198 --strictPort",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "manifest": "tsx scripts/manifest.ts",
+    "generate:elements": "tsx scripts/generate-elements.ts",
     "check": "node scripts/render-check.mjs",
     "start": "vite --port 4198 --strictPort --open"
   },
   "dependencies": {
-    "@remotion/motion-blur": "4.0.534",
-    "@remotion/player": "4.0.534",
+    "@remotion/motion-blur": "4.0.551",
+    "@remotion/player": "4.0.551",
+    "@remotion/studio-protocol": "4.0.551",
     "@types/three": "^0.187.0",
     "@vercel/functions": "^3.12.2",
     "ogl": "1.0.11",
     "posthog-js": "^1.457.14",
     "react": "19.2.3",
     "react-dom": "19.2.3",
-    "remotion": "4.0.534",
+    "remotion": "4.0.551",
     "three": "0.187.0"
   },
   "devDependencies": {

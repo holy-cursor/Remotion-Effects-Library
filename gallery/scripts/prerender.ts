@@ -113,13 +113,13 @@ function elementsIndexPage(): Page {
   const cards = ELEMENT_DEFS.map(
     (d) => `<a class="card" href="/elements/${d.slug}"><div class="thumb"></div><div class="meta"><b>${esc(d.displayName)}</b><p>${esc(d.description)}</p></div></a>`,
   ).join("");
-  const main = `<div class="page-pad"><div class="crumbs mono"><a href="/">Effects</a><span>/</span><span>Remotion Elements</span></div><h1 class="page-title">Remotion Elements</h1><p class="fx-desc">${ELEMENT_DEFS.length} flagship effects packaged as self-contained .element.tsx files for Remotion Elements. Install them directly into Remotion Studio, drag one onto your timeline, or add the whole library.</p><div class="grid">${cards}</div></div>`;
+  const main = `<div class="page-pad"><div class="crumbs mono"><a href="/">Effects</a><span>/</span><span>Remotion Elements</span></div><h1 class="page-title">Remotion Elements</h1><p class="fx-desc">All ${ELEMENT_DEFS.length} effects packaged as self-contained .element.tsx files for Remotion Elements. Install them directly into Remotion Studio, drag one onto your timeline, or add the whole library.</p><div class="grid">${cards}</div></div>`;
   const url = `${SITE}/elements`;
   return {
     file: "elements.html",
     url,
     title: `Remotion Elements · ${NAME}`,
-    description: `${ELEMENT_DEFS.length} flagship Remotion Effects packaged as self-contained .element.tsx files. Install them directly into Remotion Studio, drag them onto a timeline, or add the library.`,
+    description: `All ${ELEMENT_DEFS.length} Remotion Effects packaged as self-contained .element.tsx files. Install them directly into Remotion Studio, drag them onto a timeline, or add the library.`,
     body: header("elements") + main,
     jsonLd: [
       {

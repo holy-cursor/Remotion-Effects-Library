@@ -1,62 +1,87 @@
 import type React from "react";
 import { createElementPayload, type StudioElementPayload } from "@remotion/studio-protocol";
 import { ELEMENT_DEFS, type ElementDef } from "./catalog";
-import { ScrambleElement } from "./sources/scramble.element";
-import { RollCounterElement } from "./sources/roll-counter.element";
-import { CompressionRingElement } from "./sources/compression-ring.element";
-import { TextLightSweepElement } from "./sources/text-light-sweep.element";
-import { MoltenMetalElement } from "./sources/molten-metal.element";
-import { LogoLandingElement } from "./sources/logo-landing.element";
-import scrambleSource from "./sources/scramble.element.tsx?raw";
-import rollCounterSource from "./sources/roll-counter.element.tsx?raw";
-import compressionRingSource from "./sources/compression-ring.element.tsx?raw";
-import textLightSweepSource from "./sources/text-light-sweep.element.tsx?raw";
-import moltenMetalSource from "./sources/molten-metal.element.tsx?raw";
-import logoLandingSource from "./sources/logo-landing.element.tsx?raw";
 
 export { ELEMENT_DEFS, ELEMENT_BY_SLUG, CATEGORY_LABELS, type ElementDef, type ElementControl } from "./catalog";
 
-/** Live React components for the <Player>/<Thumbnail> previews. Same files as the payload source. */
-export const ELEMENT_COMPONENTS: Record<string, React.ComponentType<Record<string, unknown>>> = {
-  scramble: ScrambleElement,
-  "roll-counter": RollCounterElement,
-  "compression-ring": CompressionRingElement,
-  "text-light-sweep": TextLightSweepElement,
-  "molten-metal": MoltenMetalElement,
-  "logo-landing": LogoLandingElement,
-};
+/** Vite lazy globs: each Element source is fetched only when a preview/page needs it. */
+const componentModules = import.meta.glob("./sources/*.element.tsx") as Record<
+  string,
+  () => Promise<Record<string, unknown>>
+>;
+const sourceModules = import.meta.glob("./sources/*.element.tsx", {
+  query: "?raw",
+  import: "default",
+}) as Record<string, () => Promise<string>>;
 
-/** Raw `.element.tsx` source code, read through Vite `?raw`. */
-export const ELEMENT_SOURCES: Record<string, string> = {
-  scramble: scrambleSource,
-  "roll-counter": rollCounterSource,
-  "compression-ring": compressionRingSource,
-  "text-light-sweep": textLightSweepSource,
-  "molten-metal": moltenMetalSource,
-  "logo-landing": logoLandingSource,
-};
+const componentCache = new Map<string, React.ComponentType<Record<string, unknown>>>();
+const sourceCache = new Map<string, string>();
 
-export function elementSource(def: ElementDef): string {
-  const src = ELEMENT_SOURCES[def.slug];
-  if (typeof src !== "string") throw new Error(`No source registered for Element "${def.slug}"`);
-  return src;
+/** `<PascalCase>Element`, e.g. "candle-geometry" -> "CandleGeometryElement". */
+export function elementComponentName(slug: string): string {
+  return (
+    slug
+      .split("-")
+      .map((p) => p.charAt(0).toUpperCase() + p.slice(1))
+      .join("") + "Element"
+  );
 }
 
-/** Build the Remotion Studio Element payload with optional source / initialProps overrides. */
+const moduleKey = (def: ElementDef) => `./sources/${def.sourceFile}`;
+
+export async function loadElementComponent(def: ElementDef): Promise<React.ComponentType<Record<string, unknown>>> {
+  const cached = componentCache.get(def.slug);
+  if (cached) return cached;
+  const loader = componentModules[moduleKey(def)];
+  if (!loader) throw new Error(`No Element component registered for "${def.slug}"`);
+  const mod = await loader();
+  const Component = mod[elementComponentName(def.slug)] as
+    | React.ComponentType<Record<string, unknown>>
+    | undefined;
+  if (!Component) throw new Error(`Element "${def.slug}" does not export ${elementComponentName(def.slug)}`);
+  componentCache.set(def.slug, Component);
+  return Component;
+}
+
+export async function loadElementSource(def: ElementDef): Promise<string> {
+  const cached = sourceCache.get(def.slug);
+  if (cached !== undefined) return cached;
+  const loader = sourceModules[moduleKey(def)];
+  if (!loader) throw new Error(`No Element source registered for "${def.slug}"`);
+  const source = await loader();
+  sourceCache.set(def.slug, source);
+  return source;
+}
+
+export function getCachedElementSource(slug: string): string | undefined {
+  return sourceCache.get(slug);
+}
+
+/** Build the Remotion Studio Element payload synchronously once `sourceCode` is known. */
 export function buildElementPayload(
   def: ElementDef,
-  overrides: { sourceCode?: string; initialProps?: Record<string, unknown> } = {},
+  sourceCode: string,
+  overrides: { initialProps?: Record<string, unknown> } = {},
 ): StudioElementPayload {
   return createElementPayload({
     displayName: def.displayName,
     slug: def.slug,
-    sourceCode: overrides.sourceCode ?? elementSource(def),
+    sourceCode,
     dependencies: def.dependencies,
     dimensions: def.dimensions,
     durationInFrames: def.durationInFrames,
     initialProps: (overrides.initialProps ?? def.initialProps) as never,
     installationMode: "wrapped",
   });
+}
+
+/** Convenience wrapper: loads and caches the raw source, then builds the payload. */
+export async function buildElementPayloadAsync(
+  def: ElementDef,
+  overrides: { sourceCode?: string; initialProps?: Record<string, unknown> } = {},
+): Promise<StudioElementPayload> {
+  const sourceCode = overrides.sourceCode ?? (await loadElementSource(def));
+  return buildElementPayload(def, sourceCode, { initialProps: overrides.initialProps });
 }
 
 export const ELEMENT_DEFS_LIST = ELEMENT_DEFS;

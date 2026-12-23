@@ -7,7 +7,15 @@ import {
   setStudioDragData,
   type StudioElementPayload,
 } from "@remotion/studio-protocol";
-import { CATEGORY_LABELS, ELEMENT_COMPONENTS, buildElementPayload, elementSource, type ElementControl, type ElementDef } from "../elements/registry";
+import {
+  CATEGORY_LABELS,
+  buildElementPayload,
+  getCachedElementSource,
+  loadElementComponent,
+  loadElementSource,
+  type ElementControl,
+  type ElementDef,
+} from "../elements/registry";
 import { formatInstallResult, type StudioActionStatus } from "../elements/studioStatus";
 import { copy, Icon, toast } from "../ui/bits";
 
@@ -78,6 +86,44 @@ function Control({
         </div>
       );
     }
+    case "vec2": {
+      const arr: [number, number] = Array.isArray(value)
+        ? [Number((value as number[])[0] ?? ctl.min), Number((value as number[])[1] ?? ctl.min)]
+        : [ctl.min, ctl.min];
+      const setAxis = (axis: 0 | 1, next: number) => {
+        const out: [number, number] = [arr[0], arr[1]];
+        out[axis] = next;
+        onChange(ctl.key, out);
+      };
+      return (
+        <div className="ctl">
+          <label>
+            <span>{ctl.label}</span>
+            <span className="val">
+              [{arr[0].toFixed(2)}, {arr[1].toFixed(2)}]
+            </span>
+          </label>
+          <input
+            type="range"
+            min={ctl.min}
+            max={ctl.max}
+            step={ctl.step}
+            value={arr[0]}
+            aria-label={`${ctl.label} X`}
+            onChange={(e) => setAxis(0, Number(e.target.value))}
+          />
+          <input
+            type="range"
+            min={ctl.min}
+            max={ctl.max}
+            step={ctl.step}
+            value={arr[1]}
+            aria-label={`${ctl.label} Y`}
+            onChange={(e) => setAxis(1, Number(e.target.value))}
+          />
+        </div>
+      );
+    }
     case "select": {
       if (ctl.key === "palette") {
         return (
@@ -126,10 +172,10 @@ function Control({
 }
 
 export function ElementPage({ def }: { def: ElementDef }) {
-  const Component = ELEMENT_COMPONENTS[def.slug];
+  const [Component, setComponent] = useState<React.ComponentType<Record<string, unknown>> | null>(null);
   const playerRef = useRef<PlayerRef>(null);
   const [values, setValues] = useState<Record<string, unknown>>(() => ({ ...def.initialProps }));
-  const [source, setSource] = useState<string>(() => elementSource(def));
+  const [source, setSource] = useState<string>(() => getCachedElementSource(def.slug) ?? "");
   const [inStudio, setInStudio] = useState<boolean | null>(null);
   const [status, setStatus] = useState<StudioActionStatus>({ kind: "idle" });
   const [tab, setTab] = useState<"props" | "source">("props");
@@ -142,13 +188,31 @@ export function ElementPage({ def }: { def: ElementDef }) {
     setInStudio(isInsideStudio());
   }, []);
 
+  // Load the component and raw source lazily on mount (both are cached after the first load).
+  useEffect(() => {
+    let alive = true;
+    loadElementComponent(def)
+      .then((c) => {
+        if (alive) setComponent(() => c);
+      })
+      .catch(() => {});
+    loadElementSource(def)
+      .then((s) => {
+        if (alive) setSource(s);
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [def]);
+
   // Reset editable state when the slug changes (the page is keyed, but keep this safe).
   const slugRef = useRef(def.slug);
   useEffect(() => {
     if (slugRef.current !== def.slug) {
       slugRef.current = def.slug;
       setValues({ ...def.initialProps });
-      setSource(elementSource(def));
+      setSource(getCachedElementSource(def.slug) ?? "");
       setStatus({ kind: "idle" });
     }
   }, [def]);
@@ -169,7 +233,7 @@ export function ElementPage({ def }: { def: ElementDef }) {
       p.removeEventListener("pause", onPause);
       p.removeEventListener("ended", onPause);
     };
-  }, [def.slug]);
+  }, [def.slug, Component]);
 
   const toggle = useCallback(() => {
     const p = playerRef.current;
@@ -192,14 +256,19 @@ export function ElementPage({ def }: { def: ElementDef }) {
   }, [def]);
 
   const resetSource = useCallback(() => {
-    setSource(elementSource(def));
     setStatus({ kind: "idle" });
+    loadElementSource(def)
+      .then(setSource)
+      .catch(() => {});
   }, [def]);
 
   // Live payload validation: any valid source edit flows straight into install, drag and the embedded script.
   const validation = useMemo(() => {
+    if (!source) {
+      return { payload: null as StudioElementPayload | null, error: null as string | null, serialized: null as string | null, bytes: 0 };
+    }
     try {
-      const payload: StudioElementPayload = buildElementPayload(def, { sourceCode: source, initialProps: values });
+      const payload: StudioElementPayload = buildElementPayload(def, source, { initialProps: values });
       return { payload, error: null as string | null, serialized: serializeElementPayloadForHtml(payload), bytes: JSON.stringify(payload).length };
     } catch (e) {
       return { payload: null as StudioElementPayload | null, error: e instanceof Error ? e.message : String(e), serialized: null as string | null, bytes: 0 };
@@ -302,7 +371,9 @@ export function ElementPage({ def }: { def: ElementDef }) {
                     clickToPlay={false}
                     acknowledgeRemotionLicense
                   />
-                ) : null}
+                ) : (
+                  <div className="el-loading">Loading preview…</div>
+                )}
               </div>
             </div>
             <div className="transport">

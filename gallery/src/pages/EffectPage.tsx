@@ -8,7 +8,7 @@ import { CodeBlock, copy, Icon } from "../ui/bits";
 import { Customize } from "../ui/Customize";
 import { StagePlayer } from "../ui/Stage";
 import { Signup, SIGNUP_ON, TalkToMe } from "../ui/Signup";
-import { ELEMENT_DEFS } from "../elements/catalog";
+import { ELEMENT_BY_SLUG } from "../elements/catalog";
 
 /** True once code has been copied in this visit (kept in memory only, so it resets on reload). */
 let copiedThisVisit = false;
@@ -144,7 +144,7 @@ export function EffectPage({ meta, siteTheme, state }: { meta: EffectMeta; siteT
           </div>
           <div className="fx-tools">
             {(() => {
-              const el = ELEMENT_DEFS.find((d) => d.effectSlug === meta.slug);
+              const el = ELEMENT_BY_SLUG[meta.slug];
               return el ? (
                 <a className="btn" href={`/elements/${el.slug}`} title="Remotion Element: install directly in Remotion Studio">
                   <Icon name="right" /> Open in Studio

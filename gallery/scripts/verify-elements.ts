@@ -1,6 +1,8 @@
-// Verifies the 6 Remotion Elements: payload validation, single exported component,
-// size limits, dependency rules, prerendered HTML payloads, and iframe-safe headers.
+// Verifies all 117 Remotion Elements: payload validation, single exported component,
+// size limits, dependency rules, prerendered HTML payloads, iframe-safe headers, and the
+// repository guardrails (root effects and the 6 preserved Elements untouched).
 // Run from gallery/:  npx tsx scripts/verify-elements.ts
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -9,10 +11,12 @@ import {
   StudioProtocolInternals,
   type StudioElementPayload,
 } from "@remotion/studio-protocol";
+import { EFFECTS } from "../../meta/effects";
 import { ELEMENT_DEFS } from "../src/elements/catalog";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, "..");
+const repoRoot = path.resolve(root, "..");
 const sourcesDir = path.join(root, "src/elements/sources");
 const distDir = path.join(root, "dist");
 
@@ -22,19 +26,42 @@ const check = (ok: boolean, label: string, detail = "") => {
   console.log(`${ok ? "PASS" : "FAIL"}  ${label}${detail ? ` — ${detail}` : ""}`);
 };
 
-const EXPECTED_COMPONENTS: Record<string, string> = {
-  scramble: "ScrambleElement",
-  "roll-counter": "RollCounterElement",
-  "compression-ring": "CompressionRingElement",
-  "text-light-sweep": "TextLightSweepElement",
-  "molten-metal": "MoltenMetalElement",
-  "logo-landing": "LogoLandingElement",
-};
+const PRESERVED_SLUGS = [
+  "scramble",
+  "roll-counter",
+  "compression-ring",
+  "text-light-sweep",
+  "molten-metal",
+  "logo-landing",
+] as const;
+
+const EXPECTED_COMPONENTS: Record<string, string> = Object.fromEntries(
+  EFFECTS.map((m) => [
+    m.slug,
+    m.slug
+      .split("-")
+      .map((p) => p.charAt(0).toUpperCase() + p.slice(1))
+      .join("") + "Element",
+  ]),
+);
 
 const FORBIDDEN = new Set(["react", "react-dom", "remotion"]);
 const EXACT_SEMVER = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/;
+const MIT_LINE = "// Remotion Effects Library by Saint (David Adeyemi) · https://effects.davidade.xyz · MIT License";
 
 console.log("== Remotion Elements verification ==\n");
+
+// 0. Inventory: exactly 117 Elements, matching meta/effects.ts slugs and order.
+const metaSlugs = EFFECTS.map((m) => m.slug);
+const defSlugs = ELEMENT_DEFS.map((d) => d.slug);
+check(ELEMENT_DEFS.length === 117, "catalog has 117 Elements", `${ELEMENT_DEFS.length}`);
+check(EFFECTS.length === 117, "meta/effects.ts has 117 effects", `${EFFECTS.length}`);
+check(
+  defSlugs.length === metaSlugs.length && defSlugs.every((s, i) => s === metaSlugs[i]),
+  "catalog slugs match meta/effects.ts exactly (and same order)",
+);
+const sourceFiles = fs.readdirSync(sourcesDir).filter((f) => f.endsWith(".element.tsx"));
+check(sourceFiles.length === 117, "117 .element.tsx files in sources/", `${sourceFiles.length}`);
 
 for (const def of ELEMENT_DEFS) {
   const sourcePath = path.join(sourcesDir, def.sourceFile);
@@ -86,6 +113,14 @@ for (const def of ELEMENT_DEFS) {
   }
   check(depsOk, `${def.slug}: dependency rules`, depDetails.join(", ") || "none");
 
+  // 4b. Every control key exists in initialProps
+  const missingControlProps = def.controls.filter((ctl) => !(ctl.key in def.initialProps)).map((ctl) => ctl.key);
+  check(
+    missingControlProps.length === 0,
+    `${def.slug}: controls match initialProps`,
+    missingControlProps.length ? `missing: ${missingControlProps.join(", ")}` : `${def.controls.length} controls`,
+  );
+
   // 5. Prerendered HTML contains exactly one valid payload for this slug
   const htmlPath = path.join(distDir, "elements", `${def.slug}.html`);
   if (!fs.existsSync(htmlPath)) {
@@ -129,15 +164,27 @@ const headerText = JSON.stringify(vercel);
 check(!/x-frame-options/i.test(headerText), "vercel.json has no X-Frame-Options");
 check(!/frame-ancestors/i.test(headerText), "vercel.json has no frame-ancestors CSP");
 
-// 8. No relative imports inside Element sources
+// 8. No relative imports inside Element sources + MIT credit header
 for (const def of ELEMENT_DEFS) {
   const sourceCode = fs.readFileSync(path.join(sourcesDir, def.sourceFile), "utf8");
   const relativeImports = sourceCode.match(/from\s+["']\.{1,2}\//g) ?? [];
   check(relativeImports.length === 0, `${def.slug}: no relative imports`, relativeImports.join(", ") || "none");
-  check(
-    sourceCode.startsWith("// Remotion Effects Library by Saint (David Adeyemi) · https://effects.davidade.xyz · MIT License"),
-    `${def.slug}: MIT credit line at top`,
-  );
+  check(sourceCode.split("\n")[0] === MIT_LINE, `${def.slug}: MIT credit line at top`);
+}
+
+// 9. Repository guardrails: original root effects and the 6 preserved Elements untouched.
+const git = (args: string[]) => {
+  try {
+    return execFileSync("git", args, { cwd: repoRoot, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
+  } catch (e) {
+    return e instanceof Error && "stdout" in e ? String((e as { stdout?: string }).stdout ?? "") : String(e);
+  }
+};
+const rootDiff = git(["diff", "23e20a5", "--", ":!gallery"]);
+check(rootDiff.trim() === "", "original root effect files untouched vs 23e20a5", rootDiff.trim().slice(0, 200));
+for (const slug of PRESERVED_SLUGS) {
+  const preservedDiff = git(["diff", "005512f", "--", `gallery/src/elements/sources/${slug}.element.tsx`]);
+  check(preservedDiff.trim() === "", `preserved Element untouched: ${slug}.element.tsx`, preservedDiff.trim().slice(0, 200));
 }
 
 console.log(`\n${failures === 0 ? "ALL CHECKS PASSED" : `${failures} CHECK(S) FAILED`}`);

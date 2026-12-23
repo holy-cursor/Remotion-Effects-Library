@@ -697,6 +697,17 @@ a.icon-btn { text-decoration: none; }
 .el-head .fx-desc code { font: 0.88em var(--mono); padding: 1px 5px; border-radius: 5px; background: var(--paper-2); box-shadow: inset 0 0 0 1px var(--line); }
 .el-head-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .el-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px; }
+.el-browse { display: flex; flex-direction: column; gap: 10px; margin: 22px 0 20px; }
+.el-search { position: relative; display: flex; align-items: center; max-width: 420px; width: 100%; }
+.el-search svg { position: absolute; left: 10px; width: 14px; height: 14px; color: var(--ink-3); pointer-events: none; }
+.el-search input { width: 100%; min-width: 0; height: 36px; padding: 0 10px 0 32px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: inherit; font-size: 13px; }
+.el-search input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.el-browse .catalog-nav { margin: 0; padding-block: 8px; }
+.catalog-nav button { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--line); background: var(--card); padding: 5px 9px; border-radius: 8px; font: inherit; font-size: 12px; font-weight: 550; color: inherit; cursor: pointer; }
+.catalog-nav button small { font: 10px var(--mono); color: var(--ink-2); }
+.catalog-nav button:hover, .catalog-nav button.on { border-color: var(--accent); background: var(--accent-soft); }
+.el-loading { display: grid; place-items: center; width: 100%; height: 100%; font: 11px var(--mono); color: var(--ink-3); }
+.el-empty { margin: 8px 0 0; }
 .el-card { position: relative; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 16px; background: var(--card); overflow: hidden; box-shadow: var(--shadow); transition: border-color 0.15s; }
 .el-card:hover { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
 .el-card-main { position: relative; display: block; }

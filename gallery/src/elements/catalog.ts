@@ -7,12 +7,15 @@
  * prerender script reads the same file from disk with `fs.readFileSync`.
  */
 import type { ElementDependency, ElementInitialProps } from "@remotion/studio-protocol";
+import { EFFECTS } from "../../../meta/effects";
+import { GENERATED_ELEMENT_DEFS } from "./catalog.generated";
 
 export type ElementControl =
   | { key: string; kind: "text"; label: string }
   | { key: string; kind: "number"; label: string; min: number; max: number; step: number }
   | { key: string; kind: "boolean"; label: string }
   | { key: string; kind: "color"; label: string; optional?: boolean }
+  | { key: string; kind: "vec2"; label: string; min: number; max: number; step: number }
   | { key: string; kind: "select"; label: string; options: { value: string; label: string }[] };
 
 export type ElementDef = {
@@ -72,7 +75,7 @@ const sharedControls = (opts: { font?: boolean } = {}): ElementControl[] => [
 
 const INTER_TIGHT: ElementDependency = { name: "@fontsource-variable/inter-tight", version: "5.3.0" };
 
-export const ELEMENT_DEFS: readonly ElementDef[] = [
+const PRESERVED_ELEMENT_DEFS: readonly ElementDef[] = [
   {
     slug: "scramble",
     displayName: "Scramble",
@@ -311,16 +314,26 @@ export const ELEMENT_DEFS: readonly ElementDef[] = [
   },
 ];
 
+/** All 117 Elements, ordered the same way as meta/effects.ts. */
+export const ELEMENT_DEFS: readonly ElementDef[] = (() => {
+  const all = [...PRESERVED_ELEMENT_DEFS, ...GENERATED_ELEMENT_DEFS];
+  const order = new Map(EFFECTS.map((m, i) => [m.slug, i]));
+  return all.slice().sort((a, b) => (order.get(a.slug) ?? Number.MAX_SAFE_INTEGER) - (order.get(b.slug) ?? Number.MAX_SAFE_INTEGER));
+})();
+
 export const ELEMENT_BY_SLUG: Readonly<Record<string, ElementDef>> = Object.fromEntries(
   ELEMENT_DEFS.map((d) => [d.slug, d]),
 );
 
 export const CATEGORY_LABELS: Readonly<Record<string, string>> = {
-  text: "Text",
-  numbers: "Numbers",
-  texture: "Texture",
-  paths: "Paths",
-  depth: "Depth",
-  reveals: "Reveals",
+  reveals: "Reveals & Masks",
+  text: "Typography",
+  numbers: "Numbers & Progress",
+  depth: "Depth & Camera",
   transitions: "Transitions",
+  paths: "Paths & Particles",
+  texture: "Light & Texture",
+  ui: "UI Animation",
+  data: "Data & Charts",
+  primitives: "Primitives",
 };

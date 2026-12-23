@@ -11,6 +11,7 @@
     "preview": "vite preview --port 4198 --strictPort",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "manifest": "tsx scripts/manifest.ts",
+    "generate:elements": "tsx scripts/generate-elements.ts",
     "check": "node scripts/render-check.mjs",
     "start": "vite --port 4198 --strictPort --open"
   },

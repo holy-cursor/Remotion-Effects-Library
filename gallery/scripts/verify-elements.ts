@@ -147,8 +147,10 @@ for (const def of ELEMENT_DEFS) {
 const indexHtml = path.join(distDir, "elements.html");
 check(fs.existsSync(indexHtml), "dist/elements.html exists");
 if (fs.existsSync(indexHtml)) {
-  const parsed = StudioProtocolInternals.parseElementPayloadsFromHtml(fs.readFileSync(indexHtml, "utf8"));
+  const elementsHtml = fs.readFileSync(indexHtml, "utf8");
+  const parsed = StudioProtocolInternals.parseElementPayloadsFromHtml(elementsHtml);
   check(parsed.payloads.length === 0 && parsed.invalidPayloadCount === 0, "elements index has no stray payloads", `payloads=${parsed.payloads.length}`);
+  check(!/All 106/i.test(elementsHtml), "elements.html does not claim 'All 106'");
 }
 const sitemap = fs.readFileSync(path.join(distDir, "sitemap.xml"), "utf8");
 check(sitemap.includes("https://effects.davidade.xyz/elements</loc>"), "sitemap includes /elements");
@@ -159,6 +161,12 @@ const llms = fs.readFileSync(path.join(distDir, "llms.txt"), "utf8");
 check(llms.includes("## Remotion Elements"), "llms.txt has Remotion Elements section");
 for (const def of ELEMENT_DEFS) {
   check(llms.includes(`npx remotion elements use https://effects.davidade.xyz/elements/${def.slug}`), `llms.txt CLI line for ${def.slug}`);
+}
+for (const slug of EXCLUDED_SLUGS) {
+  check(!fs.existsSync(path.join(sourcesDir, `${slug}.element.tsx`)), `excluded source absent: ${slug}`);
+  check(!fs.existsSync(path.join(distDir, "elements", `${slug}.html`)), `excluded dist page absent: ${slug}`);
+  check(!sitemap.includes(`https://effects.davidade.xyz/elements/${slug}</loc>`), `excluded slug absent from sitemap: ${slug}`);
+  check(!llms.includes(`https://effects.davidade.xyz/elements/${slug}`), `excluded slug absent from llms.txt: ${slug}`);
 }
 
 // 7. Header rules: no X-Frame-Options, no restrictive frame-ancestors
